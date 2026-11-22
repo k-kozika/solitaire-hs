@@ -28,7 +28,7 @@ common shared
 
 library
     import:           shared
-    hs-source-dirs:   src
+    hs-source-dirs:   src internal
     exposed-modules:
         Solitaire.Engine
         Solitaire.Games
@@ -40,6 +40,7 @@ library
         Solitaire.Games.Yukon
         Solitaire.Solver
         Solitaire.Wasm
+    other-modules:    Solitaire.Solver.Internal
     build-depends:    containers >=0.6 && <0.9
 
 executable solitaire
@@ -57,8 +58,9 @@ executable solitaire-solve
 test-suite solitaire-hs-test
     import:           shared
     type:             exitcode-stdio-1.0
-    hs-source-dirs:   test
+    hs-source-dirs:   test internal
     main-is:          Spec.hs
+    other-modules:    SolverSpec Solitaire.Solver.Internal
     build-depends:
         containers >=0.6 && <0.9,
         solitaire-hs

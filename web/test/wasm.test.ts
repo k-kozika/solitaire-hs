@@ -189,3 +189,36 @@ test("Wasm solver references preserve states, resume, reuse solution suffixes an
     for (const ref of owned) ref.dispose();
   }
 });
+
+test("Wasm sessions finish shortening before reporting and share its expansion budget", () => {
+  const card = (rank: api.Rank, suit: api.Suit) => api.Entry(api.Up, api.Card({ rank, suit }));
+  const board: Board = new Map([
+    [api.Pile(api.Tableau, 1), [card(api.Five, api.Hearts), card(api.Six, api.Clubs)]],
+    [api.Pile(api.Waste, 1), [card(api.Four, api.Spades)]],
+    [api.Pile(api.Stock, 1), []],
+  ]);
+  const incumbent = unwrap(api.solve(2, "golf", board));
+  expect(incumbent.$tag).toBe("Solved");
+  let solver = api.createSolver("golf", board);
+  const advance = (budget: number) => {
+    const step = api.advanceSolver(budget, solver);
+    try {
+      const progress = api.stepProgress(step);
+      const next = api.stepSolver(step);
+      solver.dispose();
+      solver = next;
+      return progress;
+    } finally { step.dispose(); }
+  };
+  try {
+    expect(advance(2)).toEqual(api.Searching(2));
+    expect(advance(0)).toEqual(api.Searching(2));
+    const finished = advance(1);
+    expect(finished).toEqual(api.Finished(incumbent, 3));
+    expect(advance(0)).toEqual(finished);
+    if (incumbent.$tag !== "Solved") throw new Error("Missing incumbent");
+    let end = board;
+    for (const action of incumbent.contents) end = engine.applyAction("golf", end, action);
+    expect(engine.won("golf", end)).toBe(true);
+  } finally { solver.dispose(); }
+});

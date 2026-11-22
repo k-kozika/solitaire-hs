@@ -40,7 +40,7 @@ See the [terminal interface](cli.md) and [solver](solver.md) pages for arguments
 cabal test all --test-show-details=direct
 ```
 
-The test suite is defined in [test/Spec.hs](../test/Spec.hs). It checks initial deals, reproducible seeds, card conservation, invalid definitions, fixed cards, pile selectors, game-specific move rules, automatic effects, victory detection, solver limits and solution replay, and the Haskell Wasm facade's game IDs and seed validation.
+The test suite starts in [test/Spec.hs](../test/Spec.hs), with focused solver regressions in [test/SolverSpec.hs](../test/SolverSpec.hs). It checks initial deals, reproducible seeds, card conservation, invalid definitions, fixed cards, pile selectors, game-specific move rules, automatic effects, and victory detection. Solver checks cover symmetry, shorter-path re-exploration, resumable shortening, retention and cache limits, exact-reference comparisons, and solution replay. The Haskell Wasm facade checks cover game IDs, seed validation, and solver references.
 
 The Wasm facade checks run as native Haskell tests. They do not instantiate the generated Wasm module or test a browser UI.
 
@@ -68,7 +68,8 @@ fmap (\board -> pileCards board (Pile Stock 1)) initial
 | [src/Solitaire/Engine.hs](../src/Solitaire/Engine.hs) | Board model, rule types, dealing, move execution, legal transitions, and goals |
 | [src/Solitaire/Games.hs](../src/Solitaire/Games.hs) | Game IDs and the shared game catalog |
 | [src/Solitaire/Games/](../src/Solitaire/Games/) | Individual game definitions |
-| [src/Solitaire/Solver.hs](../src/Solitaire/Solver.hs) | Bounded search over engine transitions |
+| [src/Solitaire/Solver.hs](../src/Solitaire/Solver.hs) | Public solver API |
+| [internal/Solitaire/Solver/Internal.hs](../internal/Solitaire/Solver/Internal.hs) | Search normalization, resumable search and shortening, and shared proofs |
 | [src/Solitaire/Wasm.hs](../src/Solitaire/Wasm.hs) | Pure engine facade and opaque solver references exported through bindgen |
 | [app/Main.hs](../app/Main.hs) | Interactive terminal interface |
 | [app/Solve.hs](../app/Solve.hs) | Solver command-line interface |

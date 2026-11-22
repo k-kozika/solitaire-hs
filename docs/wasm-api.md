@@ -177,8 +177,12 @@ try {
 Progress is `{ $tag: 'Searching', contents: expanded }`,
 `{ $tag: 'Finished', contents: [result, expanded] }`, or
 `{ $tag: 'RetentionLimit', contents: expanded }`. A finished result contains only
-`Solved` or `Exhausted`; a retention stop remains undetermined. Counts are cumulative
-per selected starting board. `advanceSolver` completes the slice before returning
+`Solved` or `Exhausted`; `RetentionLimit` remains undetermined. Counts are cumulative
+per selected starting board and include main search and solution shortening.
+Shortening keeps returning `Searching` until it finishes; a retention stop during
+shortening returns the valid incumbent as `Finished (Solved ...)`. The one-shot
+`solve` instead returns its best candidate when its budget ends during shortening.
+`advanceSolver` completes the slice before returning
 its `SolverStep`. It wraps the pure solver's `(SearchProgress, Solver)` pair because
 bindgen supports opaque references only as direct function arguments and results.
 

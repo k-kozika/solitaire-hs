@@ -8,6 +8,7 @@ import Solitaire.Games (freecell, games, golf, grandfathersClock, klondike, spid
 import Solitaire.Solver
 import qualified Solitaire.Wasm as Wasm
 import System.Exit (die)
+import qualified SolverSpec
 
 main :: IO ()
 main = do
@@ -25,6 +26,7 @@ main = do
   solverLimits
   solveInitialDeal
   solverSessions
+  SolverSpec.tests
   wasmSessions
   wasmApi
   putStrLn "All solitaire checks passed."
@@ -472,6 +474,12 @@ solveInitialDeal = do
     Solved actions -> do
       end <- succeed (foldM (applyAction klondike) board actions)
       check "Klondike solver wins from a seeded initial deal" (won klondike end)
+      middle <- succeed (foldM (applyAction klondike) board (take 20 actions))
+      case solve 3500 klondike middle of
+        Solved rest -> do
+          final <- succeed (foldM (applyAction klondike) middle rest)
+          check "Klondike solver wins from a seeded intermediate board" (won klondike final)
+        _ -> die "FAILED: Klondike intermediate board did not solve."
     _ -> die "FAILED: Klondike solver did not solve seed 7."
 
 up :: Rank -> Suit -> Entry
@@ -501,8 +509,8 @@ solverSessions = do
       b = Map.insert (tableau 1) [up Ten Hearts] a
       fresh = newSolver defaultSolverLimits golf a
       (first, saved) = advance 1 fresh
-      (batch, batchSolver) = advance 2 fresh
-      (split, splitSolver) = advance 1 saved
+      (batch, batchSolver) = advance 3 fresh
+      (split, splitSolver) = advance 2 saved
   check "Zero and negative session budgets leave an unfinished search untouched" $
     fst (advance 0 fresh) == Searching 0 && fst (advance (-4) fresh) == Searching 0
   check "Splitting budgets preserves result, path, expansion count and generated work" $
@@ -516,7 +524,7 @@ solverSessions = do
       resumed = selectBoard a otherDone
   check "A to B to A resumes A without sharing B's visited set" $
     otherResult == Finished Exhausted 1 &&
-    fst (advance 0 resumed) == Searching 1 && fst (advance 1 resumed) == batch
+    fst (advance 0 resumed) == Searching 1 && fst (advance 2 resumed) == batch
   middle <- succeed (applyAction golf a (Move 1 (tableau 1) waste))
   let (reuse, reused) = advance 0 (selectBoard middle batchSolver)
   check "A solved path registers the remaining actions on intermediate boards" $
@@ -526,7 +534,7 @@ solverSessions = do
         (snd (advance 1 (newSolver (SolverLimits 1 1000) golf a))))
   check "Old inactive searches are evicted whole and restart safely" $
     retainedSearches (solverStats evicted) == 1 &&
-    fst (advance 0 evicted) == Searching 0 && fst (advance 2 evicted) == batch
+    fst (advance 0 evicted) == Searching 0 && fst (advance 3 evicted) == batch
   let tiny = newSolver (SolverLimits 8 2) golf a
       (stopped, intact) = advance 100 tiny
   check "Retention rejects an entire expansion and preserves its prior state" $
@@ -567,12 +575,14 @@ solverSessions = do
     RetentionLimit _ -> True
     _ -> False
   initial <- succeed (newGame klondike 7)
-  let (whole, _) = advance 3500 (newSolver (SolverLimits 8 1000000) klondike initial)
+  let (whole, wholeSolver) = advance 3500 (newSolver (SolverLimits 8 1000000) klondike initial)
       byChunks current = case advance 32 current of
         (Searching _, next) -> byChunks next
         (result, _) -> result
   check "Seeded initial deal has identical chunked and batch solution and budget use" $
     whole == byChunks (newSolver (SolverLimits 8 1000000) klondike initial)
+  check "Seeded shortening stops at its total expansion cap" $
+    shorteningExpansions (solverStats wholeSolver) == 512
 
 wasmSessions :: IO ()
 wasmSessions = do
