@@ -1,0 +1,14 @@
+{
+  "trials": 30,
+  "solved": 14,
+  "statuses": {
+    "ExpansionLimit": 16,
+    "Victory": 14
+  },
+  "total_process_seconds": 135.87980216598953,
+  "mean_peak_rss_mib": 67.32434895833333,
+  "max_peak_rss_mib": 89.82421875,
+  "median_actions": 131.0,
+  "min_actions": 123,
+  "max_actions": 152
+}

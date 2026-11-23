@@ -1,0 +1,36 @@
+Resolving dependencies...
+Build profile: -w ghc-9.10.3 -O2
+In order, the following will be built (use -v for more details):
+ - solitaire-hs-0.1.0.0 (lib) (file internal/Solitaire/Solver/Rules.hs changed)
+ - solitaire-hs-0.1.0.0 (test:solitaire-hs-test) (dependency rebuilt)
+Preprocessing library for solitaire-hs-0.1.0.0...
+Building library for solitaire-hs-0.1.0.0...
+[ 1 of 14] Compiling Solitaire.Engine ( src/Solitaire/Engine.hs, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/opt/build/Solitaire/Engine.o, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/opt/build/Solitaire/Engine.dyn_o ) [Source file changed]
+[ 2 of 14] Compiling Solitaire.Games.FreeCell ( src/Solitaire/Games/FreeCell.hs, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/opt/build/Solitaire/Games/FreeCell.o, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/opt/build/Solitaire/Games/FreeCell.dyn_o ) [Solitaire.Engine changed]
+[ 3 of 14] Compiling Solitaire.Games.Golf ( src/Solitaire/Games/Golf.hs, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/opt/build/Solitaire/Games/Golf.o, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/opt/build/Solitaire/Games/Golf.dyn_o ) [Solitaire.Engine changed]
+[ 4 of 14] Compiling Solitaire.Games.GrandfathersClock ( src/Solitaire/Games/GrandfathersClock.hs, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/opt/build/Solitaire/Games/GrandfathersClock.o, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/opt/build/Solitaire/Games/GrandfathersClock.dyn_o ) [Solitaire.Engine changed]
+[ 5 of 14] Compiling Solitaire.Games.Klondike ( src/Solitaire/Games/Klondike.hs, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/opt/build/Solitaire/Games/Klondike.o, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/opt/build/Solitaire/Games/Klondike.dyn_o ) [Solitaire.Engine changed]
+[ 6 of 14] Compiling Solitaire.Games.Spider ( src/Solitaire/Games/Spider.hs, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/opt/build/Solitaire/Games/Spider.o, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/opt/build/Solitaire/Games/Spider.dyn_o ) [Solitaire.Engine changed]
+[ 7 of 14] Compiling Solitaire.Games.Yukon ( src/Solitaire/Games/Yukon.hs, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/opt/build/Solitaire/Games/Yukon.o, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/opt/build/Solitaire/Games/Yukon.dyn_o ) [Solitaire.Engine changed]
+[ 8 of 14] Compiling Solitaire.Games  ( src/Solitaire/Games.hs, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/opt/build/Solitaire/Games.o, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/opt/build/Solitaire/Games.dyn_o ) [Solitaire.Engine changed]
+[ 9 of 14] Compiling Solitaire.Solver.Internal ( internal/Solitaire/Solver/Internal.hs, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/opt/build/Solitaire/Solver/Internal.o, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/opt/build/Solitaire/Solver/Internal.dyn_o ) [Solitaire.Engine changed]
+[10 of 14] Compiling Solitaire.Solver.Rules ( internal/Solitaire/Solver/Rules.hs, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/opt/build/Solitaire/Solver/Rules.o, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/opt/build/Solitaire/Solver/Rules.dyn_o ) [Source file changed]
+[11 of 14] Compiling Solitaire.Solver.Beam ( src/Solitaire/Solver/Beam.hs, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/opt/build/Solitaire/Solver/Beam.o, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/opt/build/Solitaire/Solver/Beam.dyn_o ) [Source file changed]
+[13 of 14] Compiling Solitaire.Solver.Strategies ( src/Solitaire/Solver/Strategies.hs, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/opt/build/Solitaire/Solver/Strategies.o, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/opt/build/Solitaire/Solver/Strategies.dyn_o ) [Source file changed]
+[14 of 14] Compiling Solitaire.Wasm   ( src/Solitaire/Wasm.hs, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/opt/build/Solitaire/Wasm.o, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/opt/build/Solitaire/Wasm.dyn_o ) [Solitaire.Engine changed]
+Preprocessing test suite 'solitaire-hs-test' for solitaire-hs-0.1.0.0...
+Building test suite 'solitaire-hs-test' for solitaire-hs-0.1.0.0...
+[1 of 6] Compiling Solitaire.Solver.Internal ( internal/Solitaire/Solver/Internal.hs, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/t/solitaire-hs-test/opt/build/solitaire-hs-test/solitaire-hs-test-tmp/Solitaire/Solver/Internal.o ) [Solitaire.Engine changed]
+[2 of 6] Compiling Solitaire.Solver.Rules ( internal/Solitaire/Solver/Rules.hs, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/t/solitaire-hs-test/opt/build/solitaire-hs-test/solitaire-hs-test-tmp/Solitaire/Solver/Rules.o ) [Source file changed]
+[3 of 6] Compiling BeamSpec         ( test/BeamSpec.hs, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/t/solitaire-hs-test/opt/build/solitaire-hs-test/solitaire-hs-test-tmp/BeamSpec.o ) [Source file changed]
+[4 of 6] Compiling SolverSpec       ( test/SolverSpec.hs, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/t/solitaire-hs-test/opt/build/solitaire-hs-test/solitaire-hs-test-tmp/SolverSpec.o ) [Solitaire.Engine changed]
+[5 of 6] Compiling StrategySpec     ( test/StrategySpec.hs, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/t/solitaire-hs-test/opt/build/solitaire-hs-test/solitaire-hs-test-tmp/StrategySpec.o ) [Solitaire.Engine changed]
+[6 of 6] Compiling Main             ( test/Spec.hs, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/t/solitaire-hs-test/opt/build/solitaire-hs-test/solitaire-hs-test-tmp/Main.o ) [Source file changed]
+[7 of 7] Linking dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/t/solitaire-hs-test/opt/build/solitaire-hs-test/solitaire-hs-test [Objects changed]
+Running 1 test suites...
+Test suite solitaire-hs-test: RUNNING...
+All solitaire checks passed.
+Test suite solitaire-hs-test: PASS
+Test suite logged to:
+/home/kozika/Workspace/solitaire-hs/./dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/t/solitaire-hs-test/opt/test/solitaire-hs-0.1.0.0-solitaire-hs-test.log
+1 of 1 test suites (1 of 1 test cases) passed.

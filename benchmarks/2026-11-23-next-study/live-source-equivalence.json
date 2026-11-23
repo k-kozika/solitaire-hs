@@ -1,0 +1,82 @@
+[
+  {
+    "file": "src/Solitaire/Solver.hs",
+    "matches_frozen_baseline": true
+  },
+  {
+    "file": "src/Solitaire/Games.hs",
+    "matches_frozen_baseline": true
+  },
+  {
+    "file": "src/Solitaire/Engine.hs",
+    "matches_frozen_baseline": true
+  },
+  {
+    "file": "src/Solitaire/Wasm.hs",
+    "matches_frozen_baseline": true
+  },
+  {
+    "file": "src/Solitaire/Games/Yukon.hs",
+    "matches_frozen_baseline": true
+  },
+  {
+    "file": "src/Solitaire/Games/GrandfathersClock.hs",
+    "matches_frozen_baseline": true
+  },
+  {
+    "file": "src/Solitaire/Games/Spider.hs",
+    "matches_frozen_baseline": true
+  },
+  {
+    "file": "src/Solitaire/Games/Golf.hs",
+    "matches_frozen_baseline": true
+  },
+  {
+    "file": "src/Solitaire/Games/Klondike.hs",
+    "matches_frozen_baseline": true
+  },
+  {
+    "file": "src/Solitaire/Games/FreeCell.hs",
+    "matches_frozen_baseline": true
+  },
+  {
+    "file": "src/Solitaire/Solver/Strategies.hs",
+    "matches_frozen_baseline": true
+  },
+  {
+    "file": "src/Solitaire/Solver/Beam.hs",
+    "matches_frozen_baseline": true
+  },
+  {
+    "file": "internal/Solitaire/Solver/Internal.hs",
+    "matches_frozen_baseline": true
+  },
+  {
+    "file": "internal/Solitaire/Solver/Rules.hs",
+    "matches_frozen_baseline": true
+  },
+  {
+    "file": "test/StrategySpec.hs",
+    "matches_frozen_baseline": true
+  },
+  {
+    "file": "test/BeamSpec.hs",
+    "matches_frozen_baseline": true
+  },
+  {
+    "file": "test/Spec.hs",
+    "matches_frozen_baseline": true
+  },
+  {
+    "file": "test/SolverSpec.hs",
+    "matches_frozen_baseline": true
+  },
+  {
+    "file": "app/BeamBenchmark.hs",
+    "matches_frozen_baseline": true
+  },
+  {
+    "file": "solitire-hs.cabal",
+    "matches_frozen_baseline": true
+  }
+]

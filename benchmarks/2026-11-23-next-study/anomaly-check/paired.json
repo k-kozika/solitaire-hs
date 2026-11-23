@@ -1,0 +1,74 @@
+[
+  {
+    "variant": "baseline",
+    "game": "spider",
+    "seed": 3198550308811703425,
+    "index": 3,
+    "repeat": 1,
+    "baseline_status": "ExpansionLimit",
+    "status": "ExpansionLimit",
+    "mismatches": [],
+    "baseline_seconds": 3.7367368589912076,
+    "seconds": 3.7367368589912076
+  },
+  {
+    "variant": "baseline",
+    "game": "spider",
+    "seed": 3198550308811703425,
+    "index": 3,
+    "repeat": 2,
+    "baseline_status": "ExpansionLimit",
+    "status": "ExpansionLimit",
+    "mismatches": [],
+    "baseline_seconds": 3.7811589810007717,
+    "seconds": 3.7811589810007717
+  },
+  {
+    "variant": "baseline",
+    "game": "spider",
+    "seed": 3198550308811703425,
+    "index": 3,
+    "repeat": 0,
+    "baseline_status": "ExpansionLimit",
+    "status": "ExpansionLimit",
+    "mismatches": [],
+    "baseline_seconds": 3.7707303969946224,
+    "seconds": 3.7707303969946224
+  },
+  {
+    "variant": "recovery-cap",
+    "game": "spider",
+    "seed": 3198550308811703425,
+    "index": 3,
+    "repeat": 1,
+    "baseline_status": "ExpansionLimit",
+    "status": "ExpansionLimit",
+    "mismatches": [],
+    "baseline_seconds": 3.7367368589912076,
+    "seconds": 4.066815783997299
+  },
+  {
+    "variant": "recovery-cap",
+    "game": "spider",
+    "seed": 3198550308811703425,
+    "index": 3,
+    "repeat": 2,
+    "baseline_status": "ExpansionLimit",
+    "status": "ExpansionLimit",
+    "mismatches": [],
+    "baseline_seconds": 3.7811589810007717,
+    "seconds": 3.8062359709874727
+  },
+  {
+    "variant": "recovery-cap",
+    "game": "spider",
+    "seed": 3198550308811703425,
+    "index": 3,
+    "repeat": 0,
+    "baseline_status": "ExpansionLimit",
+    "status": "ExpansionLimit",
+    "mismatches": [],
+    "baseline_seconds": 3.7707303969946224,
+    "seconds": 3.77688546499121
+  }
+]

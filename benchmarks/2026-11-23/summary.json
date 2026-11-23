@@ -1,0 +1,284 @@
+[
+  {
+    "game": "klondike",
+    "algorithm": "current",
+    "trials": 30,
+    "solved": 13,
+    "statuses": {
+      "ExpansionLimit": 17,
+      "Victory": 13
+    },
+    "total_process_seconds": 29.63612251696759,
+    "complete_statistics_trials": 30,
+    "total_search_seconds": 29.224457399,
+    "median_actions": 159,
+    "min_actions": 110,
+    "mean_peak_rss_mib": 89.98736979166667,
+    "max_peak_rss_mib": 230.7578125,
+    "total_allocated_gib": 106.66884776204824,
+    "total_gc_seconds": 5.334867543
+  },
+  {
+    "game": "klondike",
+    "algorithm": "bfs",
+    "trials": 30,
+    "solved": 0,
+    "statuses": {
+      "ExpansionLimit": 30
+    },
+    "total_process_seconds": 19.074518433073536,
+    "complete_statistics_trials": 30,
+    "total_search_seconds": 18.86194242,
+    "median_actions": null,
+    "min_actions": null,
+    "mean_peak_rss_mib": 41.333984375,
+    "max_peak_rss_mib": 60.95703125,
+    "total_allocated_gib": 72.41142190992832,
+    "total_gc_seconds": 2.416545663
+  },
+  {
+    "game": "klondike",
+    "algorithm": "greedy",
+    "trials": 30,
+    "solved": 13,
+    "statuses": {
+      "ExpansionLimit": 17,
+      "Victory": 13
+    },
+    "total_process_seconds": 19.174393995956052,
+    "complete_statistics_trials": 30,
+    "total_search_seconds": 18.941605267,
+    "median_actions": 159,
+    "min_actions": 110,
+    "mean_peak_rss_mib": 48.41158854166667,
+    "max_peak_rss_mib": 108.96875,
+    "total_allocated_gib": 80.73950906097889,
+    "total_gc_seconds": 2.595721948
+  },
+  {
+    "game": "klondike",
+    "algorithm": "weighted-astar",
+    "trials": 30,
+    "solved": 15,
+    "statuses": {
+      "ExpansionLimit": 15,
+      "Victory": 15
+    },
+    "total_process_seconds": 22.832584217074327,
+    "complete_statistics_trials": 30,
+    "total_search_seconds": 22.522371575,
+    "median_actions": 147,
+    "min_actions": 112,
+    "mean_peak_rss_mib": 57.70260416666667,
+    "max_peak_rss_mib": 192.0546875,
+    "total_allocated_gib": 93.97757786512375,
+    "total_gc_seconds": 3.499316147
+  },
+  {
+    "game": "klondike",
+    "algorithm": "bounded-best-first",
+    "trials": 30,
+    "solved": 12,
+    "statuses": {
+      "ExpansionLimit": 11,
+      "Pruned": 7,
+      "Victory": 12
+    },
+    "total_process_seconds": 20.442161345039494,
+    "complete_statistics_trials": 30,
+    "total_search_seconds": 20.298903145,
+    "median_actions": 167.0,
+    "min_actions": 140,
+    "mean_peak_rss_mib": 24.298958333333335,
+    "max_peak_rss_mib": 27.9921875,
+    "total_allocated_gib": 87.61886667460203,
+    "total_gc_seconds": 2.244787233
+  },
+  {
+    "game": "spider",
+    "algorithm": "current",
+    "trials": 30,
+    "solved": 0,
+    "statuses": {
+      "ExpansionLimit": 29,
+      "Timeout": 1
+    },
+    "total_process_seconds": 142.4571536370495,
+    "complete_statistics_trials": 29,
+    "total_search_seconds": null,
+    "median_actions": null,
+    "min_actions": null,
+    "mean_peak_rss_mib": 247.938671875,
+    "max_peak_rss_mib": 501.03125,
+    "total_allocated_gib": null,
+    "total_gc_seconds": null
+  },
+  {
+    "game": "spider",
+    "algorithm": "bfs",
+    "trials": 30,
+    "solved": 0,
+    "statuses": {
+      "ExpansionLimit": 30
+    },
+    "total_process_seconds": 51.884649561019614,
+    "complete_statistics_trials": 30,
+    "total_search_seconds": 51.385297908,
+    "median_actions": null,
+    "min_actions": null,
+    "mean_peak_rss_mib": 105.69153645833333,
+    "max_peak_rss_mib": 111.82421875,
+    "total_allocated_gib": 147.27650368958712,
+    "total_gc_seconds": 6.426683196
+  },
+  {
+    "game": "spider",
+    "algorithm": "greedy",
+    "trials": 30,
+    "solved": 0,
+    "statuses": {
+      "ExpansionLimit": 30
+    },
+    "total_process_seconds": 71.44440487588872,
+    "complete_statistics_trials": 30,
+    "total_search_seconds": 70.678101394,
+    "median_actions": null,
+    "min_actions": null,
+    "mean_peak_rss_mib": 147.37174479166666,
+    "max_peak_rss_mib": 418.0,
+    "total_allocated_gib": 230.92279689759016,
+    "total_gc_seconds": 8.797287912
+  },
+  {
+    "game": "spider",
+    "algorithm": "weighted-astar",
+    "trials": 30,
+    "solved": 0,
+    "statuses": {
+      "ExpansionLimit": 30
+    },
+    "total_process_seconds": 55.4400179850054,
+    "complete_statistics_trials": 30,
+    "total_search_seconds": 55.074566889,
+    "median_actions": null,
+    "min_actions": null,
+    "mean_peak_rss_mib": 74.21731770833334,
+    "max_peak_rss_mib": 202.87109375,
+    "total_allocated_gib": 147.69430073350668,
+    "total_gc_seconds": 4.935116094
+  },
+  {
+    "game": "spider",
+    "algorithm": "bounded-best-first",
+    "trials": 30,
+    "solved": 0,
+    "statuses": {
+      "ExpansionLimit": 29,
+      "Pruned": 1
+    },
+    "total_process_seconds": 56.66491052589845,
+    "complete_statistics_trials": 30,
+    "total_search_seconds": 56.494020983,
+    "median_actions": null,
+    "min_actions": null,
+    "mean_peak_rss_mib": 25.697265625,
+    "max_peak_rss_mib": 25.99609375,
+    "total_allocated_gib": 155.55008532106876,
+    "total_gc_seconds": 3.565631619
+  },
+  {
+    "game": "freecell",
+    "algorithm": "current",
+    "trials": 30,
+    "solved": 17,
+    "statuses": {
+      "ExpansionLimit": 13,
+      "Victory": 17
+    },
+    "total_process_seconds": 112.51621004805202,
+    "complete_statistics_trials": 30,
+    "total_search_seconds": 110.962153285,
+    "median_actions": 99,
+    "min_actions": 88,
+    "mean_peak_rss_mib": 248.68059895833332,
+    "max_peak_rss_mib": 491.69140625,
+    "total_allocated_gib": 354.6131836697459,
+    "total_gc_seconds": 21.355149957
+  },
+  {
+    "game": "freecell",
+    "algorithm": "bfs",
+    "trials": 30,
+    "solved": 0,
+    "statuses": {
+      "ExpansionLimit": 30
+    },
+    "total_process_seconds": 38.62019987893291,
+    "complete_statistics_trials": 30,
+    "total_search_seconds": 38.331039264,
+    "median_actions": null,
+    "min_actions": null,
+    "mean_peak_rss_mib": 55.92408854166667,
+    "max_peak_rss_mib": 95.87890625,
+    "total_allocated_gib": 153.9474701732397,
+    "total_gc_seconds": 3.266796272
+  },
+  {
+    "game": "freecell",
+    "algorithm": "greedy",
+    "trials": 30,
+    "solved": 17,
+    "statuses": {
+      "ExpansionLimit": 13,
+      "Victory": 17
+    },
+    "total_process_seconds": 71.90139425900998,
+    "complete_statistics_trials": 30,
+    "total_search_seconds": 70.973429634,
+    "median_actions": 99,
+    "min_actions": 88,
+    "mean_peak_rss_mib": 168.269921875,
+    "max_peak_rss_mib": 396.62890625,
+    "total_allocated_gib": 249.75329848378897,
+    "total_gc_seconds": 11.658887588
+  },
+  {
+    "game": "freecell",
+    "algorithm": "weighted-astar",
+    "trials": 30,
+    "solved": 26,
+    "statuses": {
+      "ExpansionLimit": 4,
+      "Victory": 26
+    },
+    "total_process_seconds": 12.387670194002567,
+    "complete_statistics_trials": 30,
+    "total_search_seconds": 12.161558603,
+    "median_actions": 100.0,
+    "min_actions": 90,
+    "mean_peak_rss_mib": 37.741145833333334,
+    "max_peak_rss_mib": 342.73828125,
+    "total_allocated_gib": 54.752151004970074,
+    "total_gc_seconds": 1.695601855
+  },
+  {
+    "game": "freecell",
+    "algorithm": "bounded-best-first",
+    "trials": 30,
+    "solved": 25,
+    "statuses": {
+      "ExpansionLimit": 3,
+      "Pruned": 2,
+      "Victory": 25
+    },
+    "total_process_seconds": 13.517269802017836,
+    "complete_statistics_trials": 30,
+    "total_search_seconds": 13.395149099000001,
+    "median_actions": 101,
+    "min_actions": 90,
+    "mean_peak_rss_mib": 21.343880208333335,
+    "max_peak_rss_mib": 26.953125,
+    "total_allocated_gib": 58.05582081526518,
+    "total_gc_seconds": 1.399580963
+  }
+]

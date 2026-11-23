@@ -1,0 +1,43 @@
+--- internal/Solitaire/Solver/Rules.hs
++++ internal/Solitaire/Solver/Rules.hs
+@@ -28,13 +28,15 @@
+   , bufferPiles :: [Pile]
+   , vacancyWeights :: [(Pile, Int)]
+   , capacityGroups :: [(Group, Group)]
++  , keyGroups :: [[Pile]]
+   }
+ 
+ compileRules :: Definition -> Board -> SearchRules
+ compileRules def root = SearchRules def working patterns
+   [(pilesIn g root, order) | (g, order) <- patterns] preferred building keys stock
+-  (I.interchangeable simplified) (I.interchangeable simplified {stockRule = NoStock}) routes buffers vacancyPairs capacityPairs
+-  where
++  (I.interchangeable simplified) (I.interchangeable simplified {stockRule = NoStock}) routes buffers vacancyPairs capacityPairs (List.groupBy sameGroup keys)
++  where
++    sameGroup (Pile a _) (Pile b _) = a == b
+     allPiles = Map.keys root
+     group (Pile g _) = g
+     selects (ExactPile p) q = p == q
+@@ -113,17 +115,16 @@
+     if n == 0 then 0 else 1 + (n - 1) `div` count
+ 
+ ruleKey :: SearchRules -> Board -> Bytes.ByteString
+-ruleKey rules board = Bytes.pack (natural phase ++ concatMap (0 :) (Map.elems normalized))
++ruleKey rules board = Bytes.pack (natural phase ++ concatMap (0 :) normalized)
+   where
+     phase = rulePhase rules board
+     symmetric = case fixedStock rules of
+       Just (pile, _) | null (pileCards board pile) -> drainedSymmetry rules
+       _ -> ordinarySymmetry rules
+-    encoded = Map.fromList [(p, map encode (pileCards board p)) | p <- keyPiles rules]
+-    normalized = List.foldl' normalize encoded symmetric
+-    normalize piles g = let selected = [(p, entries) | (p@(Pile group _), entries) <- Map.toList piles, group == g]
+-      in List.foldl' (\acc (p, entries) -> Map.insert p entries acc) piles
+-           (zip (map fst selected) (List.sort (map snd selected)))
++    normalized = concat
++      [let values = [map encode (pileCards board p) | p <- piles]
++       in if g `elem` symmetric then List.sort values else values
++      | piles@(Pile g _ : _) <- keyGroups rules]
+     suits = fromEnum (maxBound :: Suit) - fromEnum (minBound :: Suit) + 1
+     cards = suits * (fromEnum (maxBound :: Rank) - fromEnum (minBound :: Rank) + 1)
+     encode (Entry face (Card r s)) = fromIntegral

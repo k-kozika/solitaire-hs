@@ -1,0 +1,5 @@
+stage,game,trials,solved,statuses,total_seconds,solved_median_seconds,solved_mean_seconds,median_actions,mean_peak_rss_mib,max_peak_rss_mib,allocated_gib,gc_seconds,recoveries,shorter_replacements,closure_alternatives
+02-deduplicate,klondike,30,19,"{'ExpansionLimit': 1, 'Pruned': 10, 'Victory': 19}",45.53819211805239,0.6154312849976122,0.7046615700023003,133,35.505208333333336,74.88671875,229.48704181611538,7.137580519,339,0,0
+02-deduplicate,spider,30,14,"{'ExpansionLimit': 16, 'Victory': 14}",122.03555646093446,3.7122379214997636,3.4553957742838457,131.0,85.357421875,107.84375,626.517227217555,16.923034581,0,0,0
+02-deduplicate,freecell,30,26,"{'ExpansionLimit': 1, 'Pruned': 3, 'Victory': 26}",46.50435173398,1.2485602529923199,1.3863008329219435,92.5,35.456119791666666,54.015625,241.98616155982018,6.071686437,173,0,0
+02-deduplicate,all,90,59,"{'ExpansionLimit': 18, 'Pruned': 13, 'Victory': 59}",214.07810031296685,1.225414627988357,1.6577615648472555,121,52.10625,107.84375,1097.9904305934906,30.132301537,512,0,0

@@ -1,0 +1,1 @@
+{"game":"klondike","algorithm":"bfs","seed":10620290963206940042,"status":"ExpansionLimit","actions":null,"search_seconds":0.781999540,"expansions":10000,"shortening_expansions":0,"generated_transitions":68089,"peak_frontier":3303,"peak_visited":13301,"discarded_nodes":0,"allocated_bytes":3089184896,"max_live_bytes":12304344,"gc_seconds":0.070719057,"solution":""}

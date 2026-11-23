@@ -1,0 +1,193 @@
+[
+  {
+    "variant": "baseline",
+    "game": "freecell",
+    "seed": 9110180508749063986,
+    "index": 2,
+    "repeat": 0,
+    "baseline_status": "Pruned",
+    "status": "Pruned",
+    "mismatches": [],
+    "baseline_seconds": 10.61238880601013,
+    "seconds": 10.61238880601013
+  },
+  {
+    "variant": "closure-cache",
+    "game": "freecell",
+    "seed": 9110180508749063986,
+    "index": 2,
+    "repeat": 0,
+    "baseline_status": "Pruned",
+    "status": "Pruned",
+    "mismatches": [],
+    "baseline_seconds": 10.61238880601013,
+    "seconds": 10.662839173979592
+  },
+  {
+    "variant": "closure-only",
+    "game": "freecell",
+    "seed": 9110180508749063986,
+    "index": 2,
+    "repeat": 0,
+    "baseline_status": "Pruned",
+    "status": "Pruned",
+    "mismatches": [],
+    "baseline_seconds": 10.61238880601013,
+    "seconds": 10.378616314992541
+  },
+  {
+    "variant": "closure-priority",
+    "game": "freecell",
+    "seed": 9110180508749063986,
+    "index": 2,
+    "repeat": 0,
+    "baseline_status": "Pruned",
+    "status": "Pruned",
+    "mismatches": [],
+    "baseline_seconds": 10.61238880601013,
+    "seconds": 10.51531808800064
+  },
+  {
+    "variant": "closure-reserve",
+    "game": "freecell",
+    "seed": 9110180508749063986,
+    "index": 2,
+    "repeat": 0,
+    "baseline_status": "Pruned",
+    "status": "Pruned",
+    "mismatches": [],
+    "baseline_seconds": 10.61238880601013,
+    "seconds": 10.32744827400893
+  },
+  {
+    "variant": "diverse",
+    "game": "freecell",
+    "seed": 9110180508749063986,
+    "index": 2,
+    "repeat": 0,
+    "baseline_status": "Pruned",
+    "status": "Victory",
+    "mismatches": [
+      "status",
+      "actions",
+      "solution",
+      "expansions",
+      "branch_expansions",
+      "closure_scans",
+      "generated_transitions",
+      "peak_visited",
+      "best_progress",
+      "recoveries",
+      "recovered_nodes",
+      "peak_reserve"
+    ],
+    "baseline_seconds": 10.61238880601013,
+    "seconds": 5.9834372750192415
+  },
+  {
+    "variant": "diversity-only",
+    "game": "freecell",
+    "seed": 9110180508749063986,
+    "index": 2,
+    "repeat": 0,
+    "baseline_status": "Pruned",
+    "status": "Victory",
+    "mismatches": [
+      "status",
+      "actions",
+      "solution",
+      "expansions",
+      "branch_expansions",
+      "closure_scans",
+      "generated_transitions",
+      "peak_visited",
+      "best_progress",
+      "recoveries",
+      "recovered_nodes",
+      "peak_reserve"
+    ],
+    "baseline_seconds": 10.61238880601013,
+    "seconds": 6.196308971004328
+  },
+  {
+    "variant": "key-plan",
+    "game": "freecell",
+    "seed": 9110180508749063986,
+    "index": 2,
+    "repeat": 0,
+    "baseline_status": "Pruned",
+    "status": "Pruned",
+    "mismatches": [],
+    "baseline_seconds": 10.61238880601013,
+    "seconds": 9.356071115005761
+  },
+  {
+    "variant": "recovery-cap",
+    "game": "freecell",
+    "seed": 9110180508749063986,
+    "index": 2,
+    "repeat": 0,
+    "baseline_status": "Pruned",
+    "status": "ExpansionLimit",
+    "mismatches": [
+      "status",
+      "expansions",
+      "branch_expansions",
+      "closure_scans",
+      "generated_transitions",
+      "recoveries",
+      "recovered_nodes"
+    ],
+    "baseline_seconds": 10.61238880601013,
+    "seconds": 20.552966165007092
+  },
+  {
+    "variant": "recovery-schedule",
+    "game": "freecell",
+    "seed": 9110180508749063986,
+    "index": 2,
+    "repeat": 0,
+    "baseline_status": "Pruned",
+    "status": "Pruned",
+    "mismatches": [
+      "expansions",
+      "branch_expansions",
+      "closure_scans",
+      "generated_transitions"
+    ],
+    "baseline_seconds": 10.61238880601013,
+    "seconds": 10.028791274991818
+  },
+  {
+    "variant": "routes",
+    "game": "freecell",
+    "seed": 9110180508749063986,
+    "index": 2,
+    "repeat": 0,
+    "baseline_status": "Pruned",
+    "status": "Pruned",
+    "mismatches": [],
+    "baseline_seconds": 10.61238880601013,
+    "seconds": 6.400693933013827
+  },
+  {
+    "variant": "score-space",
+    "game": "freecell",
+    "seed": 9110180508749063986,
+    "index": 2,
+    "repeat": 0,
+    "baseline_status": "Pruned",
+    "status": "Pruned",
+    "mismatches": [
+      "expansions",
+      "branch_expansions",
+      "closure_scans",
+      "generated_transitions",
+      "peak_visited",
+      "recovered_nodes",
+      "peak_reserve"
+    ],
+    "baseline_seconds": 10.61238880601013,
+    "seconds": 11.362514932989143
+  }
+]

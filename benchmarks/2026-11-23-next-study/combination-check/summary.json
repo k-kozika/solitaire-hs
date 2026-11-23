@@ -1,0 +1,100 @@
+[
+  {
+    "variant": "final-search",
+    "game": "freecell",
+    "trials": 3,
+    "solved": 3,
+    "statuses": {
+      "Victory": 3
+    },
+    "total_seconds": 3.253801075014053,
+    "common_solved": 0,
+    "common_speedup": null,
+    "common_action_ratio": null,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "trace_mismatches": 0,
+    "max_rss_mib": 39.06640625,
+    "allocated_gib": 12.95687285810709,
+    "gc_seconds": 0.294429979,
+    "median_actions": 86,
+    "cache_hits": 0,
+    "avoided_closure_scans": 0,
+    "scheduled_recoveries": 0,
+    "recoveries": 0
+  },
+  {
+    "variant": "final-search",
+    "game": "klondike",
+    "trials": 3,
+    "solved": 2,
+    "statuses": {
+      "Pruned": 1,
+      "Victory": 2
+    },
+    "total_seconds": 2.5355954399856273,
+    "common_solved": 0,
+    "common_speedup": null,
+    "common_action_ratio": null,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "trace_mismatches": 0,
+    "max_rss_mib": 38.1484375,
+    "allocated_gib": 11.633025869727135,
+    "gc_seconds": 0.233642662,
+    "median_actions": 122.0,
+    "cache_hits": 0,
+    "avoided_closure_scans": 0,
+    "scheduled_recoveries": 0,
+    "recoveries": 32
+  },
+  {
+    "variant": "final-search",
+    "game": "spider",
+    "trials": 4,
+    "solved": 4,
+    "statuses": {
+      "Victory": 4
+    },
+    "total_seconds": 12.804934477986535,
+    "common_solved": 0,
+    "common_speedup": null,
+    "common_action_ratio": null,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "trace_mismatches": 0,
+    "max_rss_mib": 68.94921875,
+    "allocated_gib": 62.08370332419872,
+    "gc_seconds": 0.9595046110000001,
+    "median_actions": 126.0,
+    "cache_hits": 0,
+    "avoided_closure_scans": 0,
+    "scheduled_recoveries": 0,
+    "recoveries": 0
+  },
+  {
+    "variant": "final-search",
+    "game": "all",
+    "trials": 10,
+    "solved": 9,
+    "statuses": {
+      "Pruned": 1,
+      "Victory": 9
+    },
+    "total_seconds": 18.594330992986215,
+    "common_solved": 0,
+    "common_speedup": null,
+    "common_action_ratio": null,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "trace_mismatches": 0,
+    "max_rss_mib": 68.94921875,
+    "allocated_gib": 86.67360205203295,
+    "gc_seconds": 1.487577252,
+    "median_actions": 125,
+    "cache_hits": 0,
+    "avoided_closure_scans": 0,
+    "scheduled_recoveries": 0,
+    "recoveries": 32
+  }
+]

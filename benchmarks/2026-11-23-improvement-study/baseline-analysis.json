@@ -1,0 +1,116 @@
+[
+  {
+    "game": "klondike",
+    "status": "Victory",
+    "trials": 19,
+    "mean_work": 88094.42105263157,
+    "mean_branch_expansions": 8274.526315789473,
+    "mean_closure_scans": 79819.8947368421,
+    "mean_closure_moves": 0,
+    "closure_work_fraction": 0.9060720733853748,
+    "min_work": 55520,
+    "max_work": 177775,
+    "all_retained_expanded": false,
+    "best_progress_histogram": {
+      "52": 19
+    }
+  },
+  {
+    "game": "klondike",
+    "status": "Pruned",
+    "trials": 11,
+    "mean_work": 83263.09090909091,
+    "mean_branch_expansions": 9062.818181818182,
+    "mean_closure_scans": 74200.27272727272,
+    "mean_closure_moves": 0,
+    "closure_work_fraction": 0.8911544349018554,
+    "min_work": 29667,
+    "max_work": 290513,
+    "all_retained_expanded": true,
+    "best_progress_histogram": {
+      "2": 1,
+      "8": 2,
+      "18": 1,
+      "19": 1,
+      "23": 3,
+      "27": 1,
+      "31": 1,
+      "32": 1
+    }
+  },
+  {
+    "game": "spider",
+    "status": "Victory",
+    "trials": 14,
+    "mean_work": 374165.28571428574,
+    "mean_branch_expansions": 10134.42857142857,
+    "mean_closure_scans": 364030.85714285716,
+    "mean_closure_moves": 153196.35714285713,
+    "closure_work_fraction": 0.972914567549788,
+    "min_work": 182521,
+    "max_work": 455927,
+    "all_retained_expanded": false,
+    "best_progress_histogram": {
+      "104": 14
+    }
+  },
+  {
+    "game": "spider",
+    "status": "ExpansionLimit",
+    "trials": 16,
+    "mean_work": 500000,
+    "mean_branch_expansions": 12416.875,
+    "mean_closure_scans": 487583.125,
+    "mean_closure_moves": 198563.1875,
+    "closure_work_fraction": 0.97516625,
+    "min_work": 500000,
+    "max_work": 500000,
+    "all_retained_expanded": false,
+    "best_progress_histogram": {
+      "0": 1,
+      "13": 3,
+      "26": 3,
+      "39": 4,
+      "52": 2,
+      "78": 3
+    }
+  },
+  {
+    "game": "freecell",
+    "status": "Victory",
+    "trials": 23,
+    "mean_work": 211661,
+    "mean_branch_expansions": 5965.695652173913,
+    "mean_closure_scans": 205695.30434782608,
+    "mean_closure_moves": 0,
+    "closure_work_fraction": 0.9718148565291956,
+    "min_work": 138827,
+    "max_work": 325210,
+    "all_retained_expanded": false,
+    "best_progress_histogram": {
+      "52": 23
+    }
+  },
+  {
+    "game": "freecell",
+    "status": "Pruned",
+    "trials": 7,
+    "mean_work": 73745.42857142857,
+    "mean_branch_expansions": 3794.1428571428573,
+    "mean_closure_scans": 69951.28571428571,
+    "mean_closure_moves": 0,
+    "closure_work_fraction": 0.9485508060548064,
+    "min_work": 17136,
+    "max_work": 160743,
+    "all_retained_expanded": true,
+    "best_progress_histogram": {
+      "7": 1,
+      "8": 1,
+      "9": 1,
+      "10": 1,
+      "13": 1,
+      "24": 1,
+      "31": 1
+    }
+  }
+]

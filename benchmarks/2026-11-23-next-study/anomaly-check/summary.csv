@@ -1,0 +1,5 @@
+variant,game,trials,solved,statuses,total_seconds,common_solved,common_speedup,common_action_ratio,new_wins,lost_wins,trace_mismatches,max_rss_mib,allocated_gib,gc_seconds,median_actions,cache_hits,avoided_closure_scans,scheduled_recoveries,recoveries
+baseline,spider,3,0,{'ExpansionLimit': 3},11.288626236986602,0,,,0,0,0,70.01171875,69.5078737065196,0.8631657340000001,,0,0,0,0
+baseline,all,3,0,{'ExpansionLimit': 3},11.288626236986602,0,,,0,0,0,70.01171875,69.5078737065196,0.8631657340000001,,0,0,0,0
+recovery-cap,spider,3,0,{'ExpansionLimit': 3},11.649937219975982,0,,,0,0,0,70.00390625,69.5078737065196,0.899585113,,0,0,0,0
+recovery-cap,all,3,0,{'ExpansionLimit': 3},11.649937219975982,0,,,0,0,0,70.00390625,69.5078737065196,0.899585113,,0,0,0,0

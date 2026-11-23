@@ -1,0 +1,152 @@
+{
+  "variants": [
+    "baseline",
+    "routes",
+    "closure-priority",
+    "closure-cache",
+    "recovery-schedule",
+    "recovery-cap",
+    "score-space",
+    "diversity-only",
+    "closure-only",
+    "closure-reserve",
+    "diverse"
+  ],
+  "seeds": [
+    10620290963206940042,
+    17796782789715123042,
+    9110180508749063986,
+    3198550308811703425,
+    10338987622228406492,
+    9948904155126699826,
+    6962079567425544065,
+    13576024748218740474,
+    542614340635066467,
+    18064895954620509054,
+    1861436442696699771,
+    12038813806620370133,
+    13415623520395460304,
+    12434154974955014641,
+    979395204279185425,
+    6311414928983742734,
+    12191904926770096172,
+    828840818795161925,
+    1119842422187694791,
+    5020412671691701281,
+    8690851016409152713,
+    15937923868556264055,
+    10426960852997114623,
+    4340031140759102094,
+    15283466103740095380,
+    13387154401059067431,
+    10876433362619874183,
+    13541961473084079213,
+    5934150883038151424,
+    7558598224793220118
+  ],
+  "indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "games": [
+    "klondike",
+    "spider",
+    "freecell"
+  ],
+  "repeat": 1,
+  "work": 500000,
+  "width": 64,
+  "depth": 500,
+  "timeout": 120.0,
+  "cases": [
+    "klondike:4",
+    "klondike:11",
+    "spider:12",
+    "spider:13",
+    "freecell:22",
+    "freecell:27"
+  ],
+  "profile": true,
+  "cpu": 0,
+  "heap_mib": 512,
+  "nursery_mib": 4,
+  "stack_mib": 64,
+  "platform": "Linux-7.3.5-1-cachyos-x86_64-with-glibc2.44",
+  "ghc": "9.10.3",
+  "binaries": {
+    "baseline": {
+      "path": "/home/kozika/Workspace/solitaire-hs/build/next-study/baseline/profile/beam-bench",
+      "sha256": "3a9c12fb5c241d1fe9ed03f1371ba6218824b22e63937fdef01d2aaccad2bbe0"
+    },
+    "routes": {
+      "path": "/home/kozika/Workspace/solitaire-hs/build/next-study/routes/profile/beam-bench",
+      "sha256": "c40f49afb57cdc228a7a632543a3012de94dfae0d135645509d59afec994dd93"
+    },
+    "closure-priority": {
+      "path": "/home/kozika/Workspace/solitaire-hs/build/next-study/closure-priority/profile/beam-bench",
+      "sha256": "fe3e2c23430e5604223013b9c592343d20bd85bc224bfb8274d1bca0eeaa956e"
+    },
+    "closure-cache": {
+      "path": "/home/kozika/Workspace/solitaire-hs/build/next-study/closure-cache/profile/beam-bench",
+      "sha256": "a9b6cbbdca92314509c55e55dc9f4c21411ecb97818efc326e97dbd6ffc7af70"
+    },
+    "recovery-schedule": {
+      "path": "/home/kozika/Workspace/solitaire-hs/build/next-study/recovery-schedule/profile/beam-bench",
+      "sha256": "cc1cb239698a6b674bc2bfd8383da4fd0b1c0ed89156ff4d250d34ba2a3c4bee"
+    },
+    "recovery-cap": {
+      "path": "/home/kozika/Workspace/solitaire-hs/build/next-study/recovery-cap/profile/beam-bench",
+      "sha256": "2e9431c1e84bd23af416bd7e9e2734029a52ac969c4ae0e3c37ec767d0452c40"
+    },
+    "score-space": {
+      "path": "/home/kozika/Workspace/solitaire-hs/build/next-study/score-space/profile/beam-bench",
+      "sha256": "951fa0cd2e1c016967fb1ef0e094173d3c0afa3b8b7a79f83d8517f035a5feb3"
+    },
+    "diversity-only": {
+      "path": "/home/kozika/Workspace/solitaire-hs/build/next-study/diversity-only/profile/beam-bench",
+      "sha256": "091a026da1bff823207691e4dc323532d46d8fdd71928af621dbd583e4fca642"
+    },
+    "closure-only": {
+      "path": "/home/kozika/Workspace/solitaire-hs/build/next-study/closure-only/profile/beam-bench",
+      "sha256": "699552b6f6912412b42f3182e772c402fc5677a97715c7816439ac5d51ebb0d9"
+    },
+    "closure-reserve": {
+      "path": "/home/kozika/Workspace/solitaire-hs/build/next-study/closure-reserve/profile/beam-bench",
+      "sha256": "764a08cd330a1cac61efcb71b41e9d4f2ce8a3037073d529a728d3f5d5af6974"
+    },
+    "diverse": {
+      "path": "/home/kozika/Workspace/solitaire-hs/build/next-study/diverse/profile/beam-bench",
+      "sha256": "ee0c8c9691d2972939bcdc81cc70e402b9139269cc3ad6c3c088a4e21282c8bf"
+    }
+  },
+  "source_manifest_sha256": "6ee9aee15f2c518182694d602d2ded211557c08f27d336062d009bd49850c78e",
+  "order": "shuffled game/seed/repeat blocks; shuffled variants inside each block; serial pinned processes"
+}

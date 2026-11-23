@@ -1,0 +1,83 @@
+[
+  {
+    "game": "klondike",
+    "trials": 30,
+    "solved": 19,
+    "statuses": {
+      "Pruned": 11,
+      "Victory": 19
+    },
+    "solved_process_seconds": {
+      "min": 0.4300591620267369,
+      "median": 0.7033800969948061,
+      "mean": 0.7793531923211718,
+      "max": 1.6461884180025663
+    },
+    "solved_search_seconds": {
+      "min": 0.425657939,
+      "median": 0.697146169,
+      "mean": 0.7740591734210526,
+      "max": 1.638884279
+    },
+    "total_process_seconds": 24.04227078909753,
+    "solved_total_process_seconds": 14.807710654102266,
+    "unsolved_total_process_seconds": 9.234560134995263,
+    "median_actions_solved": 133,
+    "mean_peak_rss_mib": 23.932421875,
+    "max_peak_rss_mib": 55.3125
+  },
+  {
+    "game": "spider",
+    "trials": 30,
+    "solved": 14,
+    "statuses": {
+      "ExpansionLimit": 16,
+      "Victory": 14
+    },
+    "solved_process_seconds": {
+      "min": 2.014974739984609,
+      "median": 4.154962241489557,
+      "mean": 3.894112692784152,
+      "max": 4.955974652984878
+    },
+    "solved_search_seconds": {
+      "min": 2.008263806,
+      "median": 4.1399927125,
+      "mean": 3.8819766757857144,
+      "max": 4.943202194
+    },
+    "total_process_seconds": 135.87980216598953,
+    "solved_total_process_seconds": 54.51757769897813,
+    "unsolved_total_process_seconds": 81.3622244670114,
+    "median_actions_solved": 131.0,
+    "mean_peak_rss_mib": 67.32434895833333,
+    "max_peak_rss_mib": 89.82421875
+  },
+  {
+    "game": "freecell",
+    "trials": 30,
+    "solved": 23,
+    "statuses": {
+      "Pruned": 7,
+      "Victory": 23
+    },
+    "solved_process_seconds": {
+      "min": 1.1429949550074525,
+      "median": 1.4990839599922765,
+      "mean": 1.5789969013016874,
+      "max": 2.4418748049938586
+    },
+    "solved_search_seconds": {
+      "min": 1.138011356,
+      "median": 1.494362646,
+      "mean": 1.5734072565217392,
+      "max": 2.43494081
+    },
+    "total_process_seconds": 40.69364883893286,
+    "solved_total_process_seconds": 36.31692872993881,
+    "unsolved_total_process_seconds": 4.37672010899405,
+    "median_actions_solved": 91,
+    "mean_peak_rss_mib": 25.509375,
+    "max_peak_rss_mib": 38.1875
+  }
+]

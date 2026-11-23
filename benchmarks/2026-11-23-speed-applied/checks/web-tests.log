@@ -1,0 +1,63 @@
+bun test v1.4.5 (a7733435c)
+
+test/board-layout.test.ts:
+(pass) board fitting > short columns retain normal cards, overlap and whitespace [0.67ms]
+(pass) board fitting > spends whitespace before compressing any column [0.42ms]
+(pass) board fitting > only the long column compresses while short columns keep their spacing [0.48ms]
+(pass) board fitting > multiple long columns get individual gaps and identical card sizes [0.14ms]
+(pass) board fitting > shrinks every card proportionally after the readable overlap limit [0.17ms]
+(pass) board fitting > new messages and a second reserve row are included in the budget [0.11ms]
+(pass) board fitting > moving, Undo or resizing restores the full size and normal overlap [0.20ms]
+(pass) board fitting > ten columns fit narrow screens and empty columns remain finite [0.20ms]
+(pass) board fitting > extremely short viewports retain chrome size and allow natural scrolling [0.11ms]
+
+test/wasm.test.ts:
+(pass) all six games preserve deterministic seeds and accept enumerated legal actions [1038.15ms]
+(pass) all enumerated initial legal actions can be applied and undone [1395.87ms]
+(pass) Klondike seed 7 has a legal winning hint path within the default budget [691.82ms]
+(pass) Wasm solver references preserve states, resume, reuse solution suffixes and validate lifetimes [301.41ms]
+(pass) Wasm sessions finish shortening before reporting and share its expansion budget [1.57ms]
+
+test/game.test.ts:
+(pass) deal seeds > preserves zero and all 64 bits without floating point [0.27ms]
+(pass) deal seeds > rejects overflow, negatives and non-decimal input [0.11ms]
+(pass) legal selection > compares structurally cloned piles and actions [0.37ms]
+(pass) legal selection > only selects exact legal prefixes and destinations [0.07ms]
+(pass) legal selection > hints never expose the identity of a face-down card [0.12ms]
+(pass) session accounting > commits winning moves once and freezes elapsed time [0.25ms]
+(pass) session accounting > draws count as one move and illegal moves do not commit [0.06ms]
+(pass) session accounting > engine errors preserve the original session [0.05ms]
+(pass) undo > does nothing before the first move and each fresh deal has empty history [0.06ms]
+(pass) undo > restores a winning move, legal actions and timer while advancing the revision [0.05ms]
+(pass) undo > undoes successive stock actions back to the initial deal and allows a new branch [0.06ms]
+(pass) undo > restores automatic reveals exactly and failed actions add no history [0.10ms]
+(pass) only exhaustive failure means no winning path [0.05ms]
+
+test/card-motion.test.ts:
+(pass) card motion planning > initial deals flip face-up cards quickly and keep the stock face down [5.43ms]
+(pass) card motion planning > Klondike deals from the stock to the new waste card, including the last stock card [0.20ms]
+(pass) card motion planning > Spider uses the same stock motion for ten columns with duplicate cards [0.51ms]
+(pass) card motion planning > moving a card flies face up while the exposed card flips in place [0.20ms]
+(pass) card motion planning > a stack moves together from each original card position [0.10ms]
+(pass) card motion planning > duplicate cards already in the destination stay still [0.06ms]
+(pass) card motion planning > moves from waste to foundation keep their original position and face [0.05ms]
+(pass) card motion planning > recycling and undoing a draw do not trigger an initial deal or draw animation [0.04ms]
+(pass) card motion planning > a stock card collected automatically still flies to its visible destination [0.06ms]
+(pass) card motion planning > starting a fresh deal replays the fast flip even for the same game and seed [0.03ms]
+(pass) card motion planning > batched draws remain stock deals instead of replaying the initial flip [0.06ms]
+
+test/analysis.test.ts:
+(pass) analysis lifecycle > moves and Undo reuse a worker, preserve the deal, and ignore stale revisions [0.93ms]
+(pass) analysis lifecycle > same-game new deals reset the solver and ignore old deal responses [0.08ms]
+(pass) analysis lifecycle > heartbeats allow continuation beyond the old deadline; silence terminates [120.73ms]
+(pass) analysis lifecycle > retention is undetermined, load/runtime errors are recoverable [0.34ms]
+(pass) analysis lifecycle > cancellation before ready keeps initialization and dispatches only the current board [0.18ms]
+(pass) worker loop adapts slices, resumes selections, releases deals and stops on terminal results [0.77ms]
+(pass) worker advance exceptions release references and report the affected request [0.14ms]
+(pass) worker progress exceptions release references and report the affected request [0.03ms]
+(pass) worker solver exceptions release references and report the affected request [0.01ms]
+
+ 47 pass
+ 0 fail
+ 1806 expect() calls
+Ran 47 tests across 5 files. [3.61s]

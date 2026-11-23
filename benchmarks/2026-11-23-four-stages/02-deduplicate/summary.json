@@ -1,0 +1,89 @@
+[
+  {
+    "stage": "02-deduplicate",
+    "game": "klondike",
+    "trials": 30,
+    "solved": 19,
+    "statuses": {
+      "ExpansionLimit": 1,
+      "Pruned": 10,
+      "Victory": 19
+    },
+    "total_seconds": 45.53819211805239,
+    "solved_median_seconds": 0.6154312849976122,
+    "solved_mean_seconds": 0.7046615700023003,
+    "median_actions": 133,
+    "mean_peak_rss_mib": 35.505208333333336,
+    "max_peak_rss_mib": 74.88671875,
+    "allocated_gib": 229.48704181611538,
+    "gc_seconds": 7.137580519,
+    "recoveries": 339,
+    "shorter_replacements": 0,
+    "closure_alternatives": 0
+  },
+  {
+    "stage": "02-deduplicate",
+    "game": "spider",
+    "trials": 30,
+    "solved": 14,
+    "statuses": {
+      "ExpansionLimit": 16,
+      "Victory": 14
+    },
+    "total_seconds": 122.03555646093446,
+    "solved_median_seconds": 3.7122379214997636,
+    "solved_mean_seconds": 3.4553957742838457,
+    "median_actions": 131.0,
+    "mean_peak_rss_mib": 85.357421875,
+    "max_peak_rss_mib": 107.84375,
+    "allocated_gib": 626.517227217555,
+    "gc_seconds": 16.923034581,
+    "recoveries": 0,
+    "shorter_replacements": 0,
+    "closure_alternatives": 0
+  },
+  {
+    "stage": "02-deduplicate",
+    "game": "freecell",
+    "trials": 30,
+    "solved": 26,
+    "statuses": {
+      "ExpansionLimit": 1,
+      "Pruned": 3,
+      "Victory": 26
+    },
+    "total_seconds": 46.50435173398,
+    "solved_median_seconds": 1.2485602529923199,
+    "solved_mean_seconds": 1.3863008329219435,
+    "median_actions": 92.5,
+    "mean_peak_rss_mib": 35.456119791666666,
+    "max_peak_rss_mib": 54.015625,
+    "allocated_gib": 241.98616155982018,
+    "gc_seconds": 6.071686437,
+    "recoveries": 173,
+    "shorter_replacements": 0,
+    "closure_alternatives": 0
+  },
+  {
+    "stage": "02-deduplicate",
+    "game": "all",
+    "trials": 90,
+    "solved": 59,
+    "statuses": {
+      "ExpansionLimit": 18,
+      "Pruned": 13,
+      "Victory": 59
+    },
+    "total_seconds": 214.07810031296685,
+    "solved_median_seconds": 1.225414627988357,
+    "solved_mean_seconds": 1.6577615648472555,
+    "median_actions": 121,
+    "mean_peak_rss_mib": 52.10625,
+    "max_peak_rss_mib": 107.84375,
+    "allocated_gib": 1097.9904305934906,
+    "gc_seconds": 30.132301537,
+    "recoveries": 512,
+    "shorter_replacements": 0,
+    "closure_alternatives": 0
+  }
+]

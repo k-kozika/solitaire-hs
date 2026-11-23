@@ -1,0 +1,32 @@
+[
+  {
+    "stage": "00-baseline",
+    "trials": 49,
+    "seconds": 76.00124931902974,
+    "actions": 5631
+  },
+  {
+    "stage": "01-recovery",
+    "trials": 49,
+    "seconds": 78.81741659986437,
+    "actions": 5631
+  },
+  {
+    "stage": "02-deduplicate",
+    "trials": 49,
+    "seconds": 70.54643326700898,
+    "actions": 5631
+  },
+  {
+    "stage": "03-shortest",
+    "trials": 49,
+    "seconds": 66.76343743203324,
+    "actions": 5628
+  },
+  {
+    "stage": "04-diverse",
+    "trials": 49,
+    "seconds": 83.90784255604376,
+    "actions": 5294
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "trials": 90,
+  "fields": [
+    "status",
+    "actions",
+    "solution",
+    "expansions",
+    "branch_expansions",
+    "closure_scans",
+    "closure_moves",
+    "generated_transitions",
+    "peak_frontier",
+    "peak_visited",
+    "best_progress",
+    "recoveries",
+    "recovered_nodes",
+    "peak_reserve"
+  ],
+  "mismatches": []
+}

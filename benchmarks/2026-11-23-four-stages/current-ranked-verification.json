@@ -1,0 +1,58 @@
+{
+  "binary_sha256": "919ffc1bdc6f28b22e63dfccc3a11ae018d00d31af4091b77d89433f8fbfe52d",
+  "fields": [
+    "status",
+    "actions",
+    "solution",
+    "expansions",
+    "branch_expansions",
+    "closure_scans",
+    "closure_moves",
+    "generated_transitions",
+    "peak_frontier",
+    "peak_visited",
+    "best_progress",
+    "recoveries",
+    "recovered_nodes",
+    "peak_reserve",
+    "shorter_replacements"
+  ],
+  "checks": [
+    {
+      "game": "klondike",
+      "index": 4,
+      "seed": 10338987622228406492,
+      "mismatches": []
+    },
+    {
+      "game": "klondike",
+      "index": 11,
+      "seed": 12038813806620370133,
+      "mismatches": []
+    },
+    {
+      "game": "spider",
+      "index": 12,
+      "seed": 13415623520395460304,
+      "mismatches": []
+    },
+    {
+      "game": "spider",
+      "index": 13,
+      "seed": 12434154974955014641,
+      "mismatches": []
+    },
+    {
+      "game": "freecell",
+      "index": 22,
+      "seed": 10426960852997114623,
+      "mismatches": []
+    },
+    {
+      "game": "freecell",
+      "index": 27,
+      "seed": 13541961473084079213,
+      "mismatches": []
+    }
+  ]
+}

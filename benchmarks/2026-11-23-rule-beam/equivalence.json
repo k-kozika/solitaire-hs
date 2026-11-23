@@ -1,0 +1,19 @@
+{
+  "trials": 30,
+  "matched_fields": [
+    "status",
+    "actions",
+    "solution",
+    "expansions",
+    "branch_expansions",
+    "closure_scans",
+    "closure_moves",
+    "generated_transitions",
+    "peak_frontier",
+    "peak_visited"
+  ],
+  "all_exactly_matched": true,
+  "matched_best_progress": true,
+  "old_total_seconds": 118.2184338310617,
+  "new_total_seconds": 137.92487307297415
+}

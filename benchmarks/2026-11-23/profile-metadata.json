@@ -1,0 +1,19 @@
+{
+  "timestamp_utc": "2026-11-23T00:21:26Z",
+  "binary": "/home/kozika/Workspace/solitaire-hs/build/benchmark-profile/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/x/solitaire-bench/opt/build/solitaire-bench/solitaire-bench",
+  "binary_sha256": "fe5f2c271a59c27a84a8a066dda57b3c351d0a49dacba7ac7cef698bc5fb5ed5",
+  "profiling_detail": "all-functions",
+  "timeout_seconds": 60,
+  "selection": "median process time among solved trials, otherwise among all trials",
+  "rts_flags": [
+    "-T",
+    "-s",
+    "-A4m",
+    "-M512m",
+    "-K64m",
+    "-p",
+    "-hy",
+    "-i0.02",
+    "-L40"
+  ]
+}

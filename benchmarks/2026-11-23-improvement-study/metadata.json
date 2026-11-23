@@ -1,0 +1,7 @@
+{
+  "purpose": "diagnostic counts only; no algorithm changes or timing comparison",
+  "binary_sha256": "f383c7a97c75cb35206243ad7993a3095c62567904e072a1ae76d4155582dd3e",
+  "baseline_source_sha256": "20be5ff987175ad94594e6bbab7507be309a17cf3a42bb947aa6301a61afcec7",
+  "diagnostic_source_sha256": "8195b58ca9aea8d91e4c35b135c20a0ea92962d9f387d21e8e82572c131d4bfd",
+  "selection": "median successful process time and highest-progress failed trial, per game"
+}

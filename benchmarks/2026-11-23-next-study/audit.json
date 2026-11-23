@@ -1,0 +1,91 @@
+{
+  "sources": {
+    "baseline": {
+      "files": 20,
+      "mismatches": []
+    },
+    "experiment": {
+      "files": 20,
+      "mismatches": []
+    },
+    "key-plan-source": {
+      "files": 20,
+      "mismatches": []
+    }
+  },
+  "binaries_verified": 26,
+  "suites": [
+    {
+      "suite": "anomaly-check",
+      "trials": 6,
+      "complete": true,
+      "successful_replays": 0,
+      "timeouts": 0,
+      "heap_limits": 0
+    },
+    {
+      "suite": "combination-check",
+      "trials": 10,
+      "complete": true,
+      "successful_replays": 9,
+      "timeouts": 0,
+      "heap_limits": 0
+    },
+    {
+      "suite": "equal-time",
+      "trials": 90,
+      "complete": true,
+      "successful_replays": 64,
+      "timeouts": 19,
+      "heap_limits": 0
+    },
+    {
+      "suite": "holdout",
+      "trials": 540,
+      "complete": true,
+      "successful_replays": 342,
+      "timeouts": 0,
+      "heap_limits": 0
+    },
+    {
+      "suite": "main",
+      "trials": 1080,
+      "complete": true,
+      "successful_replays": 704,
+      "timeouts": 0,
+      "heap_limits": 0
+    },
+    {
+      "suite": "profiles",
+      "trials": 66,
+      "complete": true,
+      "successful_replays": 42,
+      "timeouts": 0,
+      "heap_limits": 0
+    },
+    {
+      "suite": "profiles-failure",
+      "trials": 12,
+      "complete": true,
+      "successful_replays": 2,
+      "timeouts": 0,
+      "heap_limits": 0
+    },
+    {
+      "suite": "profiles-key",
+      "trials": 6,
+      "complete": true,
+      "successful_replays": 4,
+      "timeouts": 0,
+      "heap_limits": 0
+    },
+    {
+      "suite": "timing",
+      "trials": 180,
+      "complete": true,
+      "successful_replays": 108,
+      "timeouts": 0,
+      "heap_limits": 0
+    }
+  ]
+}

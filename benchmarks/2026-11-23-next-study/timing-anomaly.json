@@ -1,0 +1,39 @@
+{
+  "cases_added": [
+    "klondike:17",
+    "spider:8",
+    "spider:3"
+  ],
+  "comparison": {
+    "game": "spider",
+    "index": 3,
+    "baseline_process_seconds": 3.742567696986953,
+    "cap_process_seconds": 6.737948483001674,
+    "baseline_cpu_seconds": 3.725594,
+    "cap_cpu_seconds": 6.669132,
+    "mismatches": [],
+    "baseline_allocated_bytes": 24877837032,
+    "cap_allocated_bytes": 24877837032
+  },
+  "treatment": "Keep all main measurements; add these cases to paired repeated timing. No cause assigned.",
+  "recheck": {
+    "baseline": {
+      "process_seconds": [
+        3.7367368589912076,
+        3.7811589810007717,
+        3.7707303969946224
+      ],
+      "median_process_seconds": 3.7707303969946224
+    },
+    "recovery-cap": {
+      "process_seconds": [
+        4.066815783997299,
+        3.8062359709874727,
+        3.77688546499121
+      ],
+      "median_process_seconds": 3.8062359709874727
+    },
+    "trace_mismatches": 0,
+    "conclusion": "The original large duration gap was not reproduced; cause remains unassigned."
+  }
+}

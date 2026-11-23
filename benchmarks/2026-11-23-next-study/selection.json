@@ -1,0 +1,71 @@
+{
+  "rule": "Highest solved count among seven search changes on main 90; tie: fewer lost baseline wins, less total process time, name.",
+  "selected": "diversity-only",
+  "selected_main_summary": {
+    "variant": "diversity-only",
+    "game": "all",
+    "trials": 90,
+    "solved": 70,
+    "statuses": {
+      "ExpansionLimit": 11,
+      "Pruned": 9,
+      "Victory": 70
+    },
+    "total_seconds": 183.00139112593024,
+    "common_solved": 56,
+    "common_speedup": 1.0204947793926484,
+    "common_action_ratio": 0.9344388146783357,
+    "new_wins": 14,
+    "lost_wins": 3,
+    "trace_mismatches": 90,
+    "max_rss_mib": 89.578125,
+    "allocated_gib": 1007.3336697891355,
+    "gc_seconds": 12.919275227,
+    "median_actions": 112.5,
+    "cache_hits": 0,
+    "avoided_closure_scans": 0,
+    "scheduled_recoveries": 0,
+    "recoveries": 312
+  },
+  "combined_flags": [
+    "ROUTES",
+    "KEY_PLAN",
+    "DIVERSITY"
+  ],
+  "holdout_variants": [
+    "baseline",
+    "routes-key",
+    "final-search"
+  ],
+  "holdout_games": [
+    "klondike",
+    "spider",
+    "freecell",
+    "golf",
+    "yukon",
+    "grandfathers-clock"
+  ],
+  "holdout_seed_file": "holdout-seeds.json",
+  "holdout_seed_count": 30,
+  "equal_time": {
+    "seconds": 3,
+    "work_ceiling": 5000000,
+    "indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "games": [
+      "klondike",
+      "spider",
+      "freecell"
+    ]
+  }
+}

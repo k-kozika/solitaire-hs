@@ -1,0 +1,1 @@
+{"game":"spider","algorithm":"bfs","seed":3198550308811703425,"status":"ExpansionLimit","actions":null,"search_seconds":1.645495717,"expansions":10000,"shortening_expansions":0,"generated_transitions":71603,"peak_frontier":37538,"peak_visited":47538,"discarded_nodes":0,"allocated_bytes":5189026672,"max_live_bytes":47219312,"gc_seconds":0.210057715,"solution":""}

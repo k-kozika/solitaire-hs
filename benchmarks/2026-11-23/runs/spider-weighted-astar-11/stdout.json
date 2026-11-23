@@ -1,0 +1,1 @@
+{"game":"spider","algorithm":"weighted-astar","seed":12038813806620370133,"status":"ExpansionLimit","actions":null,"search_seconds":1.905471886,"expansions":10000,"shortening_expansions":0,"generated_transitions":79630,"peak_frontier":28876,"peak_visited":33890,"discarded_nodes":0,"allocated_bytes":5880486056,"max_live_bytes":37083384,"gc_seconds":0.177751934,"solution":""}

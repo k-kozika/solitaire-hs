@@ -1,0 +1,1 @@
+{"game":"klondike","algorithm":"weighted-astar","seed":5020412671691701281,"status":"ExpansionLimit","actions":null,"search_seconds":2.087230337,"expansions":10000,"shortening_expansions":0,"generated_transitions":125516,"peak_frontier":29043,"peak_visited":35377,"discarded_nodes":0,"allocated_bytes":8037860784,"max_live_bytes":45152056,"gc_seconds":0.317963778,"solution":""}

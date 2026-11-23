@@ -1,0 +1,40 @@
+Building baseline native
+[12 of 19] Compiling Solitaire.Solver ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/src/Solitaire/Solver.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/baseline/native/Solitaire/Solver.o )
+[13 of 19] Compiling Solitaire.Solver.Strategies ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/src/Solitaire/Solver/Strategies.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/baseline/native/Solitaire/Solver/Strategies.o )
+[14 of 19] Compiling BeamSpec         ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/test/BeamSpec.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/baseline/native/BeamSpec.o )
+[15 of 19] Compiling Solitaire.Wasm   ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/src/Solitaire/Wasm.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/baseline/native/Solitaire/Wasm.o )
+[16 of 19] Compiling SolverSpec       ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/test/SolverSpec.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/baseline/native/SolverSpec.o )
+[17 of 19] Compiling StrategySpec     ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/test/StrategySpec.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/baseline/native/StrategySpec.o )
+[18 of 19] Compiling Main             ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/test/Spec.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/baseline/native/Main.o ) [Source file changed]
+[19 of 19] Linking /home/kozika/Workspace/solitaire-hs/build/next-study/baseline/native/checks
+All solitaire checks passed.
+Building routes native
+[12 of 19] Compiling Solitaire.Solver ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/src/Solitaire/Solver.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/routes/native/Solitaire/Solver.o )
+[13 of 19] Compiling Solitaire.Solver.Strategies ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/src/Solitaire/Solver/Strategies.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/routes/native/Solitaire/Solver/Strategies.o )
+[14 of 19] Compiling BeamSpec         ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/test/BeamSpec.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/routes/native/BeamSpec.o )
+[15 of 19] Compiling Solitaire.Wasm   ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/src/Solitaire/Wasm.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/routes/native/Solitaire/Wasm.o )
+[16 of 19] Compiling SolverSpec       ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/test/SolverSpec.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/routes/native/SolverSpec.o )
+[17 of 19] Compiling StrategySpec     ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/test/StrategySpec.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/routes/native/StrategySpec.o )
+[18 of 19] Compiling Main             ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/test/Spec.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/routes/native/Main.o ) [Source file changed]
+[19 of 19] Linking /home/kozika/Workspace/solitaire-hs/build/next-study/routes/native/checks
+All solitaire checks passed.
+Building closure-priority native
+[12 of 19] Compiling Solitaire.Solver ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/src/Solitaire/Solver.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/closure-priority/native/Solitaire/Solver.o )
+[13 of 19] Compiling Solitaire.Solver.Strategies ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/src/Solitaire/Solver/Strategies.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/closure-priority/native/Solitaire/Solver/Strategies.o )
+[14 of 19] Compiling BeamSpec         ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/test/BeamSpec.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/closure-priority/native/BeamSpec.o )
+[15 of 19] Compiling Solitaire.Wasm   ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/src/Solitaire/Wasm.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/closure-priority/native/Solitaire/Wasm.o )
+[16 of 19] Compiling SolverSpec       ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/test/SolverSpec.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/closure-priority/native/SolverSpec.o )
+[17 of 19] Compiling StrategySpec     ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/test/StrategySpec.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/closure-priority/native/StrategySpec.o )
+[18 of 19] Compiling Main             ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/test/Spec.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/closure-priority/native/Main.o ) [Source file changed]
+[19 of 19] Linking /home/kozika/Workspace/solitaire-hs/build/next-study/closure-priority/native/checks
+All solitaire checks passed.
+Building closure-cache native
+[12 of 19] Compiling Solitaire.Solver ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/src/Solitaire/Solver.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/closure-cache/native/Solitaire/Solver.o )
+[13 of 19] Compiling Solitaire.Solver.Strategies ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/src/Solitaire/Solver/Strategies.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/closure-cache/native/Solitaire/Solver/Strategies.o )
+[14 of 19] Compiling BeamSpec         ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/test/BeamSpec.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/closure-cache/native/BeamSpec.o )
+[15 of 19] Compiling Solitaire.Wasm   ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/src/Solitaire/Wasm.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/closure-cache/native/Solitaire/Wasm.o )
+[16 of 19] Compiling SolverSpec       ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/test/SolverSpec.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/closure-cache/native/SolverSpec.o )
+[17 of 19] Compiling StrategySpec     ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/test/StrategySpec.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/closure-cache/native/StrategySpec.o )
+[18 of 19] Compiling Main             ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/experiment/test/Spec.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/closure-cache/native/Main.o ) [Source file changed]
+[19 of 19] Linking /home/kozika/Workspace/solitaire-hs/build/next-study/closure-cache/native/checks
+All solitaire checks passed.

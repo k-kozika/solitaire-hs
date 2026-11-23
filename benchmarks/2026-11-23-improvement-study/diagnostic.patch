@@ -1,0 +1,81 @@
+--- src/Solitaire/Solver/Beam.hs
++++ diagnostic/Solitaire/Solver/Beam.hs
+@@ -12,6 +12,7 @@
+ import qualified Data.Map.Strict as Map
+ import qualified Data.Set as Set
+ import Data.Word (Word64)
++import Debug.Trace (trace)
+ import Solitaire.Engine
+ import Solitaire.Solver.Rules
+ 
+@@ -34,7 +35,7 @@
+   } deriving (Eq, Show)
+ 
+ data Node = Node !Int !Word64 !Bytes.ByteString !Int !Int !Board ![Action]
+-data Counts = Counts !Int !Int !Int !Int !Int !Int !Int
++data Counts = Counts !Int !Int !Int !Int !Int !Int !Int !Int !Int !Int !Int !Int
+ 
+ -- Closure is a heuristic inferred from CollectRun sequences. It spends a
+ -- scan even when no join is available; the work allowance also bounds cycles
+@@ -63,7 +64,7 @@
+ searchBeam limits def initial =
+   let (board, path, scans, moves, closed) = closeRuns rules budget initial []
+       root@(Node _ _ key _ collected _ _) = node rules board path
+-      counts = Counts 0 scans moves 0 1 1 collected
++      counts = Counts 0 scans moves 0 1 1 collected 0 0 0 0 0
+   in if won def board then finish BeamSolved (Just (reverse path)) counts
+      else if not closed then finish BeamWorkLimit Nothing counts
+      else layers 0 counts (Set.singleton key) [root]
+@@ -72,9 +73,10 @@
+     budget = max 0 (beamWorkLimit limits)
+     width = max 1 (beamWidth limits)
+     depthLimit = max 0 (beamDepthLimit limits)
+-    spent (Counts branches scans _ _ _ _ _) = branches + scans
+-    finish why actions (Counts branches scans moves generated pf pv progress) =
+-      BeamResult why actions branches scans moves generated pf pv progress
++    spent (Counts branches scans _ _ _ _ _ _ _ _ _ _) = branches + scans
++    finish why actions (Counts branches scans moves generated pf pv progress processed seenHits collisions shorter discarded) =
++      trace ("DIAG " ++ show (processed, seenHits, collisions, shorter, discarded)) $
++        BeamResult why actions branches scans moves generated pf pv progress
+ 
+     layers !depth !counts !seen ready
+       | spent counts >= budget = finish BeamWorkLimit Nothing counts
+@@ -87,16 +89,18 @@
+           priority (Node score tie _ _ _ _ _) = (negate score, tie)
+           next = concatMap (take width . List.sortOn priority) (Map.elems grouped)
+           seen' = List.foldl' (\s (Node _ _ key _ _ _ _) -> Set.insert key s) seen next
+-          Counts branches scans moves generated pf pv progress = counts
++          Counts branches scans moves generated pf pv progress processed seenHits collisions shorter discarded = counts
+           updated = Counts branches scans moves generated (max pf (length next))
+-            (max pv (Set.size seen')) progress
++            (max pv (Set.size seen')) progress processed seenHits collisions shorter
++              (discarded + Map.size candidates - length next)
+       in layers (depth + 1) updated seen' next
+     expandLayer depth counts seen (Node _ _ _ _ _ board path : rest) candidates
+       | spent counts >= budget = finish BeamWorkLimit Nothing counts
+       | otherwise =
+           let edges = legalTransitions def board
+-              Counts branches scans moves generated pf pv progress = counts
++              Counts branches scans moves generated pf pv progress processed seenHits collisions shorter discarded = counts
+               updated = Counts (branches + 1) scans moves (generated + length edges) pf pv progress
++                processed seenHits collisions shorter discarded
+           in successors depth updated seen rest candidates path edges
+ 
+     successors depth counts seen rest candidates _ [] =
+@@ -105,9 +109,14 @@
+       let (board, actions, addedScans, addedMoves, closed) =
+             closeRuns rules (budget - spent counts) raw (action : path)
+           candidate@(Node _ _ key _ collected _ _) = node rules board actions
+-          Counts branches scans moves generated pf pv progress = counts
++          Counts branches scans moves generated pf pv progress processed seenHits collisions shorter discarded = counts
+           updated = Counts branches (scans + addedScans) (moves + addedMoves)
+-            generated pf pv (max progress collected)
++            generated pf pv (max progress collected) (processed + 1)
++            (seenHits + fromEnum (Set.member key seen))
++            (collisions + fromEnum (Map.member key candidates))
++            (shorter + fromEnum (case Map.lookup key candidates of
++              Just (Node _ _ _ _ _ _ oldPath) -> length actions < length oldPath
++              Nothing -> False)) discarded
+       in if won def board then finish BeamSolved (Just (reverse actions)) updated
+          else if not closed then finish BeamWorkLimit Nothing updated
+          else let pending = if Set.member key seen then candidates

@@ -1,0 +1,144 @@
+{
+  "variants": [
+    "baseline",
+    "routes",
+    "closure-priority",
+    "closure-cache",
+    "recovery-schedule",
+    "recovery-cap",
+    "score-space",
+    "diversity-only",
+    "closure-only",
+    "closure-reserve",
+    "diverse"
+  ],
+  "seeds": [
+    10620290963206940042,
+    17796782789715123042,
+    9110180508749063986,
+    3198550308811703425,
+    10338987622228406492,
+    9948904155126699826,
+    6962079567425544065,
+    13576024748218740474,
+    542614340635066467,
+    18064895954620509054,
+    1861436442696699771,
+    12038813806620370133,
+    13415623520395460304,
+    12434154974955014641,
+    979395204279185425,
+    6311414928983742734,
+    12191904926770096172,
+    828840818795161925,
+    1119842422187694791,
+    5020412671691701281,
+    8690851016409152713,
+    15937923868556264055,
+    10426960852997114623,
+    4340031140759102094,
+    15283466103740095380,
+    13387154401059067431,
+    10876433362619874183,
+    13541961473084079213,
+    5934150883038151424,
+    7558598224793220118
+  ],
+  "indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "games": [
+    "klondike",
+    "spider",
+    "freecell"
+  ],
+  "repeat": 1,
+  "work": 500000,
+  "width": 64,
+  "depth": 500,
+  "timeout": 30,
+  "profile": false,
+  "cpu": 0,
+  "heap_mib": 512,
+  "nursery_mib": 4,
+  "stack_mib": 64,
+  "platform": "Linux-7.3.5-1-cachyos-x86_64-with-glibc2.44",
+  "ghc": "9.10.3",
+  "binaries": {
+    "baseline": {
+      "path": "/home/kozika/Workspace/solitaire-hs/build/next-study/baseline/native/beam-bench",
+      "sha256": "789c1ed998f79f5dab6f72e3854b3c4354650340337dd1a064e98e00191e5f07"
+    },
+    "routes": {
+      "path": "/home/kozika/Workspace/solitaire-hs/build/next-study/routes/native/beam-bench",
+      "sha256": "82a4fa99fc3e311f9ce0d153f53d4c8a7bd6c20df86b1a351273f94bee67580c"
+    },
+    "closure-priority": {
+      "path": "/home/kozika/Workspace/solitaire-hs/build/next-study/closure-priority/native/beam-bench",
+      "sha256": "1d035cf59029b4aa3690db891fedcc381fe35f3406abbbafd1f2762deaa3f33f"
+    },
+    "closure-cache": {
+      "path": "/home/kozika/Workspace/solitaire-hs/build/next-study/closure-cache/native/beam-bench",
+      "sha256": "fc47415e6ab84fd2bdb41cc55e11397e6d9b49a9867e3c80c515ca0658f48c5e"
+    },
+    "recovery-schedule": {
+      "path": "/home/kozika/Workspace/solitaire-hs/build/next-study/recovery-schedule/native/beam-bench",
+      "sha256": "6c46aec0917986a1ce5402f22dc5f3284c322605907b18564c0d8f83d0326ef5"
+    },
+    "recovery-cap": {
+      "path": "/home/kozika/Workspace/solitaire-hs/build/next-study/recovery-cap/native/beam-bench",
+      "sha256": "51c4bb116e24e04658f5c8cb677ba5c71a35994f911bf2587ab7f3b6542056fa"
+    },
+    "score-space": {
+      "path": "/home/kozika/Workspace/solitaire-hs/build/next-study/score-space/native/beam-bench",
+      "sha256": "682a4d37fddbc631073b7f4a4a0b24f5e4ef4b11c7ff662235b5480e746e4b60"
+    },
+    "diversity-only": {
+      "path": "/home/kozika/Workspace/solitaire-hs/build/next-study/diversity-only/native/beam-bench",
+      "sha256": "5b50934dfadef7e780c9ef5a703a423eb5990e9cbf2c3a0d487c5f10dc522a25"
+    },
+    "closure-only": {
+      "path": "/home/kozika/Workspace/solitaire-hs/build/next-study/closure-only/native/beam-bench",
+      "sha256": "5baf54fe9e93caff0efbe923eae401dc755695b687938470e1040bc9a43fa62d"
+    },
+    "closure-reserve": {
+      "path": "/home/kozika/Workspace/solitaire-hs/build/next-study/closure-reserve/native/beam-bench",
+      "sha256": "60da7fe5156dd1835b606c5337dba9abaa91cc676a03010e6aa5ff0413db3087"
+    },
+    "diverse": {
+      "path": "/home/kozika/Workspace/solitaire-hs/build/next-study/diverse/native/beam-bench",
+      "sha256": "51c6c1e6fd9482e72098b24bd4a399bd92cbf8663013ea5355c81c63b7335209"
+    }
+  },
+  "source_manifest_sha256": "6ee9aee15f2c518182694d602d2ded211557c08f27d336062d009bd49850c78e",
+  "order": "shuffled game/seed/repeat blocks; shuffled variants inside each block; serial pinned processes"
+}

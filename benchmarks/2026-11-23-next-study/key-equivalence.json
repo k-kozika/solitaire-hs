@@ -1,0 +1,12 @@
+{
+  "experiment": {
+    "states": 6197,
+    "sha256": "97a08f04fad7a58e6ad12d6651f1d3a9015d03596cf7b45872f72221134806af"
+  },
+  "key-plan-source": {
+    "states": 6197,
+    "sha256": "97a08f04fad7a58e6ad12d6651f1d3a9015d03596cf7b45872f72221134806af"
+  },
+  "byte_for_byte_equal": true,
+  "compared_bytes": 1229696
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "game": "klondike",
+    "index": 17,
+    "mismatches": []
+  },
+  {
+    "game": "freecell",
+    "index": 2,
+    "mismatches": []
+  },
+  {
+    "game": "spider",
+    "index": 8,
+    "mismatches": []
+  },
+  {
+    "game": "freecell",
+    "index": 27,
+    "mismatches": []
+  },
+  {
+    "game": "spider",
+    "index": 13,
+    "mismatches": []
+  },
+  {
+    "game": "spider",
+    "index": 3,
+    "mismatches": []
+  },
+  {
+    "game": "freecell",
+    "index": 22,
+    "mismatches": []
+  },
+  {
+    "game": "spider",
+    "index": 12,
+    "mismatches": []
+  },
+  {
+    "game": "klondike",
+    "index": 11,
+    "mismatches": []
+  },
+  {
+    "game": "klondike",
+    "index": 4,
+    "mismatches": []
+  }
+]

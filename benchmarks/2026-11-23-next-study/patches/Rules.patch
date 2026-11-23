@@ -1,0 +1,119 @@
+--- internal/Solitaire/Solver/Rules.hs
++++ internal/Solitaire/Solver/Rules.hs
+@@ -1,8 +1,9 @@
++{-# LANGUAGE CPP #-}
+ -- | Compile search features from rule data and the actual starting pile set.
+ -- No game catalog, game name, column count or preset-specific sequence is used.
+ module Solitaire.Solver.Rules
+   ( SearchRules, compileRules, ruleDefinition, rulePhase, ruleKey, ruleScore
+-  , ruleJoins, ruleProfile, heuristicCost
++  , ruleJoins, ruleProfile, heuristicCost, ruleExactKey, ruleHasClosure
+   ) where
+ 
+ import qualified Data.ByteString as Bytes
+@@ -25,12 +26,14 @@
+   , drainedSymmetry :: [Group]
+   , goalRoutes :: [(Pile, Pile, Placement)]
+   , bufferPiles :: [Pile]
++  , vacancyWeights :: [(Pile, Int)]
++  , capacityGroups :: [(Group, Group)]
+   }
+ 
+ compileRules :: Definition -> Board -> SearchRules
+ compileRules def root = SearchRules def working patterns
+   [(pilesIn g root, order) | (g, order) <- patterns] preferred building keys stock
+-  (I.interchangeable simplified) (I.interchangeable simplified {stockRule = NoStock}) routes buffers
++  (I.interchangeable simplified) (I.interchangeable simplified {stockRule = NoStock}) routes buffers vacancyPairs capacityPairs
+   where
+     allPiles = Map.keys root
+     group (Pile g _) = g
+@@ -90,6 +93,13 @@
+       | CollectAll g <- [goal def], Transfer from to _ placement <- transfers def
+       , source <- working, selects from source
+       , target <- pilesIn g root, selects to target]
++
++    cardTypes = List.nub [Card r s | s <- deckSuits def, r <- [minBound .. maxBound]]
++    vacancyPairs = [(p, 250 * length [card | card <- cardTypes,
++      any (\(Transfer _ to _ placement) -> selects to p && fitsPlacement placement card [])
++        (transfers def)] `div` max 1 (length cardTypes)) | p <- working]
++    capacityPairs = List.nub [(cells, columns)
++      | Transfer _ _ (ByVacancies _ cells columns) _ <- transfers def]
+     emptyOnly EmptyOnly = True
+     emptyOnly (StopAt _ placement) = emptyOnly placement
+     emptyOnly _ = False
+@@ -124,6 +134,27 @@
+     digits 0 = []
+     digits n = fromIntegral (1 + n `mod` 254) : digits (n `div` 254)
+ 
++#ifdef JOIN_PRIORITY
++
++ruleJoins :: SearchRules -> Board -> [(Int, Action, Board)]
++ruleJoins rules board = take 1
++  [(priority, action, next)
++  | (priority, action) <- List.sortOn (negate . fst) proposals
++  , Right next <- [applyAction (ruleDefinition rules) board action]]
++  where
++    proposals =
++      [(count + 100 * fromEnum (covered rest), Move count source target)
++      | (sources, order) <- closurePatterns rules
++      , source <- sources
++      , let (chunk, rest) = sequencePrefix order (pileCards board source)
++      , Entry _ bottom : _ <- [reverse chunk]
++      , let count = length chunk
++      , target <- sources, source /= target
++      , Entry Up parent : _ <- [pileCards board target]
++      , follows order parent bottom]
++    covered (Entry Down _ : _) = True
++    covered _ = False
++#else
+ ruleJoins :: SearchRules -> Board -> [(Int, Action, Board)]
+ ruleJoins rules board =
+   [(count + 100 * fromEnum (covered rest), action, next)
+@@ -141,6 +172,8 @@
+     covered (Entry Down _ : _) = True
+     covered _ = False
+ 
++#endif
++
+ adjacencies :: Board -> [(Pile, [Sequence])] -> Int
+ adjacencies board sequences = sum [length [()
+   | (Entry Up a, Entry Up b) <- zip entries (drop 1 entries)
+@@ -154,7 +187,12 @@
+ 
+ ruleScore :: SearchRules -> Board -> Int
+ ruleScore rules board = let (progress, hidden, vacant) = boardFeatures rules board in
+-  1000 * progress - 80 * hidden + 250 * vacant +
++  1000 * progress - 80 * hidden +
++#ifdef SCORE_SPACE
++    vacancyValue rules board +
++#else
++    250 * vacant +
++#endif
+     80 * adjacencies board (preferredOrders rules) + 3 * adjacencies board (buildingOrders rules)
+ 
+ -- A diversity descriptor, deliberately separate from exact state identity.
+@@ -176,3 +214,24 @@
+     cost | not (null (collectionPatterns rules)) =
+              3 * (pairs - adjacencies board (preferredOrders rules))
+          | otherwise = 2 * blockers + 3 * sum [length (pileCards board p) | p <- bufferPiles rules]
++
++
++-- Exact, concrete pile order; never reuse action coordinates across symmetry.
++ruleExactKey :: Board -> Bytes.ByteString
++ruleExactKey board = Bytes.pack (concatMap ((0 :) . map encode) (Map.elems board))
++  where
++    encode (Entry face (Card r s)) = fromIntegral
++      (1 + fromEnum r * 4 + fromEnum s + if face == Down then 52 else 0)
++
++ruleHasClosure :: SearchRules -> Bool
++ruleHasClosure = not . null . closurePatterns
++
++vacancyValue :: SearchRules -> Board -> Int
++vacancyValue rules board = sum [weight | (pile, weight) <- vacancyWeights rules,
++  null (pileCards board pile)] + 80 * sum
++  [integerLog (1 + vacant cells) + vacant columns | (cells, columns) <- capacityGroups rules]
++  where
++    vacant group = length [() | (Pile g _, entries) <- Map.toList board, g == group, null entries]
++    integerLog :: Int -> Int
++    integerLog n | n <= 1 = 0
++                 | otherwise = 1 + integerLog (n `div` 2)

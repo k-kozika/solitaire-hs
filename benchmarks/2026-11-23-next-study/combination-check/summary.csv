@@ -1,0 +1,5 @@
+variant,game,trials,solved,statuses,total_seconds,common_solved,common_speedup,common_action_ratio,new_wins,lost_wins,trace_mismatches,max_rss_mib,allocated_gib,gc_seconds,median_actions,cache_hits,avoided_closure_scans,scheduled_recoveries,recoveries
+final-search,freecell,3,3,{'Victory': 3},3.253801075014053,0,,,0,0,0,39.06640625,12.95687285810709,0.294429979,86,0,0,0,0
+final-search,klondike,3,2,"{'Pruned': 1, 'Victory': 2}",2.5355954399856273,0,,,0,0,0,38.1484375,11.633025869727135,0.233642662,122.0,0,0,0,32
+final-search,spider,4,4,{'Victory': 4},12.804934477986535,0,,,0,0,0,68.94921875,62.08370332419872,0.9595046110000001,126.0,0,0,0,0
+final-search,all,10,9,"{'Pruned': 1, 'Victory': 9}",18.594330992986215,0,,,0,0,0,68.94921875,86.67360205203295,1.487577252,125,0,0,0,32

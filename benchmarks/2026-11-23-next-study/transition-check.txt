@@ -1,0 +1,1 @@
+Compiled transitions match all actions, their order and successor boards: 6 games x 10 seeds x up to 160 states.

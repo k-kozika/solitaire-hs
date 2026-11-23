@@ -1,0 +1,295 @@
+--- a/src/Solitaire/Engine.hs
++++ b/src/Solitaire/Engine.hs
+@@ -3,6 +3,7 @@
+   , Group(..), Pile(..), Board
+   , Relation(..), RankOrder(..), Sequence(..), Placement(..), MoveLimit(..)
+   , PileSelector(..), Transfer(..), StockRule(..), Automatic(..), Goal(..), Definition(..), Action(..)
++  , TransitionPlan, compileTransitions, plannedTransitions
+   , newGame, applyAction, legalActions, legalTransitions, won, goalProgress, pileCards, pilesIn
+   , deckSize, sequencePrefix, follows, fitsPlacement
+   ) where
+@@ -173,9 +174,7 @@
+   unless (count > 0 && length selected == count) (Left "Invalid number of cards.")
+   cards <- traverse visible selected
+   let stack = reverse cards
+-      matching = [ (limit, placement)
+-                 | Transfer from to limit placement <- rules
+-                 , matches from source, matches to target ]
++      matching = matchingRoutes rules source target
+       movable = filter (\(limit, _) -> fitsLimit vacancies limit board source target stack) matching
+   unless (not (null matching)) (Left "This route is unavailable.")
+   unless (not (null movable)) (Left "This stack cannot be moved together.")
+@@ -183,12 +182,22 @@
+     bottom : _ -> do
+       unless (any (\(_, placement) -> fitsPlacement placement bottom (pileCards board target)) movable)
+         (Left "These cards do not fit the destination.")
+-      pure (push target selected (Map.insert source remaining board))
++      pure (moveSelected source target selected remaining board)
+     [] -> Left "Choose at least one card."
+   where
+     (selected, remaining) = splitAt count (pileCards board source)
+     visible (Entry Up card) = Right card
+     visible (Entry Down _) = Left "Face-down cards cannot be moved."
++
++matchingRoutes :: [Transfer] -> Pile -> Pile -> [(MoveLimit, Placement)]
++matchingRoutes rules source target =
++  [(limit, placement) | Transfer from to limit placement <- rules,
++                       matches from source, matches to target]
++
++-- Both validated actions and generated moves commit the same pile update.
++moveSelected :: Pile -> Pile -> [Entry] -> [Entry] -> Board -> Board
++moveSelected source target selected remaining board =
++  push target selected (Map.insert source remaining board)
+ 
+ countVacancies :: Board -> Map.Map Group Int
+ countVacancies = Map.foldlWithKey' count Map.empty
+@@ -309,33 +318,54 @@
+ legalActions def board = map fst (legalTransitions def board)
+ 
+ legalTransitions :: Definition -> Board -> [(Action, Board)]
+-legalTransitions def board =
+-  [(action, next) | action <- Draw : moves,
+-                    Right next <- [applyActionWithVacancies def vacancies board action]]
++legalTransitions def board = plannedTransitions (compileTransitions def board) board
++
++-- | Routes compiled from the actual pile set, including partial boards and
++-- sparse pile IDs. Reuse a plan only with boards having that same pile set.
++-- Engine actions preserve the set, so a search can compile its plan once.
++data TransitionPlan = TransitionPlan Definition [(Pile, [(Pile, [(MoveLimit, Placement)])])]
++
++compileTransitions :: Definition -> Board -> TransitionPlan
++compileTransitions def root = TransitionPlan def
++  [(source, [(target, matching)
++    | target <- piles, source /= target
++    , let matching = matchingRoutes (transfers def) source target
++    , not (null matching)]) | source <- piles]
++  where piles = Map.keys root
++
++-- | Enumerate Draw first, then source, target and ascending move count, exactly
++-- as 'legalTransitions'. Bounds prove visibility, sequence and capacity;
++-- placement is checked against the same route that admits the move count.
++plannedTransitions :: TransitionPlan -> Board -> [(Action, Board)]
++plannedTransitions (TransitionPlan def routes) board = draw ++ moves
+   where
+     vacancies = countVacancies board
+-    piles = Map.keys board
+-    moves = [ Move count source target
+-            | (source, entries) <- Map.toList board
+-            , let visible = [card | Entry Up card <- takeWhile exposed entries]
+-            , not (null visible)
+-            , let visibleCount = length visible
+-                  bound Single = 1
+-                  bound AnyFaceUp = visibleCount
+-                  bound (Run order) = runLength order visible
+-                  bound (ByVacancies order _ _) = runLength order visible
+-                  routes = [(to, limit, bound limit)
+-                           | Transfer from to limit _ <- transfers def, matches from source]
+-            , target <- piles
+-            , source /= target
+-            , let maxCount = maximum (0 :
+-                    [case limit of
+-                       ByVacancies _ cells columns -> fromInteger
+-                         (min (toInteger countBound)
+-                           (moveCapacity vacancies board source target cells columns))
+-                       _ -> countBound
+-                    | (to, limit, countBound) <- routes, matches to target])
+-            , count <- [1 .. maxCount] ]
++    draw = [(Draw, next) | Right next <- [applyActionWithVacancies def vacancies board Draw]]
++    moves =
++      [(Move count source target, settle (automatic def)
++          (moveSelected source target selected remaining board))
++      | (source, targets) <- routes
++      , let entries = pileCards board source
++            visible = [card | Entry Up card <- takeWhile exposed entries]
++            visibleCount = length visible
++            bound Single = 1
++            bound AnyFaceUp = visibleCount
++            bound (Run order) = runLength order visible
++            bound (ByVacancies order _ _) = runLength order visible
++            -- Reuse each route's bound across its candidate move counts.
++            sourceBounds = [(target, [(limit, placement, bound limit)
++              | (limit, placement) <- matching]) | (target, matching) <- targets]
++      , visibleCount > 0
++      , (target, matching) <- sourceBounds
++      , let effective (ByVacancies _ cells columns, _, n) = fromInteger
++              (min (toInteger n) (moveCapacity vacancies board source target cells columns))
++            effective (_, _, n) = n
++            permitted = [(effective route, placement) | route@(_, placement, _) <- matching]
++            maxCount = maximum (0 : map fst permitted)
++      , (count, bottom) <- zip [1 .. maxCount] visible
++      , any (\(capacity, placement) -> count <= capacity &&
++          fitsPlacement placement bottom (pileCards board target)) permitted
++      , let (selected, remaining) = splitAt count entries]
+     exposed (Entry face _) = face == Up
+ 
+ won :: Definition -> Board -> Bool
+--- a/src/Solitaire/Solver/Strategies.hs
++++ b/src/Solitaire/Solver/Strategies.hs
+@@ -85,6 +85,7 @@
+ searchWith algorithm config def initial = go 0 1 0 1 1 0 initialSeen initialOrder initialQueue
+   where
+     rules = Rules.compileRules def initial
++    transitionPlan = compileTransitions def initial
+     key = I.searchKey (I.newSolver (I.SolverLimits 1 2) def initial)
+     initialKey = key initial
+     initialSeen = Map.singleton initialKey (0 :: Int, 0 :: Int)
+@@ -104,7 +105,7 @@
+           | won def board -> report Victory (Just (reverse path))
+           | expanded >= max 0 (expansionBudget config) -> report ExpansionLimit Nothing
+           | otherwise ->
+-              let edges = legalTransitions def board
++              let edges = plannedTransitions transitionPlan board
+                   (s, v, o, q, dropped) = List.foldl' (enqueue (depth + 1) path)
+                     (serial, visited, order, rest, 0) edges
+               in go (expanded + 1) s (generated + length edges)
+--- a/src/Solitaire/Solver/Beam.hs
++++ b/src/Solitaire/Solver/Beam.hs
+@@ -107,6 +107,7 @@
+      else layers 0 0 counts (addKeys Map.empty roots) roots []
+   where
+     rules = compileRules def initial
++    transitionPlan = compileTransitions def initial
+     budget = max 0 (beamWorkLimit limits)
+     width = max 1 (beamWidth limits)
+     depthLimit = max 0 (beamDepthLimit limits)
+@@ -184,7 +185,7 @@
+       | maybe False (< steps) (Map.lookup key seen) =
+           expandLayer depth deviations counts seen rest candidates frames
+       | otherwise =
+-          let edges = legalTransitions def board
++          let edges = plannedTransitions transitionPlan board
+               updated = counts {cBranches = cBranches counts + 1,
+                 cGenerated = cGenerated counts + length edges}
+           in successors depth deviations updated seen rest candidates path steps edges frames
+--- a/internal/Solitaire/Solver/Rules.hs
++++ b/internal/Solitaire/Solver/Rules.hs
+@@ -19,7 +19,7 @@
+   , closurePatterns :: [([Pile], Sequence)]
+   , preferredOrders :: [(Pile, [Sequence])]
+   , buildingOrders :: [(Pile, [Sequence])]
+-  , keyPiles :: [Pile]
++  , keyGroups :: [[Pile]]
+   , fixedStock :: Maybe (Pile, Int)
+   , ordinarySymmetry :: [Group]
+   , drainedSymmetry :: [Group]
+@@ -29,10 +29,12 @@
+ 
+ compileRules :: Definition -> Board -> SearchRules
+ compileRules def root = SearchRules def working patterns
+-  [(pilesIn g root, order) | (g, order) <- patterns] preferred building keys stock
++  [(pilesIn g root, order) | (g, order) <- patterns] preferred building
++  (List.groupBy sameGroup keys) stock
+   (I.interchangeable simplified) (I.interchangeable simplified {stockRule = NoStock}) routes buffers
+   where
+     allPiles = Map.keys root
++    sameGroup (Pile a _) (Pile b _) = a == b
+     group (Pile g _) = g
+     selects (ExactPile p) q = p == q
+     selects (GroupPiles g) p = group p == g
+@@ -103,17 +105,18 @@
+     if n == 0 then 0 else 1 + (n - 1) `div` count
+ 
+ ruleKey :: SearchRules -> Board -> Bytes.ByteString
+-ruleKey rules board = Bytes.pack (natural phase ++ concatMap (0 :) (Map.elems normalized))
++ruleKey rules board = Bytes.pack (natural phase ++ concatMap (0 :) normalized)
+   where
+     phase = rulePhase rules board
+     symmetric = case fixedStock rules of
+       Just (pile, _) | null (pileCards board pile) -> drainedSymmetry rules
+       _ -> ordinarySymmetry rules
+-    encoded = Map.fromList [(p, map encode (pileCards board p)) | p <- keyPiles rules]
+-    normalized = List.foldl' normalize encoded symmetric
+-    normalize piles g = let selected = [(p, entries) | (p@(Pile group _), entries) <- Map.toList piles, group == g]
+-      in List.foldl' (\acc (p, entries) -> Map.insert p entries acc) piles
+-           (zip (map fst selected) (List.sort (map snd selected)))
++    -- Map.keys gives contiguous groups in pile order. Encode those segments
++    -- directly, sorting only proven symmetries; the key bytes stay unchanged.
++    normalized = concat
++      [let values = [map encode (pileCards board p) | p <- piles]
++       in if g `elem` symmetric then List.sort values else values
++      | piles@(Pile g _ : _) <- keyGroups rules]
+     suits = fromEnum (maxBound :: Suit) - fromEnum (minBound :: Suit) + 1
+     cards = suits * (fromEnum (maxBound :: Rank) - fromEnum (minBound :: Rank) + 1)
+     encode (Entry face (Card r s)) = fromIntegral
+--- a/test/BeamSpec.hs
++++ b/test/BeamSpec.hs
+@@ -4,6 +4,7 @@
+ import qualified Solitaire.Solver.Rules as Rules
+ import qualified Solitaire.Solver.Strategies as Strategies
+ import qualified Data.Map.Strict as Map
++import qualified Data.ByteString as Bytes
+ import Solitaire.Engine
+ import Solitaire.Games.Spider (spider)
+ import Solitaire.Solver.Beam
+@@ -37,6 +38,7 @@
+   check "Names do not affect derived search rules or search results" $
+     limited == searchBeam (BeamLimits 100 2 20) (spider {gameName = "arbitrary"}) initial
+   customDefinitions
++  keyEncoding
+   recoverySearch
+   alternativeJoins
+   regression <- either die pure (newGame spider 542614340635066467)
+@@ -51,6 +53,24 @@
+ 
+ check :: String -> Bool -> IO ()
+ check label ok = unless ok (die ("FAILED: " ++ label))
++
++-- Key bytes also drive tie-breaking, so preserve the format as well as equality.
++keyEncoding :: IO ()
++keyEncoding = do
++  let a = Pile Cell 7
++      b = Pile Cell 12
++      stock = Pile Stock 19
++      up r s = Entry Up (Card r s)
++      def = spider {stockRule = NoStock, automatic = [], goal = Clear Cell,
++        transfers = [Transfer (GroupPiles Cell) (GroupPiles Cell) Single EmptyOnly]}
++      board = Map.fromList [(a, [Entry Down (Card King Spades)]), (b, [up Ace Clubs])]
++  check "Direct group encoding preserves pile separators, face bits and symmetry order" $
++    Rules.ruleKey (Rules.compileRules def board) board == Bytes.pack [0, 0, 1, 0, 104]
++  let draws = def {stockRule = DrawTo stock a 1 False}
++      stocked = Map.fromList [(stock, replicate 600 (Entry Down (Card Ace Spades))),
++        (a, [up Ace Clubs])]
++  check "Direct key encoding preserves escaped finite-stock phases" $
++    Rules.ruleKey (Rules.compileRules draws stocked) stocked == Bytes.pack [255, 93, 3, 0, 0, 1]
+ 
+ recoverySearch :: IO ()
+ recoverySearch = do
+--- a/test/Spec.hs
++++ b/test/Spec.hs
+@@ -162,7 +162,8 @@
+   forM_ games $ \(name, def) ->
+     forM_ [0, 7, 42] $ \seed -> do
+       initial <- succeed (newGame def seed)
+-      _ <- foldM (walk name def) initial [0 .. 39 :: Int]
++      let plan = compileTransitions def initial
++      _ <- foldM (walk name def plan) initial [0 .. 39 :: Int]
+       pure ()
+   let descending = Descending AlternatingColors Linear
+       cyclic = Descending AnySuit Cyclic
+@@ -182,6 +183,14 @@
+   let overlap = freecell {transfers =
+         [route Single, route (Run descending), route AnyFaceUp, route AnyFaceUp]}
+   verifyTransitions "Overlapping move limits" overlap board
++  let mixed = freecell {stockRule = NoStock, automatic = [], transfers =
++        [Transfer (ExactPile (tableau 42)) (ExactPile (tableau 99)) Single EmptyOnly,
++         Transfer (ExactPile (tableau 42)) (ExactPile (tableau 99)) AnyFaceUp
++           (Build descending (Just King))]}
++      sparse = Map.fromList [(tableau 42, [up Ace Clubs, up Two Hearts]), (tableau 99, [])]
++  verifyTransitions "Sparse piles and distinct route placements" mixed sparse
++  check "A move count and placement must be admitted by the same transfer" $
++    legalActions mixed sparse == [Move 1 (tableau 42) (tableau 99)]
+   let vacancies = freecell {transfers =
+         [Transfer (GroupPiles Tableau) (GroupPiles Cell)
+           (ByVacancies descending Cell Tableau) EmptyOnly]}
+@@ -197,8 +206,10 @@
+   check "Run candidates include a sequence crossing King and Ace" $
+     Move 3 (tableau 4) (tableau 2) `elem` legalActions cyclicDef cyclicBoard
+   where
+-    walk name def board step = do
++    walk name def plan board step = do
+       verifyTransitions name def board
++      check (name ++ " reuses compiled routes after moves and automatic effects") $
++        plannedTransitions plan board == legalTransitions def board
+       case legalTransitions def board of
+         [] -> pure board
+         transitions -> pure (snd (transitions !! (step `mod` length transitions)))

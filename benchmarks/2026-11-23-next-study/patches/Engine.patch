@@ -1,0 +1,58 @@
+--- src/Solitaire/Engine.hs
++++ src/Solitaire/Engine.hs
+@@ -3,6 +3,7 @@
+   , Group(..), Pile(..), Board
+   , Relation(..), RankOrder(..), Sequence(..), Placement(..), MoveLimit(..)
+   , PileSelector(..), Transfer(..), StockRule(..), Automatic(..), Goal(..), Definition(..), Action(..)
++  , TransitionPlan, compileTransitions, plannedTransitions
+   , newGame, applyAction, legalActions, legalTransitions, won, goalProgress, pileCards, pilesIn
+   , deckSize, sequencePrefix, follows, fitsPlacement
+   ) where
+@@ -351,3 +352,47 @@
+ 
+ groupSize :: Group -> Board -> Int
+ groupSize group board = sum (map (length . pileCards board) (pilesIn group board))
++
++
++-- Experimental compiled routes. The board supplies the actual pile set.
++data TransitionPlan = TransitionPlan Definition [(Pile, [(Pile, [(MoveLimit, Placement)])])]
++
++compileTransitions :: Definition -> Board -> TransitionPlan
++compileTransitions def root = TransitionPlan def
++  [(source, [(target, matching)
++    | target <- Map.keys root, source /= target
++    , let matching = [(limit, placement) | Transfer from to limit placement <- transfers def,
++                      matches from source, matches to target]
++    , not (null matching)]) | source <- Map.keys root]
++
++plannedTransitions :: TransitionPlan -> Board -> [(Action, Board)]
++plannedTransitions (TransitionPlan def routes) board = draw ++ moves
++  where
++    vacancies = countVacancies board
++    draw = [(Draw, next) | Right next <- [applyActionWithVacancies def vacancies board Draw]]
++    moves =
++      [(Move count source target, settle (automatic def)
++          (push target selected (Map.insert source remaining board)))
++      | (source, targets) <- routes
++      , let entries = pileCards board source
++            visible = [card | Entry Up card <- takeWhile exposed entries]
++            visibleCount = length visible
++            bound Single = 1
++            bound AnyFaceUp = visibleCount
++            bound (Run order) = runLength order visible
++            bound (ByVacancies order _ _) = runLength order visible
++            -- Each move limit is evaluated once per source, not per candidate.
++            sourceBounds = [(target, [(limit, placement, bound limit)
++              | (limit, placement) <- matching]) | (target, matching) <- targets]
++      , visibleCount > 0
++      , (target, matching) <- sourceBounds
++      , let effective (ByVacancies _ cells columns, _, n) = fromInteger
++              (min (toInteger n) (moveCapacity vacancies board source target cells columns))
++            effective (_, _, n) = n
++            permitted = [(effective route, placement) | route@(_, placement, _) <- matching]
++            maxCount = maximum (0 : map fst permitted)
++      , (count, bottom) <- zip [1 .. maxCount] visible
++      , any (\(capacity, placement) -> count <= capacity &&
++          fitsPlacement placement bottom (pileCards board target)) permitted
++      , let (selected, remaining) = splitAt count entries]
++    exposed (Entry face _) = face == Up

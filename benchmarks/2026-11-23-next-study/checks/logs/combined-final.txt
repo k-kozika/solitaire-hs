@@ -1,0 +1,10 @@
+Building final-search native
+[12 of 19] Compiling Solitaire.Solver ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/key-plan-source/src/Solitaire/Solver.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/final-search/native/Solitaire/Solver.o )
+[13 of 19] Compiling Solitaire.Solver.Strategies ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/key-plan-source/src/Solitaire/Solver/Strategies.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/final-search/native/Solitaire/Solver/Strategies.o )
+[14 of 19] Compiling BeamSpec         ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/key-plan-source/test/BeamSpec.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/final-search/native/BeamSpec.o )
+[15 of 19] Compiling Solitaire.Wasm   ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/key-plan-source/src/Solitaire/Wasm.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/final-search/native/Solitaire/Wasm.o )
+[16 of 19] Compiling SolverSpec       ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/key-plan-source/test/SolverSpec.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/final-search/native/SolverSpec.o )
+[17 of 19] Compiling StrategySpec     ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/key-plan-source/test/StrategySpec.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/final-search/native/StrategySpec.o )
+[18 of 19] Compiling Main             ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-next-study/key-plan-source/test/Spec.hs, /home/kozika/Workspace/solitaire-hs/build/next-study/final-search/native/Main.o ) [Source file changed]
+[19 of 19] Linking /home/kozika/Workspace/solitaire-hs/build/next-study/final-search/native/checks
+All solitaire checks passed.

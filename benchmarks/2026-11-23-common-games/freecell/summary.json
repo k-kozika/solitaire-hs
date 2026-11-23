@@ -1,0 +1,14 @@
+{
+  "trials": 30,
+  "solved": 23,
+  "statuses": {
+    "Pruned": 7,
+    "Victory": 23
+  },
+  "total_process_seconds": 40.69364883893286,
+  "mean_peak_rss_mib": 25.509375,
+  "max_peak_rss_mib": 38.1875,
+  "median_actions": 91,
+  "min_actions": 70,
+  "max_actions": 149
+}

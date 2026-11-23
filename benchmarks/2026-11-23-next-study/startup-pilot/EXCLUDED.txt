@@ -1,0 +1,1 @@
+Excluded from comparisons: initial trials overlapped with compilation/checks. The main suite is rerun after all builds finish.

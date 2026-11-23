@@ -1,0 +1,1038 @@
+[
+  {
+    "stage": "01-recovery",
+    "against": "baseline",
+    "game": "klondike",
+    "common_solved": 19,
+    "gained": [],
+    "lost": [],
+    "old_common_seconds": 13.576253292005276,
+    "new_common_seconds": 14.431329757004278,
+    "common_speedup": 0.9407486018685154,
+    "old_common_actions": 2644,
+    "new_common_actions": 2644,
+    "common_actions_reduction_percent": 0.0,
+    "fewer_actions": 0,
+    "equal_actions": 19,
+    "more_actions": 0
+  },
+  {
+    "stage": "01-recovery",
+    "against": "baseline",
+    "game": "spider",
+    "common_solved": 14,
+    "gained": [],
+    "lost": [],
+    "old_common_seconds": 51.19469358600327,
+    "new_common_seconds": 52.761636453069514,
+    "common_speedup": 0.9703014733354601,
+    "old_common_actions": 1854,
+    "new_common_actions": 1854,
+    "common_actions_reduction_percent": 0.0,
+    "fewer_actions": 0,
+    "equal_actions": 14,
+    "more_actions": 0
+  },
+  {
+    "stage": "01-recovery",
+    "against": "baseline",
+    "game": "freecell",
+    "common_solved": 23,
+    "gained": [
+      {
+        "game": "freecell",
+        "seed": 12434154974955014641,
+        "index": 13
+      },
+      {
+        "game": "freecell",
+        "seed": 13541961473084079213,
+        "index": 27
+      },
+      {
+        "game": "freecell",
+        "seed": 13576024748218740474,
+        "index": 7
+      }
+    ],
+    "lost": [],
+    "old_common_seconds": 34.013214394042734,
+    "new_common_seconds": 35.213584041863214,
+    "common_speedup": 0.9659117445587636,
+    "old_common_actions": 2210,
+    "new_common_actions": 2210,
+    "common_actions_reduction_percent": 0.0,
+    "fewer_actions": 0,
+    "equal_actions": 23,
+    "more_actions": 0
+  },
+  {
+    "stage": "01-recovery",
+    "against": "baseline",
+    "game": "all",
+    "common_solved": 56,
+    "gained": [
+      {
+        "game": "freecell",
+        "seed": 12434154974955014641,
+        "index": 13
+      },
+      {
+        "game": "freecell",
+        "seed": 13541961473084079213,
+        "index": 27
+      },
+      {
+        "game": "freecell",
+        "seed": 13576024748218740474,
+        "index": 7
+      }
+    ],
+    "lost": [],
+    "old_common_seconds": 98.78416127205128,
+    "new_common_seconds": 102.406550251937,
+    "common_speedup": 0.9646273703100626,
+    "old_common_actions": 6708,
+    "new_common_actions": 6708,
+    "common_actions_reduction_percent": 0.0,
+    "fewer_actions": 0,
+    "equal_actions": 56,
+    "more_actions": 0
+  },
+  {
+    "stage": "01-recovery",
+    "against": "previous",
+    "game": "klondike",
+    "common_solved": 19,
+    "gained": [],
+    "lost": [],
+    "old_common_seconds": 13.576253292005276,
+    "new_common_seconds": 14.431329757004278,
+    "common_speedup": 0.9407486018685154,
+    "old_common_actions": 2644,
+    "new_common_actions": 2644,
+    "common_actions_reduction_percent": 0.0,
+    "fewer_actions": 0,
+    "equal_actions": 19,
+    "more_actions": 0
+  },
+  {
+    "stage": "01-recovery",
+    "against": "previous",
+    "game": "spider",
+    "common_solved": 14,
+    "gained": [],
+    "lost": [],
+    "old_common_seconds": 51.19469358600327,
+    "new_common_seconds": 52.761636453069514,
+    "common_speedup": 0.9703014733354601,
+    "old_common_actions": 1854,
+    "new_common_actions": 1854,
+    "common_actions_reduction_percent": 0.0,
+    "fewer_actions": 0,
+    "equal_actions": 14,
+    "more_actions": 0
+  },
+  {
+    "stage": "01-recovery",
+    "against": "previous",
+    "game": "freecell",
+    "common_solved": 23,
+    "gained": [
+      {
+        "game": "freecell",
+        "seed": 12434154974955014641,
+        "index": 13
+      },
+      {
+        "game": "freecell",
+        "seed": 13541961473084079213,
+        "index": 27
+      },
+      {
+        "game": "freecell",
+        "seed": 13576024748218740474,
+        "index": 7
+      }
+    ],
+    "lost": [],
+    "old_common_seconds": 34.013214394042734,
+    "new_common_seconds": 35.213584041863214,
+    "common_speedup": 0.9659117445587636,
+    "old_common_actions": 2210,
+    "new_common_actions": 2210,
+    "common_actions_reduction_percent": 0.0,
+    "fewer_actions": 0,
+    "equal_actions": 23,
+    "more_actions": 0
+  },
+  {
+    "stage": "01-recovery",
+    "against": "previous",
+    "game": "all",
+    "common_solved": 56,
+    "gained": [
+      {
+        "game": "freecell",
+        "seed": 12434154974955014641,
+        "index": 13
+      },
+      {
+        "game": "freecell",
+        "seed": 13541961473084079213,
+        "index": 27
+      },
+      {
+        "game": "freecell",
+        "seed": 13576024748218740474,
+        "index": 7
+      }
+    ],
+    "lost": [],
+    "old_common_seconds": 98.78416127205128,
+    "new_common_seconds": 102.406550251937,
+    "common_speedup": 0.9646273703100626,
+    "old_common_actions": 6708,
+    "new_common_actions": 6708,
+    "common_actions_reduction_percent": 0.0,
+    "fewer_actions": 0,
+    "equal_actions": 56,
+    "more_actions": 0
+  },
+  {
+    "stage": "02-deduplicate",
+    "against": "baseline",
+    "game": "klondike",
+    "common_solved": 19,
+    "gained": [],
+    "lost": [],
+    "old_common_seconds": 13.576253292005276,
+    "new_common_seconds": 13.388569830043707,
+    "common_speedup": 1.0140181859858108,
+    "old_common_actions": 2644,
+    "new_common_actions": 2644,
+    "common_actions_reduction_percent": 0.0,
+    "fewer_actions": 0,
+    "equal_actions": 19,
+    "more_actions": 0
+  },
+  {
+    "stage": "02-deduplicate",
+    "against": "baseline",
+    "game": "spider",
+    "common_solved": 14,
+    "gained": [],
+    "lost": [],
+    "old_common_seconds": 51.19469358600327,
+    "new_common_seconds": 48.37554083997384,
+    "common_speedup": 1.0582764078102027,
+    "old_common_actions": 1854,
+    "new_common_actions": 1854,
+    "common_actions_reduction_percent": 0.0,
+    "fewer_actions": 0,
+    "equal_actions": 14,
+    "more_actions": 0
+  },
+  {
+    "stage": "02-deduplicate",
+    "against": "baseline",
+    "game": "freecell",
+    "common_solved": 23,
+    "gained": [
+      {
+        "game": "freecell",
+        "seed": 12434154974955014641,
+        "index": 13
+      },
+      {
+        "game": "freecell",
+        "seed": 13541961473084079213,
+        "index": 27
+      },
+      {
+        "game": "freecell",
+        "seed": 13576024748218740474,
+        "index": 7
+      }
+    ],
+    "lost": [],
+    "old_common_seconds": 34.013214394042734,
+    "new_common_seconds": 30.44255440699635,
+    "common_speedup": 1.117291733778614,
+    "old_common_actions": 2210,
+    "new_common_actions": 2210,
+    "common_actions_reduction_percent": 0.0,
+    "fewer_actions": 0,
+    "equal_actions": 23,
+    "more_actions": 0
+  },
+  {
+    "stage": "02-deduplicate",
+    "against": "baseline",
+    "game": "all",
+    "common_solved": 56,
+    "gained": [
+      {
+        "game": "freecell",
+        "seed": 12434154974955014641,
+        "index": 13
+      },
+      {
+        "game": "freecell",
+        "seed": 13541961473084079213,
+        "index": 27
+      },
+      {
+        "game": "freecell",
+        "seed": 13576024748218740474,
+        "index": 7
+      }
+    ],
+    "lost": [],
+    "old_common_seconds": 98.78416127205128,
+    "new_common_seconds": 92.2066650770139,
+    "common_speedup": 1.0713342814160305,
+    "old_common_actions": 6708,
+    "new_common_actions": 6708,
+    "common_actions_reduction_percent": 0.0,
+    "fewer_actions": 0,
+    "equal_actions": 56,
+    "more_actions": 0
+  },
+  {
+    "stage": "02-deduplicate",
+    "against": "previous",
+    "game": "klondike",
+    "common_solved": 19,
+    "gained": [],
+    "lost": [],
+    "old_common_seconds": 14.431329757004278,
+    "new_common_seconds": 13.388569830043707,
+    "common_speedup": 1.0778843401645959,
+    "old_common_actions": 2644,
+    "new_common_actions": 2644,
+    "common_actions_reduction_percent": 0.0,
+    "fewer_actions": 0,
+    "equal_actions": 19,
+    "more_actions": 0
+  },
+  {
+    "stage": "02-deduplicate",
+    "against": "previous",
+    "game": "spider",
+    "common_solved": 14,
+    "gained": [],
+    "lost": [],
+    "old_common_seconds": 52.761636453069514,
+    "new_common_seconds": 48.37554083997384,
+    "common_speedup": 1.0906676294866628,
+    "old_common_actions": 1854,
+    "new_common_actions": 1854,
+    "common_actions_reduction_percent": 0.0,
+    "fewer_actions": 0,
+    "equal_actions": 14,
+    "more_actions": 0
+  },
+  {
+    "stage": "02-deduplicate",
+    "against": "previous",
+    "game": "freecell",
+    "common_solved": 26,
+    "gained": [],
+    "lost": [],
+    "old_common_seconds": 41.56582758386503,
+    "new_common_seconds": 36.04382165597053,
+    "common_speedup": 1.1532025649388873,
+    "old_common_actions": 2562,
+    "new_common_actions": 2562,
+    "common_actions_reduction_percent": 0.0,
+    "fewer_actions": 0,
+    "equal_actions": 26,
+    "more_actions": 0
+  },
+  {
+    "stage": "02-deduplicate",
+    "against": "previous",
+    "game": "all",
+    "common_solved": 59,
+    "gained": [],
+    "lost": [],
+    "old_common_seconds": 108.75879379393882,
+    "new_common_seconds": 97.80793232598808,
+    "common_speedup": 1.1119629176031671,
+    "old_common_actions": 7060,
+    "new_common_actions": 7060,
+    "common_actions_reduction_percent": 0.0,
+    "fewer_actions": 0,
+    "equal_actions": 59,
+    "more_actions": 0
+  },
+  {
+    "stage": "03-shortest",
+    "against": "baseline",
+    "game": "klondike",
+    "common_solved": 19,
+    "gained": [],
+    "lost": [],
+    "old_common_seconds": 13.576253292005276,
+    "new_common_seconds": 12.1412812769413,
+    "common_speedup": 1.1181895042485568,
+    "old_common_actions": 2644,
+    "new_common_actions": 2644,
+    "common_actions_reduction_percent": 0.0,
+    "fewer_actions": 0,
+    "equal_actions": 19,
+    "more_actions": 0
+  },
+  {
+    "stage": "03-shortest",
+    "against": "baseline",
+    "game": "spider",
+    "common_solved": 14,
+    "gained": [],
+    "lost": [],
+    "old_common_seconds": 51.19469358600327,
+    "new_common_seconds": 45.106542336026905,
+    "common_speedup": 1.1349726876563029,
+    "old_common_actions": 1854,
+    "new_common_actions": 1845,
+    "common_actions_reduction_percent": 0.4854368932038835,
+    "fewer_actions": 8,
+    "equal_actions": 6,
+    "more_actions": 0
+  },
+  {
+    "stage": "03-shortest",
+    "against": "baseline",
+    "game": "freecell",
+    "common_solved": 23,
+    "gained": [
+      {
+        "game": "freecell",
+        "seed": 12434154974955014641,
+        "index": 13
+      },
+      {
+        "game": "freecell",
+        "seed": 13541961473084079213,
+        "index": 27
+      },
+      {
+        "game": "freecell",
+        "seed": 13576024748218740474,
+        "index": 7
+      }
+    ],
+    "lost": [],
+    "old_common_seconds": 34.013214394042734,
+    "new_common_seconds": 29.627493894047802,
+    "common_speedup": 1.14802873694545,
+    "old_common_actions": 2210,
+    "new_common_actions": 2210,
+    "common_actions_reduction_percent": 0.0,
+    "fewer_actions": 0,
+    "equal_actions": 23,
+    "more_actions": 0
+  },
+  {
+    "stage": "03-shortest",
+    "against": "baseline",
+    "game": "all",
+    "common_solved": 56,
+    "gained": [
+      {
+        "game": "freecell",
+        "seed": 12434154974955014641,
+        "index": 13
+      },
+      {
+        "game": "freecell",
+        "seed": 13541961473084079213,
+        "index": 27
+      },
+      {
+        "game": "freecell",
+        "seed": 13576024748218740474,
+        "index": 7
+      }
+    ],
+    "lost": [],
+    "old_common_seconds": 98.78416127205128,
+    "new_common_seconds": 86.875317507016,
+    "common_speedup": 1.1370797150073555,
+    "old_common_actions": 6708,
+    "new_common_actions": 6699,
+    "common_actions_reduction_percent": 0.13416815742397137,
+    "fewer_actions": 8,
+    "equal_actions": 48,
+    "more_actions": 0
+  },
+  {
+    "stage": "03-shortest",
+    "against": "previous",
+    "game": "klondike",
+    "common_solved": 19,
+    "gained": [],
+    "lost": [],
+    "old_common_seconds": 13.388569830043707,
+    "new_common_seconds": 12.1412812769413,
+    "common_speedup": 1.1027312130121931,
+    "old_common_actions": 2644,
+    "new_common_actions": 2644,
+    "common_actions_reduction_percent": 0.0,
+    "fewer_actions": 0,
+    "equal_actions": 19,
+    "more_actions": 0
+  },
+  {
+    "stage": "03-shortest",
+    "against": "previous",
+    "game": "spider",
+    "common_solved": 14,
+    "gained": [],
+    "lost": [],
+    "old_common_seconds": 48.37554083997384,
+    "new_common_seconds": 45.106542336026905,
+    "common_speedup": 1.0724728239995456,
+    "old_common_actions": 1854,
+    "new_common_actions": 1845,
+    "common_actions_reduction_percent": 0.4854368932038835,
+    "fewer_actions": 8,
+    "equal_actions": 6,
+    "more_actions": 0
+  },
+  {
+    "stage": "03-shortest",
+    "against": "previous",
+    "game": "freecell",
+    "common_solved": 26,
+    "gained": [],
+    "lost": [],
+    "old_common_seconds": 36.04382165597053,
+    "new_common_seconds": 35.18604680203134,
+    "common_speedup": 1.0243782672934338,
+    "old_common_actions": 2562,
+    "new_common_actions": 2562,
+    "common_actions_reduction_percent": 0.0,
+    "fewer_actions": 0,
+    "equal_actions": 26,
+    "more_actions": 0
+  },
+  {
+    "stage": "03-shortest",
+    "against": "previous",
+    "game": "all",
+    "common_solved": 59,
+    "gained": [],
+    "lost": [],
+    "old_common_seconds": 97.80793232598808,
+    "new_common_seconds": 92.43387041499955,
+    "common_speedup": 1.0581395313953712,
+    "old_common_actions": 7060,
+    "new_common_actions": 7051,
+    "common_actions_reduction_percent": 0.1274787535410765,
+    "fewer_actions": 8,
+    "equal_actions": 51,
+    "more_actions": 0
+  },
+  {
+    "stage": "04-diverse",
+    "against": "baseline",
+    "game": "klondike",
+    "common_solved": 18,
+    "gained": [
+      {
+        "game": "klondike",
+        "seed": 542614340635066467,
+        "index": 8
+      },
+      {
+        "game": "klondike",
+        "seed": 13387154401059067431,
+        "index": 25
+      }
+    ],
+    "lost": [
+      {
+        "game": "klondike",
+        "seed": 6311414928983742734,
+        "index": 15
+      }
+    ],
+    "old_common_seconds": 12.100812402000884,
+    "new_common_seconds": 11.1638128249906,
+    "common_speedup": 1.0839318601717127,
+    "old_common_actions": 2392,
+    "new_common_actions": 2279,
+    "common_actions_reduction_percent": 4.724080267558528,
+    "fewer_actions": 10,
+    "equal_actions": 3,
+    "more_actions": 5
+  },
+  {
+    "stage": "04-diverse",
+    "against": "baseline",
+    "game": "spider",
+    "common_solved": 8,
+    "gained": [
+      {
+        "game": "spider",
+        "seed": 979395204279185425,
+        "index": 14
+      },
+      {
+        "game": "spider",
+        "seed": 3198550308811703425,
+        "index": 3
+      },
+      {
+        "game": "spider",
+        "seed": 9110180508749063986,
+        "index": 2
+      }
+    ],
+    "lost": [
+      {
+        "game": "spider",
+        "seed": 542614340635066467,
+        "index": 8
+      },
+      {
+        "game": "spider",
+        "seed": 1861436442696699771,
+        "index": 10
+      },
+      {
+        "game": "spider",
+        "seed": 4340031140759102094,
+        "index": 23
+      },
+      {
+        "game": "spider",
+        "seed": 7558598224793220118,
+        "index": 29
+      },
+      {
+        "game": "spider",
+        "seed": 13415623520395460304,
+        "index": 12
+      },
+      {
+        "game": "spider",
+        "seed": 13576024748218740474,
+        "index": 7
+      }
+    ],
+    "old_common_seconds": 29.88722252298612,
+    "new_common_seconds": 43.6234942850424,
+    "common_speedup": 0.6851175728312493,
+    "old_common_actions": 1029,
+    "new_common_actions": 1018,
+    "common_actions_reduction_percent": 1.0689990281827018,
+    "fewer_actions": 4,
+    "equal_actions": 2,
+    "more_actions": 2
+  },
+  {
+    "stage": "04-diverse",
+    "against": "baseline",
+    "game": "freecell",
+    "common_solved": 23,
+    "gained": [
+      {
+        "game": "freecell",
+        "seed": 3198550308811703425,
+        "index": 3
+      },
+      {
+        "game": "freecell",
+        "seed": 9110180508749063986,
+        "index": 2
+      },
+      {
+        "game": "freecell",
+        "seed": 9948904155126699826,
+        "index": 5
+      },
+      {
+        "game": "freecell",
+        "seed": 12434154974955014641,
+        "index": 13
+      },
+      {
+        "game": "freecell",
+        "seed": 13541961473084079213,
+        "index": 27
+      },
+      {
+        "game": "freecell",
+        "seed": 13576024748218740474,
+        "index": 7
+      },
+      {
+        "game": "freecell",
+        "seed": 17796782789715123042,
+        "index": 1
+      }
+    ],
+    "lost": [],
+    "old_common_seconds": 34.013214394042734,
+    "new_common_seconds": 29.120535446010763,
+    "common_speedup": 1.168014731635102,
+    "old_common_actions": 2210,
+    "new_common_actions": 1997,
+    "common_actions_reduction_percent": 9.638009049773755,
+    "fewer_actions": 20,
+    "equal_actions": 1,
+    "more_actions": 2
+  },
+  {
+    "stage": "04-diverse",
+    "against": "baseline",
+    "game": "all",
+    "common_solved": 49,
+    "gained": [
+      {
+        "game": "freecell",
+        "seed": 3198550308811703425,
+        "index": 3
+      },
+      {
+        "game": "freecell",
+        "seed": 9110180508749063986,
+        "index": 2
+      },
+      {
+        "game": "freecell",
+        "seed": 9948904155126699826,
+        "index": 5
+      },
+      {
+        "game": "freecell",
+        "seed": 12434154974955014641,
+        "index": 13
+      },
+      {
+        "game": "freecell",
+        "seed": 13541961473084079213,
+        "index": 27
+      },
+      {
+        "game": "freecell",
+        "seed": 13576024748218740474,
+        "index": 7
+      },
+      {
+        "game": "freecell",
+        "seed": 17796782789715123042,
+        "index": 1
+      },
+      {
+        "game": "klondike",
+        "seed": 542614340635066467,
+        "index": 8
+      },
+      {
+        "game": "klondike",
+        "seed": 13387154401059067431,
+        "index": 25
+      },
+      {
+        "game": "spider",
+        "seed": 979395204279185425,
+        "index": 14
+      },
+      {
+        "game": "spider",
+        "seed": 3198550308811703425,
+        "index": 3
+      },
+      {
+        "game": "spider",
+        "seed": 9110180508749063986,
+        "index": 2
+      }
+    ],
+    "lost": [
+      {
+        "game": "klondike",
+        "seed": 6311414928983742734,
+        "index": 15
+      },
+      {
+        "game": "spider",
+        "seed": 542614340635066467,
+        "index": 8
+      },
+      {
+        "game": "spider",
+        "seed": 1861436442696699771,
+        "index": 10
+      },
+      {
+        "game": "spider",
+        "seed": 4340031140759102094,
+        "index": 23
+      },
+      {
+        "game": "spider",
+        "seed": 7558598224793220118,
+        "index": 29
+      },
+      {
+        "game": "spider",
+        "seed": 13415623520395460304,
+        "index": 12
+      },
+      {
+        "game": "spider",
+        "seed": 13576024748218740474,
+        "index": 7
+      }
+    ],
+    "old_common_seconds": 76.00124931902974,
+    "new_common_seconds": 83.90784255604376,
+    "common_speedup": 0.9057705096906401,
+    "old_common_actions": 5631,
+    "new_common_actions": 5294,
+    "common_actions_reduction_percent": 5.984727401882436,
+    "fewer_actions": 34,
+    "equal_actions": 6,
+    "more_actions": 9
+  },
+  {
+    "stage": "04-diverse",
+    "against": "previous",
+    "game": "klondike",
+    "common_solved": 18,
+    "gained": [
+      {
+        "game": "klondike",
+        "seed": 542614340635066467,
+        "index": 8
+      },
+      {
+        "game": "klondike",
+        "seed": 13387154401059067431,
+        "index": 25
+      }
+    ],
+    "lost": [
+      {
+        "game": "klondike",
+        "seed": 6311414928983742734,
+        "index": 15
+      }
+    ],
+    "old_common_seconds": 10.745994600933045,
+    "new_common_seconds": 11.1638128249906,
+    "common_speedup": 0.962573877705809,
+    "old_common_actions": 2392,
+    "new_common_actions": 2279,
+    "common_actions_reduction_percent": 4.724080267558528,
+    "fewer_actions": 10,
+    "equal_actions": 3,
+    "more_actions": 5
+  },
+  {
+    "stage": "04-diverse",
+    "against": "previous",
+    "game": "spider",
+    "common_solved": 8,
+    "gained": [
+      {
+        "game": "spider",
+        "seed": 979395204279185425,
+        "index": 14
+      },
+      {
+        "game": "spider",
+        "seed": 3198550308811703425,
+        "index": 3
+      },
+      {
+        "game": "spider",
+        "seed": 9110180508749063986,
+        "index": 2
+      }
+    ],
+    "lost": [
+      {
+        "game": "spider",
+        "seed": 542614340635066467,
+        "index": 8
+      },
+      {
+        "game": "spider",
+        "seed": 1861436442696699771,
+        "index": 10
+      },
+      {
+        "game": "spider",
+        "seed": 4340031140759102094,
+        "index": 23
+      },
+      {
+        "game": "spider",
+        "seed": 7558598224793220118,
+        "index": 29
+      },
+      {
+        "game": "spider",
+        "seed": 13415623520395460304,
+        "index": 12
+      },
+      {
+        "game": "spider",
+        "seed": 13576024748218740474,
+        "index": 7
+      }
+    ],
+    "old_common_seconds": 26.389948937052395,
+    "new_common_seconds": 43.6234942850424,
+    "common_speedup": 0.6049480760210667,
+    "old_common_actions": 1026,
+    "new_common_actions": 1018,
+    "common_actions_reduction_percent": 0.7797270955165692,
+    "fewer_actions": 4,
+    "equal_actions": 2,
+    "more_actions": 2
+  },
+  {
+    "stage": "04-diverse",
+    "against": "previous",
+    "game": "freecell",
+    "common_solved": 26,
+    "gained": [
+      {
+        "game": "freecell",
+        "seed": 3198550308811703425,
+        "index": 3
+      },
+      {
+        "game": "freecell",
+        "seed": 9110180508749063986,
+        "index": 2
+      },
+      {
+        "game": "freecell",
+        "seed": 9948904155126699826,
+        "index": 5
+      },
+      {
+        "game": "freecell",
+        "seed": 17796782789715123042,
+        "index": 1
+      }
+    ],
+    "lost": [],
+    "old_common_seconds": 35.18604680203134,
+    "new_common_seconds": 32.36933344701538,
+    "common_speedup": 1.0870179597496679,
+    "old_common_actions": 2562,
+    "new_common_actions": 2258,
+    "common_actions_reduction_percent": 11.865729898516785,
+    "fewer_actions": 22,
+    "equal_actions": 1,
+    "more_actions": 3
+  },
+  {
+    "stage": "04-diverse",
+    "against": "previous",
+    "game": "all",
+    "common_solved": 52,
+    "gained": [
+      {
+        "game": "freecell",
+        "seed": 3198550308811703425,
+        "index": 3
+      },
+      {
+        "game": "freecell",
+        "seed": 9110180508749063986,
+        "index": 2
+      },
+      {
+        "game": "freecell",
+        "seed": 9948904155126699826,
+        "index": 5
+      },
+      {
+        "game": "freecell",
+        "seed": 17796782789715123042,
+        "index": 1
+      },
+      {
+        "game": "klondike",
+        "seed": 542614340635066467,
+        "index": 8
+      },
+      {
+        "game": "klondike",
+        "seed": 13387154401059067431,
+        "index": 25
+      },
+      {
+        "game": "spider",
+        "seed": 979395204279185425,
+        "index": 14
+      },
+      {
+        "game": "spider",
+        "seed": 3198550308811703425,
+        "index": 3
+      },
+      {
+        "game": "spider",
+        "seed": 9110180508749063986,
+        "index": 2
+      }
+    ],
+    "lost": [
+      {
+        "game": "klondike",
+        "seed": 6311414928983742734,
+        "index": 15
+      },
+      {
+        "game": "spider",
+        "seed": 542614340635066467,
+        "index": 8
+      },
+      {
+        "game": "spider",
+        "seed": 1861436442696699771,
+        "index": 10
+      },
+      {
+        "game": "spider",
+        "seed": 4340031140759102094,
+        "index": 23
+      },
+      {
+        "game": "spider",
+        "seed": 7558598224793220118,
+        "index": 29
+      },
+      {
+        "game": "spider",
+        "seed": 13415623520395460304,
+        "index": 12
+      },
+      {
+        "game": "spider",
+        "seed": 13576024748218740474,
+        "index": 7
+      }
+    ],
+    "old_common_seconds": 72.32199034001678,
+    "new_common_seconds": 87.15664055704838,
+    "common_speedup": 0.8297932306452132,
+    "old_common_actions": 5980,
+    "new_common_actions": 5555,
+    "common_actions_reduction_percent": 7.107023411371237,
+    "fewer_actions": 36,
+    "equal_actions": 6,
+    "more_actions": 10
+  }
+]

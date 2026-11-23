@@ -1,0 +1,1 @@
+{"game":"spider","algorithm":"greedy","seed":18064895954620509054,"status":"ExpansionLimit","actions":null,"search_seconds":3.241879278,"expansions":10000,"shortening_expansions":0,"generated_transitions":153530,"peak_frontier":81012,"peak_visited":88251,"discarded_nodes":0,"allocated_bytes":10547100200,"max_live_bytes":101668768,"gc_seconds":0.378958380,"solution":""}
