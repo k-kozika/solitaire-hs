@@ -28,6 +28,12 @@ cabal run solitaire -- klondike 42
 
 For more details on the commands, see the [documentation](docs/cli.md).
 
+For the five search policies and the 30-seed comparison of Klondike, Spider,
+and FreeCell, see [solver benchmarks](docs/solver-benchmarks.md).
+The [rule-driven beam search](docs/solver-beam.md) derives its behavior from
+definition data and solves 14 of those same 30 four-suit deals with a separate
+work budget. It can be selected for any game with `solitaire-solve -- --beam`.
+
 ## Docs
 
 Most of the remaining details are covered in the docs. You can find the table of contents [here](docs/README.md).

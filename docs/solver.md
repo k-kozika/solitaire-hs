@@ -2,6 +2,11 @@
 
 Public API: [Solitaire.Solver](../src/Solitaire/Solver.hs); implementation: [private solver module](../internal/Solitaire/Solver/Internal.hs). The solver searches boards using the same `legalTransitions` and `won` functions as gameplay. It supports every registered definition without separate game-specific move logic.
 
+For alternative search policies and the 30-seed Klondike/Spider/FreeCell
+comparison, see [strategy benchmarks](solver-benchmarks.md).
+The [rule-driven beam search](solver-beam.md) uses the same `Definition` interface
+for every game, with a separate work budget that includes greedy closure scans.
+
 ## Command-line use
 
 ```sh
@@ -13,6 +18,17 @@ All three arguments are required. Game IDs are case-insensitive. `SEED` is an un
 ```sh
 cabal run -O2 solitaire-solve -- klondike 7 3500
 ```
+
+Select the rule-driven beam policy for any definition with `--beam`:
+
+```sh
+cabal run -O2 solitaire-solve -- --beam spider 542614340635066467 500000
+```
+
+For this policy, the budget includes greedy closure scans as well as full
+expansions. See [rule-driven beam search](solver-beam.md) for those limits and
+result semantics. The default command and resumable best-first interface below
+retain their existing expansion-budget semantics.
 
 This seed and budget are also exercised by the native test suite. Optimization is useful for search performance but does not change the rules.
 

@@ -6,7 +6,7 @@ Run the commands on this page from the repository root.
 
 The native library, terminal interface, solver, and tests use GHC and Cabal. The package declares GHC 9.10.3 as its tested compiler. Its language is Haskell2010, with `-Wall` enabled for all components.
 
-The library depends on `base` and `containers`; the executables depend on the library. Native builds do not require the Wasm compiler, JavaScript tooling, or the bindgen submodule.
+The library depends on `base`, `bytestring`, and `containers`; the executables depend on the library. Native builds do not require the Wasm compiler, JavaScript tooling, or the bindgen submodule.
 
 The Cabal package name is `solitaire-hs`, including that spelling. The executable names are `solitaire` and `solitaire-solve`.
 
@@ -69,6 +69,8 @@ fmap (\board -> pileCards board (Pile Stock 1)) initial
 | [src/Solitaire/Games.hs](../src/Solitaire/Games.hs) | Game IDs and the shared game catalog |
 | [src/Solitaire/Games/](../src/Solitaire/Games/) | Individual game definitions |
 | [src/Solitaire/Solver.hs](../src/Solitaire/Solver.hs) | Public solver API |
+| [src/Solitaire/Solver/Beam.hs](../src/Solitaire/Solver/Beam.hs) | Shared definition-driven beam search |
+| [internal/Solitaire/Solver/Rules.hs](../internal/Solitaire/Solver/Rules.hs) | Compile search features and identity rules from definition data |
 | [internal/Solitaire/Solver/Internal.hs](../internal/Solitaire/Solver/Internal.hs) | Search normalization, resumable search and shortening, and shared proofs |
 | [src/Solitaire/Wasm.hs](../src/Solitaire/Wasm.hs) | Pure engine facade and opaque solver references exported through bindgen |
 | [app/Main.hs](../app/Main.hs) | Interactive terminal interface |
