@@ -38,6 +38,8 @@ newGame          :: Definition -> Word64 -> Either String Board
 applyAction      :: Definition -> Board -> Action -> Either String Board
 legalActions     :: Definition -> Board -> [Action]
 legalTransitions :: Definition -> Board -> [(Action, Board)]
+compileTransitions :: Definition -> Board -> TransitionPlan
+plannedTransitions :: TransitionPlan -> Board -> [(Action, Board)]
 won              :: Definition -> Board -> Bool
 goalProgress     :: Definition -> Board -> Int
 pileCards        :: Board -> Pile -> [Entry]
@@ -69,7 +71,11 @@ Automatic rules run as an ordered pass, not a general fixed-point calculation. A
 
 ## Enumerate legal transitions
 
-`legalTransitions` tries `Draw` and candidate moves through the same action validation as `applyAction`, retaining only successful results. Candidates are bounded by the matching rules: one card for `Single`, the contiguous face-up prefix for `AnyFaceUp`, and the ordered prefix for `Run`. `ByVacancies` additionally caps the count using available cells and columns, excluding the source and destination. Vacancy counts are computed once per board and shared across candidate generation and validation. Overlapping transfer rules remain additive and do not duplicate an action.
+`legalTransitions` compiles matching source/destination routes from the definition and the actual board's pile set, then enumerates moves using those routes. Candidates are bounded by the rules: one card for `Single`, the contiguous face-up prefix for `AnyFaceUp`, and the ordered prefix for `Run`. `ByVacancies` additionally caps the count using available cells and columns, excluding the source and destination. Each move's count and placement must be accepted by the same transfer rule. Vacancy counts are shared across the board's candidates. Overlapping transfer rules remain additive and do not duplicate an action.
+
+Generated moves use the engine's sequence, placement, capacity, pile-update and automatic-rule functions. They avoid repeating the full external action validation for every candidate. `Draw` still uses that validation. Tests compare the complete ordered successor list with brute-force `applyAction` execution.
+
+Searches can call `compileTransitions definition initialBoard` once and reuse the abstract `TransitionPlan` with `plannedTransitions`. The plan fixes the definition and pile set; only reuse it with boards containing those same piles. Engine actions preserve that set. Pile numbers need not be consecutive or match `layout`. The ordinary `legalTransitions` entry point compiles for its supplied board, so callers do not need to manage a plan.
 
 `legalActions` returns only the actions from these transitions. Use `legalTransitions` when the successor boards are needed, as in the solver, to avoid calculating each result again.
 

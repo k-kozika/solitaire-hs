@@ -3,7 +3,9 @@ module Solitaire.Engine
   , Group(..), Pile(..), Board
   , Relation(..), RankOrder(..), Sequence(..), Placement(..), MoveLimit(..)
   , PileSelector(..), Transfer(..), StockRule(..), Automatic(..), Goal(..), Definition(..), Action(..)
+  , TransitionPlan, compileTransitions, plannedTransitions
   , newGame, applyAction, legalActions, legalTransitions, won, goalProgress, pileCards, pilesIn
+  , deckSize, sequencePrefix, follows, fitsPlacement
   ) where
 
 import Control.Monad (foldM, unless)
@@ -74,6 +76,10 @@ data Action = Move Int Pile Pile | Draw deriving (Eq, Show)
 
 deck :: Definition -> [Card]
 deck def = [Card r s | s <- deckSuits def, r <- [minBound .. maxBound]]
+
+deckSize :: Definition -> Int
+deckSize def = length (deckSuits def) *
+  (fromEnum (maxBound :: Rank) - fromEnum (minBound :: Rank) + 1)
 
 newGame :: Definition -> Word64 -> Either String Board
 newGame def seed = do
@@ -168,22 +174,30 @@ applyMove vacancies rules board count source target = do
   unless (count > 0 && length selected == count) (Left "Invalid number of cards.")
   cards <- traverse visible selected
   let stack = reverse cards
-      matching = [ (limit, placement)
-                 | Transfer from to limit placement <- rules
-                 , matches from source, matches to target ]
+      matching = matchingRoutes rules source target
       movable = filter (\(limit, _) -> fitsLimit vacancies limit board source target stack) matching
   unless (not (null matching)) (Left "This route is unavailable.")
   unless (not (null movable)) (Left "This stack cannot be moved together.")
   case stack of
     bottom : _ -> do
-      unless (any (\(_, placement) -> fits placement bottom (pileCards board target)) movable)
+      unless (any (\(_, placement) -> fitsPlacement placement bottom (pileCards board target)) movable)
         (Left "These cards do not fit the destination.")
-      pure (push target selected (Map.insert source remaining board))
+      pure (moveSelected source target selected remaining board)
     [] -> Left "Choose at least one card."
   where
     (selected, remaining) = splitAt count (pileCards board source)
     visible (Entry Up card) = Right card
     visible (Entry Down _) = Left "Face-down cards cannot be moved."
+
+matchingRoutes :: [Transfer] -> Pile -> Pile -> [(MoveLimit, Placement)]
+matchingRoutes rules source target =
+  [(limit, placement) | Transfer from to limit placement <- rules,
+                       matches from source, matches to target]
+
+-- Both validated actions and generated moves commit the same pile update.
+moveSelected :: Pile -> Pile -> [Entry] -> [Entry] -> Board -> Board
+moveSelected source target selected remaining board =
+  push target selected (Map.insert source remaining board)
 
 countVacancies :: Board -> Map.Map Group Int
 countVacancies = Map.foldlWithKey' count Map.empty
@@ -212,14 +226,25 @@ runLength _ [] = 0
 runLength order (top : rest) =
   1 + length (takeWhile id (zipWith (follows order) rest (top : rest)))
 
-fits :: Placement -> Card -> [Entry] -> Bool
-fits EmptyOnly _ entries = null entries
-fits (StopAt terminal placement) card entries = case entries of
+-- | Maximal exposed prefix that can move as one run of the supplied sequence.
+sequencePrefix :: Sequence -> [Entry] -> ([Entry], [Entry])
+sequencePrefix order (entry@(Entry Up card) : rest) =
+  let (prefix, suffix) = more card rest in (entry : prefix, suffix)
+  where
+    more previous (next@(Entry Up current) : remaining)
+      | follows order current previous =
+          let (prefix, suffix) = more current remaining in (next : prefix, suffix)
+    more _ remaining = ([], remaining)
+sequencePrefix _ entries = ([], entries)
+
+fitsPlacement :: Placement -> Card -> [Entry] -> Bool
+fitsPlacement EmptyOnly _ entries = null entries
+fitsPlacement (StopAt terminal placement) card entries = case entries of
   Entry _ top : _ | rank top == terminal -> False
-  _ -> fits placement card entries
-fits (Build _ required) card [] = maybe True (== rank card) required
-fits (Build order _) card (Entry Up previous : _) = follows order previous card
-fits (Build _ _) _ (Entry Down _ : _) = False
+  _ -> fitsPlacement placement card entries
+fitsPlacement (Build _ required) card [] = maybe True (== rank card) required
+fitsPlacement (Build order _) card (Entry Up previous : _) = follows order previous card
+fitsPlacement (Build _ _) _ (Entry Down _ : _) = False
 
 ordered :: Sequence -> [Card] -> Bool
 ordered order cards = and (zipWith (follows order) cards (drop 1 cards))
@@ -293,45 +318,66 @@ legalActions :: Definition -> Board -> [Action]
 legalActions def board = map fst (legalTransitions def board)
 
 legalTransitions :: Definition -> Board -> [(Action, Board)]
-legalTransitions def board =
-  [(action, next) | action <- Draw : moves,
-                    Right next <- [applyActionWithVacancies def vacancies board action]]
+legalTransitions def board = plannedTransitions (compileTransitions def board) board
+
+-- | Routes compiled from the actual pile set, including partial boards and
+-- sparse pile IDs. Reuse a plan only with boards having that same pile set.
+-- Engine actions preserve the set, so a search can compile its plan once.
+data TransitionPlan = TransitionPlan Definition [(Pile, [(Pile, [(MoveLimit, Placement)])])]
+
+compileTransitions :: Definition -> Board -> TransitionPlan
+compileTransitions def root = TransitionPlan def
+  [(source, [(target, matching)
+    | target <- piles, source /= target
+    , let matching = matchingRoutes (transfers def) source target
+    , not (null matching)]) | source <- piles]
+  where piles = Map.keys root
+
+-- | Enumerate Draw first, then source, target and ascending move count, exactly
+-- as 'legalTransitions'. Bounds prove visibility, sequence and capacity;
+-- placement is checked against the same route that admits the move count.
+plannedTransitions :: TransitionPlan -> Board -> [(Action, Board)]
+plannedTransitions (TransitionPlan def routes) board = draw ++ moves
   where
     vacancies = countVacancies board
-    piles = Map.keys board
-    moves = [ Move count source target
-            | (source, entries) <- Map.toList board
-            , let visible = [card | Entry Up card <- takeWhile exposed entries]
-            , not (null visible)
-            , let visibleCount = length visible
-                  bound Single = 1
-                  bound AnyFaceUp = visibleCount
-                  bound (Run order) = runLength order visible
-                  bound (ByVacancies order _ _) = runLength order visible
-                  routes = [(to, limit, bound limit)
-                           | Transfer from to limit _ <- transfers def, matches from source]
-            , target <- piles
-            , source /= target
-            , let maxCount = maximum (0 :
-                    [case limit of
-                       ByVacancies _ cells columns -> fromInteger
-                         (min (toInteger countBound)
-                           (moveCapacity vacancies board source target cells columns))
-                       _ -> countBound
-                    | (to, limit, countBound) <- routes, matches to target])
-            , count <- [1 .. maxCount] ]
+    draw = [(Draw, next) | Right next <- [applyActionWithVacancies def vacancies board Draw]]
+    moves =
+      [(Move count source target, settle (automatic def)
+          (moveSelected source target selected remaining board))
+      | (source, targets) <- routes
+      , let entries = pileCards board source
+            visible = [card | Entry Up card <- takeWhile exposed entries]
+            visibleCount = length visible
+            bound Single = 1
+            bound AnyFaceUp = visibleCount
+            bound (Run order) = runLength order visible
+            bound (ByVacancies order _ _) = runLength order visible
+            -- Reuse each route's bound across its candidate move counts.
+            sourceBounds = [(target, [(limit, placement, bound limit)
+              | (limit, placement) <- matching]) | (target, matching) <- targets]
+      , visibleCount > 0
+      , (target, matching) <- sourceBounds
+      , let effective (ByVacancies _ cells columns, _, n) = fromInteger
+              (min (toInteger n) (moveCapacity vacancies board source target cells columns))
+            effective (_, _, n) = n
+            permitted = [(effective route, placement) | route@(_, placement, _) <- matching]
+            maxCount = maximum (0 : map fst permitted)
+      , (count, bottom) <- zip [1 .. maxCount] visible
+      , any (\(capacity, placement) -> count <= capacity &&
+          fitsPlacement placement bottom (pileCards board target)) permitted
+      , let (selected, remaining) = splitAt count entries]
     exposed (Entry face _) = face == Up
 
 won :: Definition -> Board -> Bool
 won def board = case goal def of
-  CollectAll group -> groupSize group board == length (deck def)
+  CollectAll group -> groupSize group board == deckSize def
   Clear group -> groupSize group board == 0
 
 -- Higher is better; drawing from stock does not advance a Clear goal.
 goalProgress :: Definition -> Board -> Int
 goalProgress def board = case goal def of
   CollectAll group -> groupSize group board
-  Clear group -> length (deck def) - groupSize group board
+  Clear group -> deckSize def - groupSize group board
 
 groupSize :: Group -> Board -> Int
 groupSize group board = sum (map (length . pileCards board) (pilesIn group board))

@@ -158,7 +158,8 @@ transitionEnumeration = do
   forM_ games $ \(name, def) ->
     forM_ [0, 7, 42] $ \seed -> do
       initial <- succeed (newGame def seed)
-      _ <- foldM (walk name def) initial [0 .. 39 :: Int]
+      let plan = compileTransitions def initial
+      _ <- foldM (walk name def plan) initial [0 .. 39 :: Int]
       pure ()
   let descending = Descending AlternatingColors Linear
       cyclic = Descending AnySuit Cyclic
@@ -178,6 +179,14 @@ transitionEnumeration = do
   let overlap = freecell {transfers =
         [route Single, route (Run descending), route AnyFaceUp, route AnyFaceUp]}
   verifyTransitions "Overlapping move limits" overlap board
+  let mixed = freecell {stockRule = NoStock, automatic = [], transfers =
+        [Transfer (ExactPile (tableau 42)) (ExactPile (tableau 99)) Single EmptyOnly,
+         Transfer (ExactPile (tableau 42)) (ExactPile (tableau 99)) AnyFaceUp
+           (Build descending (Just King))]}
+      sparse = Map.fromList [(tableau 42, [up Ace Clubs, up Two Hearts]), (tableau 99, [])]
+  verifyTransitions "Sparse piles and distinct route placements" mixed sparse
+  check "A move count and placement must be admitted by the same transfer" $
+    legalActions mixed sparse == [Move 1 (tableau 42) (tableau 99)]
   let vacancies = freecell {transfers =
         [Transfer (GroupPiles Tableau) (GroupPiles Cell)
           (ByVacancies descending Cell Tableau) EmptyOnly]}
@@ -193,8 +202,10 @@ transitionEnumeration = do
   check "Run candidates include a sequence crossing King and Ace" $
     Move 3 (tableau 4) (tableau 2) `elem` legalActions cyclicDef cyclicBoard
   where
-    walk name def board step = do
+    walk name def plan board step = do
       verifyTransitions name def board
+      check (name ++ " reuses compiled routes after moves and automatic effects") $
+        plannedTransitions plan board == legalTransitions def board
       case legalTransitions def board of
         [] -> pure board
         transitions -> pure (snd (transitions !! (step `mod` length transitions)))
