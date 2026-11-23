@@ -13,15 +13,28 @@ import Text.Read (readMaybe)
 main :: IO ()
 main = do
   arguments <- getArgs
-  case arguments of
+  let (beam, positional) = case arguments of
+        "--beam" : rest -> (Just RankedBeam, rest)
+        "--beam-diverse" : rest -> (Just DiverseBeam, rest)
+        _ -> (Nothing, arguments)
+  case positional of
     [name, seedText, budgetText]
       | Just def <- lookup (map toLower name) games
       , Just seed <- readMaybe seedText
       , seed >= 0 && seed <= toInteger (maxBound :: Word64)
       , Just budget <- readMaybe budgetText
       , budget >= 0 && budget <= toInteger (maxBound :: Int) ->
-          either die (report . solve (fromInteger budget) def) (newGame def (fromInteger seed))
-    _ -> die ("Usage: solitaire-solve (" ++ intercalate "|" (map fst games) ++ ") SEED BUDGET")
+          case newGame def (fromInteger seed) of
+            Left err -> die err
+            Right board | Just policy <- beam -> reportBeam (searchBeamWith policy
+              (defaultBeamLimits {beamWorkLimit = fromInteger budget}) def board)
+            Right board -> report (solve (fromInteger budget) def board)
+    _ -> die ("Usage: solitaire-solve [--beam|--beam-diverse] (" ++ intercalate "|" (map fst games) ++ ") SEED BUDGET")
+
+reportBeam :: BeamResult -> IO ()
+reportBeam result = case beamActions result of
+  Just actions -> report (Solved actions)
+  Nothing -> putStrLn "Search stopped without a solution; solvability is undetermined."
 
 report :: SearchResult -> IO ()
 report (Solved actions) = do

@@ -40,6 +40,7 @@ library
         Solitaire.Games.Yukon
         Solitaire.Solver
         Solitaire.Solver.Strategies
+        Solitaire.Solver.Beam
         Solitaire.Wasm
     other-modules:    Solitaire.Solver.Internal Solitaire.Solver.Rules
     build-depends:
@@ -65,12 +66,19 @@ executable solitaire-bench
     ghc-options:      -rtsopts
     build-depends:    solitaire-hs
 
+executable solitaire-beam-bench
+    import:           shared
+    hs-source-dirs:   app
+    main-is:          BeamBenchmark.hs
+    ghc-options:      -rtsopts
+    build-depends:    solitaire-hs
+
 test-suite solitaire-hs-test
     import:           shared
     type:             exitcode-stdio-1.0
     hs-source-dirs:   test internal
     main-is:          Spec.hs
-    other-modules:    SolverSpec StrategySpec Solitaire.Solver.Internal Solitaire.Solver.Rules
+    other-modules:    SolverSpec StrategySpec BeamSpec Solitaire.Solver.Internal Solitaire.Solver.Rules
     build-depends:
         bytestring >=0.11 && <0.13,
         containers >=0.6 && <0.9,

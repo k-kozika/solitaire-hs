@@ -10,6 +10,7 @@ import qualified Solitaire.Wasm as Wasm
 import System.Exit (die)
 import qualified SolverSpec
 import qualified StrategySpec
+import qualified BeamSpec
 
 main :: IO ()
 main = do
@@ -29,6 +30,7 @@ main = do
   solverSessions
   SolverSpec.tests
   StrategySpec.tests
+  BeamSpec.tests
   wasmSessions
   wasmApi
   putStrLn "All solitaire checks passed."
@@ -472,6 +474,11 @@ checkSolution def board = do
       end <- succeed (foldM (applyAction def) board actions)
       check (gameName def ++ " solver actions reach a winning board") (not (null actions) && won def end)
     _ -> die ("FAILED: " ++ gameName def ++ " solver did not find a solution.")
+  case beamActions (searchBeam (BeamLimits 200 4 16) def board) of
+    Just actions -> do
+      end <- succeed (foldM (applyAction def) board actions)
+      check (gameName def ++ " rule-driven beam solution replays") (won def end)
+    Nothing -> die ("FAILED: " ++ gameName def ++ " rule-driven beam did not solve its endgame")
 
 solverLimits :: IO ()
 solverLimits = do
