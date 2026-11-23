@@ -3,7 +3,7 @@ module Solitaire.Engine
   , Group(..), Pile(..), Board
   , Relation(..), RankOrder(..), Sequence(..), Placement(..), MoveLimit(..)
   , PileSelector(..), Transfer(..), StockRule(..), Automatic(..), Goal(..), Definition(..), Action(..)
-  , TransitionPlan, compileTransitions, plannedTransitions
+  , TransitionPlan, compileTransitions, plannedTransitions, plannedAction
   , newGame, applyAction, legalActions, legalTransitions, won, goalProgress, pileCards, pilesIn
   , deckSize, sequencePrefix, follows, fitsPlacement
   ) where
@@ -163,7 +163,12 @@ applyAction def board = applyActionWithVacancies def (countVacancies board) boar
 
 -- Share these counts across all candidates when enumerating a board.
 applyActionWithVacancies :: Definition -> Map.Map Group Int -> Board -> Action -> Either String Board
-applyActionWithVacancies def vacancies board action = settle (automatic def) <$> case action of
+applyActionWithVacancies def = applyWithAutomatic (settle (automatic def)) def
+
+-- The validator is shared by ordinary actions and actions using a compiled plan.
+applyWithAutomatic :: (Board -> Board) -> Definition -> Map.Map Group Int
+  -> Board -> Action -> Either String Board
+applyWithAutomatic finish def vacancies board action = finish <$> case action of
   Draw -> applyStock (stockRule def) board
   Move count source target -> applyMove vacancies (transfers def) board count source target
 
@@ -291,17 +296,31 @@ applyStock (DealAcross stock group requireFilled) board = do
 faceAs :: Face -> Entry -> Entry
 faceAs face (Entry _ card) = Entry face card
 
--- Each collection fills an empty pile, so one pass per rule terminates.
-settle :: [Automatic] -> Board -> Board
-settle rules board = List.foldl' (flip perform) board rules
+-- Actions preserve the pile set. Precompute selectors once without changing
+-- rule order, source order, first-empty sink choice, or repeated collection.
+data AutomaticPlan = RevealPlan [Pile] | CollectPlan [Pile] [Pile] Sequence Int Bool
+
+compileAutomatic :: [Automatic] -> Board -> [AutomaticPlan]
+compileAutomatic rules root = map prepare rules
   where
-    perform (RevealTop group) current =
-      List.foldl' (flip (Map.adjust reveal)) current (pilesIn group current)
-    perform (CollectRun source target order count expose) current =
-      List.foldl' collect current (pilesIn source current)
+    prepare (RevealTop group) = RevealPlan (pilesIn group root)
+    prepare (CollectRun source target order count expose) =
+      CollectPlan (pilesIn source root) (pilesIn target root) order count expose
+
+settle :: [Automatic] -> Board -> Board
+settle rules board = settlePlanned (compileAutomatic rules board) board
+
+-- Both gameplay and planned search actions execute this same implementation.
+settlePlanned :: [AutomaticPlan] -> Board -> Board
+settlePlanned rules board = List.foldl' (flip perform) board rules
+  where
+    perform (RevealPlan sources) current =
+      List.foldl' (flip (Map.adjust reveal)) current sources
+    perform (CollectPlan sources targets order count expose) current =
+      List.foldl' collect current sources
       where
         collect state pile =
-          case (splitAt count (pileCards state pile), find (null . pileCards state) (pilesIn target state)) of
+          case (splitAt count (pileCards state pile), find (null . pileCards state) targets) of
             ((entries, remaining), Just destination)
               | count > 0 && length entries == count
               , Just cards <- traverse faceUp entries
@@ -323,26 +342,34 @@ legalTransitions def board = plannedTransitions (compileTransitions def board) b
 -- | Routes compiled from the actual pile set, including partial boards and
 -- sparse pile IDs. Reuse a plan only with boards having that same pile set.
 -- Engine actions preserve the set, so a search can compile its plan once.
-data TransitionPlan = TransitionPlan Definition [(Pile, [(Pile, [(MoveLimit, Placement)])])]
+data TransitionPlan = TransitionPlan Definition [AutomaticPlan] [(Pile, [(Pile, [(MoveLimit, Placement)])])]
 
 compileTransitions :: Definition -> Board -> TransitionPlan
-compileTransitions def root = TransitionPlan def
+compileTransitions def root = TransitionPlan def (compileAutomatic (automatic def) root)
   [(source, [(target, matching)
     | target <- piles, source /= target
     , let matching = matchingRoutes (transfers def) source target
     , not (null matching)]) | source <- piles]
   where piles = Map.keys root
 
+-- | Apply a validated action using the plan's automatic rules. Like
+-- 'plannedTransitions', reuse requires the original definition and pile set.
+-- Partial application to a board also shares its vacancy counts across actions.
+plannedAction :: TransitionPlan -> Board -> Action -> Either String Board
+plannedAction (TransitionPlan def auto _) board =
+  applyWithAutomatic (settlePlanned auto) def (countVacancies board) board
+
 -- | Enumerate Draw first, then source, target and ascending move count, exactly
 -- as 'legalTransitions'. Bounds prove visibility, sequence and capacity;
 -- placement is checked against the same route that admits the move count.
 plannedTransitions :: TransitionPlan -> Board -> [(Action, Board)]
-plannedTransitions (TransitionPlan def routes) board = draw ++ moves
+plannedTransitions (TransitionPlan def auto routes) board = draw ++ moves
   where
     vacancies = countVacancies board
-    draw = [(Draw, next) | Right next <- [applyActionWithVacancies def vacancies board Draw]]
+    draw = [(Draw, next) | Right next <-
+      [applyWithAutomatic (settlePlanned auto) def vacancies board Draw]]
     moves =
-      [(Move count source target, settle (automatic def)
+      [(Move count source target, settlePlanned auto
           (moveSelected source target selected remaining board))
       | (source, targets) <- routes
       , let entries = pileCards board source

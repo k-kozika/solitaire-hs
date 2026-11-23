@@ -1,0 +1,152 @@
+--- app/BeamBenchmark.hs
++++ app/BeamBenchmark.hs
+@@ -20,7 +20,7 @@
+   args <- getArgs
+   case args of
+     [game, algorithm, seedText, workText, widthText, depthText]
+-      | Just policy <- lookup algorithm [("beam", RankedBeam), ("beam-diverse", DiverseBeam)]
++      | Just policy <- lookup algorithm [("beam", QualityDiverseBeam), ("beam-diverse", DiverseBeam)]
+       , Just def <- lookup game games
+       , Just seed <- readMaybe seedText :: Maybe Integer
+       , seed >= 0 && seed <= toInteger (maxBound :: Word64)
+@@ -36,13 +36,13 @@
+           let result = searchBeamWith policy (BeamLimits work width depth) def initial
+           _ <- evaluate (length (show result))
+           end <- getMonotonicTimeNSec
++          performGC
++          after <- getRTSStats
+           case beamActions result of
+             Nothing -> pure ()
+             Just actions -> do
+               final <- either die pure (foldM (applyAction def) initial actions)
+               unless (won def final) (die "Beam path failed replay validation")
+-          performGC
+-          after <- getRTSStats
+           let status = case beamStop result of
+                 BeamSolved -> "Victory"
+                 BeamWorkLimit -> "ExpansionLimit"
+--- app/Benchmark.hs
++++ app/Benchmark.hs
+@@ -38,14 +38,14 @@
+           let report = searchWith algorithm (SearchConfig budget width capacity) def board
+           _ <- evaluate (length (show report))
+           end <- getMonotonicTimeNSec
++          performGC
++          after <- getRTSStats
+           -- Validation is outside search timing; errors fail the benchmark run.
+           case winningActions report of
+             Nothing -> pure ()
+             Just actions -> do
+               final <- either die pure (foldM (applyAction def) board actions)
+               unless (won def final) (die "Search returned a non-winning path")
+-          performGC
+-          after <- getRTSStats
+           let field name value = show name ++ ":" ++ value
+               number name value = field name (show value)
+           putStrLn ("{" ++ intercalate ","
+--- internal/Solitaire/Solver/Rules.hs
++++ internal/Solitaire/Solver/Rules.hs
+@@ -105,7 +105,7 @@
+     if n == 0 then 0 else 1 + (n - 1) `div` count
+ 
+ ruleKey :: SearchRules -> Board -> Bytes.ByteString
+-ruleKey rules board = Bytes.pack (natural phase ++ concatMap (0 :) normalized)
++ruleKey rules board = Bytes.concat (Bytes.pack (natural phase) : concatMap (\pile -> [Bytes.singleton 0, pile]) normalized)
+   where
+     phase = rulePhase rules board
+     symmetric = case fixedStock rules of
+@@ -114,7 +114,7 @@
+     -- Map.keys gives contiguous groups in pile order. Encode those segments
+     -- directly, sorting only proven symmetries; the key bytes stay unchanged.
+     normalized = concat
+-      [let values = [map encode (pileCards board p) | p <- piles]
++      [let values = [Bytes.pack (map encode (pileCards board p)) | p <- piles]
+        in if g `elem` symmetric then List.sort values else values
+       | piles@(Pile g _ : _) <- keyGroups rules]
+     suits = fromEnum (maxBound :: Suit) - fromEnum (minBound :: Suit) + 1
+--- src/Solitaire/Solver/Beam.hs
++++ src/Solitaire/Solver/Beam.hs
+@@ -22,7 +22,7 @@
+ defaultBeamLimits :: BeamLimits
+ defaultBeamLimits = BeamLimits 500000 64 500
+ 
+-data BeamPolicy = RankedBeam | DiverseBeam deriving (Eq, Show)
++data BeamPolicy = RankedBeam | DiverseBeam | QualityDiverseBeam deriving (Eq, Show)
+ 
+ data BeamStop = BeamSolved | BeamWorkLimit | BeamPruned
+   deriving (Eq, Show)
+@@ -38,7 +38,7 @@
+   , beamClosureAlternatives :: !Int
+   } deriving (Eq, Show)
+ 
+-data Node = Node !Int !Word64 !Bytes.ByteString !Int !Int !Board ![Action] !Int
++data Node = Node !Int !(Int, Int, Int, Int, Int) !Word64 !Bytes.ByteString !Int !Int !Board ![Action] !Int
+ data Counts = Counts
+   { cBranches :: !Int, cScans :: !Int, cMoves :: !Int, cGenerated :: !Int
+   , cFrontier :: !Int, cVisited :: !Int, cProgress :: !Int
+@@ -84,9 +84,11 @@
+   (goalProgress (ruleDefinition rules) board) board path steps
+ 
+ preparedNode :: SearchRules -> Bytes.ByteString -> Int -> Board -> [Action] -> Int -> Node
+-preparedNode rules key collected board path steps = Node (ruleScore rules board) tie key
++preparedNode rules key collected board path steps = Node score features tie key
+   (rulePhase rules board) collected board path steps
+   where
++    features@(progress, hidden, vacant, adjacent, building) = ruleProfile rules board
++    score = 1000 * progress - 80 * hidden + 250 * vacant + 80 * adjacent + 3 * building
+     tie = Bytes.foldl' (\h x -> (h `xor` fromIntegral x) * 1099511628211) 2 key
+ 
+ -- Work counts both full legalTransitions enumerations and greedy closure scans.
+@@ -98,7 +100,7 @@
+ searchBeamWith :: BeamPolicy -> BeamLimits -> Definition -> Board -> BeamResult
+ searchBeamWith policy limits def initial =
+   let (board, path, scans, moves, closed) = closeRuns rules budget initial []
+-      root@(Node _ _ key _ collected _ _ _) = node rules board path moves
++      root@(Node _ _ _ key _ collected _ _ _) = node rules board path moves
+       roots = root : [node rules initial [] 0 | policy == DiverseBeam, moves > 0,
+         ruleKey rules initial /= key]
+       counts = Counts 0 scans moves 0 (length roots) (length roots) collected 0 0 0 0 (length roots - 1)
+@@ -119,12 +121,12 @@
+       (cShorter counts)
+       (cAlternatives counts)
+ 
+-    addKeys = List.foldl' (\seen (Node _ _ key _ _ _ _ steps) -> Map.insertWith min key steps seen)
++    addKeys = List.foldl' (\seen (Node _ _ _ key _ _ _ _ steps) -> Map.insertWith min key steps seen)
+     offer counts seen candidates board actions arrival =
+       let key = ruleKey rules board
+           old = Map.lookup key candidates
+           dominated = maybe False (<= arrival) (Map.lookup key seen) ||
+-            maybe False (\(Node _ _ _ _ _ _ _ g) -> g <= arrival) old
++            maybe False (\(Node _ _ _ _ _ _ _ _ g) -> g <= arrival) old
+           improved = Map.member key seen || Map.member key candidates
+       in if dominated then (candidates, counts, False) else
+            (Map.insert key (preparedNode rules key (goalProgress def board) board actions arrival) candidates,
+@@ -136,7 +138,7 @@
+       | policy == RankedBeam = sorted
+       | otherwise =
+           let (quality, remaining) = splitAt (max 1 (width `div` 2)) sorted
+-              profile (Node _ _ _ _ _ board _ _) = ruleProfile rules board
++              profile (Node _ shape _ _ _ _ _ _ _) = shape
+               choose (known, novel, duplicates) candidate =
+                 let shape = profile candidate in
+                 if Set.member shape known then (known, novel, candidate : duplicates)
+@@ -165,8 +167,8 @@
+ 
+     expandLayer depth deviations counts seen [] candidates frames =
+       let grouped = Map.fromListWith (++)
+-            [(phase, [candidate]) | candidate@(Node _ _ _ phase _ _ _ _) <- Map.elems candidates]
+-          priority (Node score tie key _ _ _ _ _) = (negate score, tie, key)
++            [(phase, [candidate]) | candidate@(Node _ _ _ _ phase _ _ _ _) <- Map.elems candidates]
++          priority (Node score _ tie key _ _ _ _ _) = (negate score, tie, key)
+           sorted = map (diverseOrder . List.sortOn priority) (Map.elems grouped)
+           slice n = concatMap (take width . drop (n * width)) sorted
+           next = slice 0
+@@ -180,7 +182,7 @@
+             cVisited = max (cVisited counts) (Map.size seen'),
+             cReserve = max (cReserve counts) (sum (map reserveCost saved))}
+       in layers (depth + 1) deviations updated seen' next saved
+-    expandLayer depth deviations counts seen (Node _ _ key _ _ board path steps : rest) candidates frames
++    expandLayer depth deviations counts seen (Node _ _ _ key _ _ board path steps : rest) candidates frames
+       | spent counts >= budget = finish BeamWorkLimit Nothing counts
+       | maybe False (< steps) (Map.lookup key seen) =
+           expandLayer depth deviations counts seen rest candidates frames

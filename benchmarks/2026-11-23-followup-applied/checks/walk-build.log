@@ -1,0 +1,12 @@
+[ 1 of 12] Compiling Solitaire.Engine ( src/Solitaire/Engine.hs, /home/kozika/Workspace/solitaire-hs/build/followup-applied/walk/Solitaire/Engine.o )
+[ 2 of 12] Compiling Solitaire.Games.FreeCell ( src/Solitaire/Games/FreeCell.hs, /home/kozika/Workspace/solitaire-hs/build/followup-applied/walk/Solitaire/Games/FreeCell.o )
+[ 3 of 12] Compiling Solitaire.Games.Golf ( src/Solitaire/Games/Golf.hs, /home/kozika/Workspace/solitaire-hs/build/followup-applied/walk/Solitaire/Games/Golf.o )
+[ 4 of 12] Compiling Solitaire.Games.GrandfathersClock ( src/Solitaire/Games/GrandfathersClock.hs, /home/kozika/Workspace/solitaire-hs/build/followup-applied/walk/Solitaire/Games/GrandfathersClock.o )
+[ 5 of 12] Compiling Solitaire.Games.Klondike ( src/Solitaire/Games/Klondike.hs, /home/kozika/Workspace/solitaire-hs/build/followup-applied/walk/Solitaire/Games/Klondike.o )
+[ 6 of 12] Compiling Solitaire.Games.Spider ( src/Solitaire/Games/Spider.hs, /home/kozika/Workspace/solitaire-hs/build/followup-applied/walk/Solitaire/Games/Spider.o )
+[ 7 of 12] Compiling Solitaire.Games.Yukon ( src/Solitaire/Games/Yukon.hs, /home/kozika/Workspace/solitaire-hs/build/followup-applied/walk/Solitaire/Games/Yukon.o )
+[ 8 of 12] Compiling Solitaire.Games  ( src/Solitaire/Games.hs, /home/kozika/Workspace/solitaire-hs/build/followup-applied/walk/Solitaire/Games.o )
+[ 9 of 12] Compiling Solitaire.Solver.Internal ( internal/Solitaire/Solver/Internal.hs, /home/kozika/Workspace/solitaire-hs/build/followup-applied/walk/Solitaire/Solver/Internal.o )
+[10 of 12] Compiling Solitaire.Solver.Rules ( internal/Solitaire/Solver/Rules.hs, /home/kozika/Workspace/solitaire-hs/build/followup-applied/walk/Solitaire/Solver/Rules.o )
+[11 of 12] Compiling Main             ( /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/checks/Walk.hs, /home/kozika/Workspace/solitaire-hs/build/followup-applied/walk/Main.o )
+[12 of 12] Linking /home/kozika/Workspace/solitaire-hs/build/followup-applied/walk/walk

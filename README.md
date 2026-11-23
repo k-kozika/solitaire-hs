@@ -33,6 +33,9 @@ and FreeCell, see [solver benchmarks](docs/solver-benchmarks.md).
 The [rule-driven beam search](docs/solver-beam.md) derives its behavior from
 definition data and solves 14 of those same 30 four-suit deals with a separate
 work budget. It can be selected for any game with `solitaire-solve -- --beam`.
+The default beam policy combines quality diversity with shared automatic-rule
+plans and cached features. Use `--beam-ranked` for the original score ordering
+or `--beam-diverse` to also explore pre-closure alternatives.
 
 ## Docs
 

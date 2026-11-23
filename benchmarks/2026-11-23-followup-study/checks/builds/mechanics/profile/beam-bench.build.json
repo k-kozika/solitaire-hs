@@ -1,0 +1,21 @@
+{
+  "command": [
+    "ghc",
+    "--make",
+    "-prof",
+    "-fprof-auto",
+    "-O2",
+    "-rtsopts",
+    "-i",
+    "-i/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/mechanics/src",
+    "-i/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/mechanics/internal",
+    "-i/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/mechanics/test",
+    "/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/mechanics/app/BeamBenchmark.hs",
+    "-outputdir",
+    "/home/kozika/Workspace/solitaire-hs/build/followup-study/mechanics/profile/beam-obj",
+    "-o",
+    "/home/kozika/Workspace/solitaire-hs/build/followup-study/mechanics/profile/beam-bench"
+  ],
+  "source_manifest_sha256": "5bbd242c88a26b13c880d3bba4e3f588f1f9c52656bbff76492f1bd8b13003cb",
+  "binary_sha256": "a0c408c1a3fdfd8db0df1008b7c0476ac4dbabf672f0bb5718ae11c7ccc833f7"
+}

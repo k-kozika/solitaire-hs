@@ -1,0 +1,19 @@
+{
+  "command": [
+    "ghc",
+    "--make",
+    "-O2",
+    "-rtsopts",
+    "-i",
+    "-i/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/paged-recovery/src",
+    "-i/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/paged-recovery/internal",
+    "-i/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/paged-recovery/test",
+    "/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/paged-recovery/test/Spec.hs",
+    "-outputdir",
+    "/home/kozika/Workspace/solitaire-hs/build/followup-study/paged-recovery/native/test-obj",
+    "-o",
+    "/home/kozika/Workspace/solitaire-hs/build/followup-study/paged-recovery/native/checks"
+  ],
+  "source_manifest_sha256": "f2e5eedea3b0a1d39d9922b44a8a9ad48b154d6a28f94e4f19b7b201ba4dd7f4",
+  "binary_sha256": "c0452e3c26f1002732163737d11ad58f822e1b4490a628085630c2d4048a7cbd"
+}

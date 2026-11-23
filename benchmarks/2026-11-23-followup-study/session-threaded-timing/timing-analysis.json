@@ -1,0 +1,116 @@
+[
+  {
+    "variant": "baseline",
+    "cases": 4,
+    "repeats": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "trace_mismatches": 0,
+    "geometric_speedup": 1.0,
+    "bootstrap_95": [
+      1.0,
+      1.0
+    ],
+    "per_case": [
+      {
+        "game": "klondike",
+        "seed": 10338987622228406492,
+        "median_speedup": 1.0
+      },
+      {
+        "game": "yukon",
+        "seed": 9948904155126699826,
+        "median_speedup": 1.0
+      },
+      {
+        "game": "spider",
+        "seed": 3198550308811703425,
+        "median_speedup": 1.0
+      },
+      {
+        "game": "freecell",
+        "seed": 9110180508749063986,
+        "median_speedup": 1.0
+      }
+    ]
+  },
+  {
+    "variant": "session-plan",
+    "cases": 4,
+    "repeats": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "trace_mismatches": 0,
+    "geometric_speedup": 0.9824764096705956,
+    "bootstrap_95": [
+      0.938796229794632,
+      1.0281889348558433
+    ],
+    "per_case": [
+      {
+        "game": "klondike",
+        "seed": 10338987622228406492,
+        "median_speedup": 1.0362167405330973
+      },
+      {
+        "game": "yukon",
+        "seed": 9948904155126699826,
+        "median_speedup": 1.0202233224065798
+      },
+      {
+        "game": "spider",
+        "seed": 3198550308811703425,
+        "median_speedup": 0.9366071020508661
+      },
+      {
+        "game": "freecell",
+        "seed": 9110180508749063986,
+        "median_speedup": 0.9409904741772404
+      }
+    ]
+  },
+  {
+    "variant": "session-threaded",
+    "cases": 4,
+    "repeats": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "trace_mismatches": 0,
+    "geometric_speedup": 0.9998618246041489,
+    "bootstrap_95": [
+      0.9262509632343752,
+      1.0569095508097681
+    ],
+    "per_case": [
+      {
+        "game": "klondike",
+        "seed": 10338987622228406492,
+        "median_speedup": 1.0732276921472252
+      },
+      {
+        "game": "yukon",
+        "seed": 9948904155126699826,
+        "median_speedup": 1.0094287721572996
+      },
+      {
+        "game": "spider",
+        "seed": 3198550308811703425,
+        "median_speedup": 1.0328357279655724
+      },
+      {
+        "game": "freecell",
+        "seed": 9110180508749063986,
+        "median_speedup": 0.8932255679236661
+      }
+    ]
+  }
+]

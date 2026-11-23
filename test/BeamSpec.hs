@@ -111,8 +111,13 @@ alternativeJoins = do
       limits = BeamLimits 1000 4 20
       ranked = searchBeamWith RankedBeam limits def board
       diverse = searchBeamWith DiverseBeam limits def board
+      quality = searchBeamWith QualityDiverseBeam limits def board
   check "A uniquely committed greedy join can lose a winning alternative" $
     beamStop ranked == BeamPruned
+  check "Quality diversity keeps greedy closure without adding raw alternatives" $
+    beamStop quality == BeamPruned && beamClosureAlternatives quality == 0
+  check "The default beam policy is quality diversity" $
+    searchBeam limits def board == quality
   actions <- maybe (die "Unclosed alternative failed to recover another join") pure (beamActions diverse)
   final <- either die pure (foldM (applyAction def) board actions)
   check "Alternative closure order is recovered using only definition data" $
@@ -120,6 +125,8 @@ alternativeJoins = do
     beamBranchExpansions diverse + beamClosureScans diverse <= beamWorkLimit limits
   check "Alternative policy also ignores game names" $
     diverse == searchBeamWith DiverseBeam limits (def {gameName = "renamed"}) board
+  check "Quality diversity also ignores game names" $
+    quality == searchBeamWith QualityDiverseBeam limits (def {gameName = "renamed"}) board
 
 customDefinitions :: IO ()
 customDefinitions = do

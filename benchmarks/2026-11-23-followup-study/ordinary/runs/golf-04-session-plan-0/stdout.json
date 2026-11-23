@@ -1,0 +1,1 @@
+{"game":"golf","algorithm":"current","seed":10338987622228406492,"status":"ExpansionLimit","actions":null,"search_seconds":0.085838318,"expansions":2500,"shortening_expansions":0,"generated_transitions":2544,"peak_frontier":47,"peak_visited":2545,"discarded_nodes":0,"allocated_bytes":334245472,"max_live_bytes":1837568,"gc_seconds":0.009352992,"solution":""}

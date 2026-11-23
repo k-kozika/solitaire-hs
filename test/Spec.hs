@@ -18,6 +18,7 @@ main = do
   fixedDeals
   selectors
   transitionEnumeration
+  automaticPlanning
   klondikeRules
   spiderRules
   freecellRules
@@ -210,6 +211,12 @@ transitionEnumeration = do
       verifyTransitions name def board
       check (name ++ " reuses compiled routes after moves and automatic effects") $
         plannedTransitions plan board == legalTransitions def board
+      let invalid = [Move 0 (Pile Tableau 1) (Pile Tableau 2),
+            Move 1 (Pile Cell 999) (Pile Tableau 1),
+            Move 1 (Pile Tableau 1) (Pile Tableau 1)]
+      forM_ (Draw : invalid ++ map fst (legalTransitions def board)) $ \action ->
+        check (name ++ " planned actions preserve effects and validation errors") $
+          plannedAction plan board action == applyAction def board action
       case legalTransitions def board of
         [] -> pure board
         transitions -> pure (snd (transitions !! (step `mod` length transitions)))
@@ -225,6 +232,45 @@ verifyTransitions name def board =
             | (source, entries) <- Map.toList board
             , target <- Map.keys board, source /= target
             , count <- [1 .. length entries]]
+
+automaticPlanning :: IO ()
+automaticPlanning = do
+  let a = tableau 7
+      b = tableau 19
+      sink n = Pile Foundation n
+      stockPile = Pile Stock 91
+      wastePile = Pile Waste 9
+      order = Descending SameSuit Linear
+      run s = [up Ace s, up Two s]
+      hiddenRun s = [Entry Down (Card Ace s), up Two s]
+      board = Map.fromList [(a, run Spades ++ hiddenRun Hearts), (b, hiddenRun Clubs),
+        (sink 3, []), (sink 11, []), (sink 22, []), (wastePile, []),
+        (stockPile, [Entry Down (Card King Diamonds), Entry Down (Card Queen Diamonds)])]
+      collect expose = CollectRun Tableau Foundation order 2 expose
+      def = freecell {transfers = [], stockRule = DrawTo stockPile wastePile 1 False,
+        automatic = [RevealTop Tableau, collect True]}
+      plan = compileTransitions def board
+  next <- succeed (plannedAction plan board Draw)
+  check "Planned automatic rules repeat collection and choose sparse sinks in order" $
+    null (pileCards next a) && null (pileCards next b) &&
+    map (pileCards next . sink) [3, 11, 22] == map run [Spades, Hearts, Clubs]
+  check "A single compiled plan is reused after automatic collection and stock changes" $
+    plannedAction plan next Draw == applyAction def next Draw &&
+    plannedTransitions plan next == legalTransitions def next
+  let reversed = def {automatic = [collect True, RevealTop Tableau]}
+  later <- succeed (plannedAction (compileTransitions reversed board) board Draw)
+  check "Automatic rule order does not become a fixed-point iteration" $
+    map (pileCards later . sink) [3, 11, 22] == [run Spades, run Hearts, []] &&
+    pileCards later b == run Clubs
+  let covered = def {automatic = [RevealTop Tableau, collect False]}
+  stopped <- succeed (plannedAction (compileTransitions covered board) board Draw)
+  check "Collection exposure is taken from the definition" $
+    pileCards stopped a == hiddenRun Hearts &&
+    map (pileCards stopped . sink) [3, 11, 22] == [run Spades, run Clubs, []]
+  let tight = Map.delete (sink 22) board
+  full <- succeed (plannedAction (compileTransitions def tight) tight Draw)
+  check "Automatic collection respects the actual finite sink capacity" $
+    pileCards full b == run Clubs && map (pileCards full . sink) [3, 11] == map run [Spades, Hearts]
 
 klondikeRules :: IO ()
 klondikeRules = do

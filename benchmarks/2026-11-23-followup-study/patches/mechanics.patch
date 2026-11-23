@@ -1,0 +1,190 @@
+--- app/BeamBenchmark.hs
++++ app/BeamBenchmark.hs
+@@ -36,13 +36,13 @@
+           let result = searchBeamWith policy (BeamLimits work width depth) def initial
+           _ <- evaluate (length (show result))
+           end <- getMonotonicTimeNSec
++          performGC
++          after <- getRTSStats
+           case beamActions result of
+             Nothing -> pure ()
+             Just actions -> do
+               final <- either die pure (foldM (applyAction def) initial actions)
+               unless (won def final) (die "Beam path failed replay validation")
+-          performGC
+-          after <- getRTSStats
+           let status = case beamStop result of
+                 BeamSolved -> "Victory"
+                 BeamWorkLimit -> "ExpansionLimit"
+--- app/Benchmark.hs
++++ app/Benchmark.hs
+@@ -38,14 +38,14 @@
+           let report = searchWith algorithm (SearchConfig budget width capacity) def board
+           _ <- evaluate (length (show report))
+           end <- getMonotonicTimeNSec
++          performGC
++          after <- getRTSStats
+           -- Validation is outside search timing; errors fail the benchmark run.
+           case winningActions report of
+             Nothing -> pure ()
+             Just actions -> do
+               final <- either die pure (foldM (applyAction def) board actions)
+               unless (won def final) (die "Search returned a non-winning path")
+-          performGC
+-          after <- getRTSStats
+           let field name value = show name ++ ":" ++ value
+               number name value = field name (show value)
+           putStrLn ("{" ++ intercalate ","
+--- internal/Solitaire/Solver/Rules.hs
++++ internal/Solitaire/Solver/Rules.hs
+@@ -25,13 +25,14 @@
+   , drainedSymmetry :: [Group]
+   , goalRoutes :: [(Pile, Pile, Placement)]
+   , bufferPiles :: [Pile]
++  , joinPlan :: TransitionPlan
+   }
+ 
+ compileRules :: Definition -> Board -> SearchRules
+ compileRules def root = SearchRules def working patterns
+   [(pilesIn g root, order) | (g, order) <- patterns] preferred building
+   (List.groupBy sameGroup keys) stock
+-  (I.interchangeable simplified) (I.interchangeable simplified {stockRule = NoStock}) routes buffers
++  (I.interchangeable simplified) (I.interchangeable simplified {stockRule = NoStock}) routes buffers (compileTransitions def root)
+   where
+     allPiles = Map.keys root
+     sameGroup (Pile a _) (Pile b _) = a == b
+@@ -139,8 +140,9 @@
+   , Entry Up parent : _ <- [pileCards board target]
+   , follows order parent bottom
+   , let action = Move count source target
+-  , Right next <- [applyAction (ruleDefinition rules) board action]]
++  , Right next <- [applyPlanned action]]
+   where
++    applyPlanned = plannedApply (joinPlan rules) board
+     covered (Entry Down _ : _) = True
+     covered _ = False
+ 
+--- src/Solitaire/Engine.hs
++++ src/Solitaire/Engine.hs
+@@ -3,7 +3,7 @@
+   , Group(..), Pile(..), Board
+   , Relation(..), RankOrder(..), Sequence(..), Placement(..), MoveLimit(..)
+   , PileSelector(..), Transfer(..), StockRule(..), Automatic(..), Goal(..), Definition(..), Action(..)
+-  , TransitionPlan, compileTransitions, plannedTransitions
++  , TransitionPlan, compileTransitions, plannedTransitions, plannedApply
+   , newGame, applyAction, legalActions, legalTransitions, won, goalProgress, pileCards, pilesIn
+   , deckSize, sequencePrefix, follows, fitsPlacement
+   ) where
+@@ -323,26 +323,31 @@
+ -- | Routes compiled from the actual pile set, including partial boards and
+ -- sparse pile IDs. Reuse a plan only with boards having that same pile set.
+ -- Engine actions preserve the set, so a search can compile its plan once.
+-data TransitionPlan = TransitionPlan Definition [(Pile, [(Pile, [(MoveLimit, Placement)])])]
++data TransitionPlan = TransitionPlan Definition (Map.Map (Pile, Pile) [(MoveLimit, Placement)]) [AutomaticPlan] [(Pile, [(Pile, [(MoveLimit, Placement)])])]
+ 
+ compileTransitions :: Definition -> Board -> TransitionPlan
+-compileTransitions def root = TransitionPlan def
++compileTransitions def root = TransitionPlan def routeMap (compileAutomatic def root)
+   [(source, [(target, matching)
+     | target <- piles, source /= target
+     , let matching = matchingRoutes (transfers def) source target
+     , not (null matching)]) | source <- piles]
+-  where piles = Map.keys root
++  where
++    piles = Map.keys root
++    routeMap = Map.fromList [((source, target), matching)
++      | source <- piles, target <- piles, source /= target
++      , let matching = matchingRoutes (transfers def) source target
++      , not (null matching)]
+ 
+ -- | Enumerate Draw first, then source, target and ascending move count, exactly
+ -- as 'legalTransitions'. Bounds prove visibility, sequence and capacity;
+ -- placement is checked against the same route that admits the move count.
+ plannedTransitions :: TransitionPlan -> Board -> [(Action, Board)]
+-plannedTransitions (TransitionPlan def routes) board = draw ++ moves
++plannedTransitions (TransitionPlan def _ auto routes) board = draw ++ moves
+   where
+     vacancies = countVacancies board
+-    draw = [(Draw, next) | Right next <- [applyActionWithVacancies def vacancies board Draw]]
++    draw = [(Draw, settlePlan auto next) | Right next <- [applyStock (stockRule def) board]]
+     moves =
+-      [(Move count source target, settle (automatic def)
++      [(Move count source target, settlePlan auto
+           (moveSelected source target selected remaining board))
+       | (source, targets) <- routes
+       , let entries = pileCards board source
+@@ -381,3 +386,63 @@
+ 
+ groupSize :: Group -> Board -> Int
+ groupSize group board = sum (map (length . pileCards board) (pilesIn group board))
++
++
++-- Preserve the rule order, pile order, and repeated collection within a pile.
++data AutomaticPlan = RevealPlan [Pile] | CollectPlan [Pile] [Pile] Sequence Int Bool
++
++compileAutomatic :: Definition -> Board -> [AutomaticPlan]
++compileAutomatic def root = map prepare (automatic def)
++  where
++    prepare (RevealTop group) = RevealPlan (pilesIn group root)
++    prepare (CollectRun source target order count expose) =
++      CollectPlan (pilesIn source root) (pilesIn target root) order count expose
++
++settlePlan :: [AutomaticPlan] -> Board -> Board
++settlePlan rules board = List.foldl' (flip perform) board rules
++  where
++    perform (RevealPlan sources) current =
++      List.foldl' (flip (Map.adjust reveal)) current sources
++    perform (CollectPlan sources targets order count expose) current =
++      List.foldl' collect current sources
++      where
++        collect state pile =
++          case (splitAt count (pileCards state pile), find (null . pileCards state) targets) of
++            ((entries, remaining), Just destination)
++              | count > 0 && length entries == count
++              , Just cards <- traverse faceUp entries
++              , ordered order (reverse cards) ->
++                let rest = if expose then reveal remaining else remaining
++                in collect (push destination entries (Map.insert pile rest state)) pile
++            _ -> state
++    faceUp (Entry Up card) = Just card
++    faceUp (Entry Down _) = Nothing
++    reveal (entry : rest) = faceAs Up entry : rest
++    reveal [] = []
++
++
++-- Partially applying this function shares vacancies across a board's joins.
++plannedApply :: TransitionPlan -> Board -> (Action -> Either String Board)
++plannedApply (TransitionPlan def routes auto _) board = apply
++  where
++    vacancies = countVacancies board
++    apply Draw = settlePlan auto <$> applyStock (stockRule def) board
++    apply (Move count source target) = do
++      unless (source /= target && all (`Map.member` board) [source, target])
++        (Left "Choose two different piles on this board.")
++      let (selected, remaining) = splitAt count (pileCards board source)
++          matching = Map.findWithDefault [] (source, target) routes
++      unless (count > 0 && length selected == count) (Left "Invalid number of cards.")
++      cards <- traverse visible selected
++      let stack = reverse cards
++          movable = filter (\(limit, _) -> fitsLimit vacancies limit board source target stack) matching
++      unless (not (null matching)) (Left "This route is unavailable.")
++      unless (not (null movable)) (Left "This stack cannot be moved together.")
++      case stack of
++        bottom : _ -> do
++          unless (any (\(_, placement) -> fitsPlacement placement bottom (pileCards board target)) movable)
++            (Left "These cards do not fit the destination.")
++          pure (settlePlan auto (moveSelected source target selected remaining board))
++        [] -> Left "Choose at least one card."
++    visible (Entry Up card) = Right card
++    visible (Entry Down _) = Left "Face-down cards cannot be moved."
+--- src/Solitaire/Solver/Beam.hs
++++ src/Solitaire/Solver/Beam.hs
+@@ -22,7 +22,7 @@
+ defaultBeamLimits :: BeamLimits
+ defaultBeamLimits = BeamLimits 500000 64 500
+ 
+-data BeamPolicy = RankedBeam | DiverseBeam deriving (Eq, Show)
++data BeamPolicy = RankedBeam | DiverseBeam | QualityDiverseBeam deriving (Eq, Show)
+ 
+ data BeamStop = BeamSolved | BeamWorkLimit | BeamPruned
+   deriving (Eq, Show)

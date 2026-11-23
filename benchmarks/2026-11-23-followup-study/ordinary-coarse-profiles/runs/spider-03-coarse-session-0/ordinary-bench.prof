@@ -1,0 +1,49 @@
+	Mon Nov 23 16:32 2026 Time and Allocation Profiling Report  (Final)
+
+	   ordinary-bench +RTS -T -s -A4m -M512m -K64m -p -hy -i0.02 -L40 -RTS spider current 3198550308811703425 2500 256 4096
+
+	total time  =        2.29 secs   (2290 ticks @ 1000 us, 1 processor)
+	total alloc = 3,308,699,640 bytes  (excludes profiling overheads)
+
+COST CENTRE       MODULE                    SRC                                                                                                                                                      %time %alloc
+
+advance           Solitaire.Solver.Internal /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/coarse-session/internal/Solitaire/Solver/Internal.hs:134:40-56           54.8   38.5
+updateCache       Solitaire.Solver.Internal /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/coarse-session/internal/Solitaire/Solver/Internal.hs:(310,3)-(314,80)    22.1   19.2
+cachedPriority    Solitaire.Solver.Internal /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/coarse-session/internal/Solitaire/Solver/Internal.hs:(292,55)-(295,81)   11.9   10.7
+settle            Solitaire.Engine          /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/coarse-session/src/Solitaire/Engine.hs:296:43-80                          6.2   24.2
+cachedTransitions Solitaire.Solver.Internal /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/coarse-session/internal/Solitaire/Solver/Internal.hs:(298,61)-(302,50)    3.8    5.3
+searchKey         Solitaire.Solver.Internal /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/coarse-session/internal/Solitaire/Solver/Internal.hs:83:45-103            0.7    1.5
+
+
+                                                                                                                                                                                                                                individual      inherited
+COST CENTRE           MODULE                         SRC                                                                                                                                                     no.     entries  %time %alloc   %time %alloc
+
+MAIN                  MAIN                           <built-in>                                                                                                                                              192           0    0.6    0.5   100.0  100.0
+ advance              Solitaire.Solver.Internal      /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/coarse-session/internal/Solitaire/Solver/Internal.hs:134:40-56         390        2501   54.8   38.5    99.4   99.5
+  searchKey           Solitaire.Solver.Internal      /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/coarse-session/internal/Solitaire/Solver/Internal.hs:83:45-103         391       43069    0.7    1.5     0.7    1.5
+  cachedPriority      Solitaire.Solver.Internal      /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/coarse-session/internal/Solitaire/Solver/Internal.hs:(292,55)-(295,81) 397       21279   11.9   10.7    31.9   27.9
+   updateCache        Solitaire.Solver.Internal      /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/coarse-session/internal/Solitaire/Solver/Internal.hs:(310,3)-(314,80)  398       18004   20.0   17.2    20.0   17.2
+  cachedTransitions   Solitaire.Solver.Internal      /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/coarse-session/internal/Solitaire/Solver/Internal.hs:(298,61)-(302,50) 392        2500    3.8    5.3    12.1   31.6
+   settle             Solitaire.Engine               /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/coarse-session/src/Solitaire/Engine.hs:296:43-80                       396       31932    6.2   24.2     6.2   24.2
+   plannedTransitions Solitaire.Engine               /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/coarse-session/src/Solitaire/Engine.hs:340:89-101                      394        2168    0.0    0.0     0.0    0.0
+   updateCache        Solitaire.Solver.Internal      /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/coarse-session/internal/Solitaire/Solver/Internal.hs:(310,3)-(314,80)  395        2168    2.1    2.1     2.1    2.1
+  entryCount          Solitaire.Solver.Internal      /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/coarse-session/internal/Solitaire/Solver/Internal.hs:(338,41)-(339,98) 401        2500    0.0    0.0     0.0    0.0
+  trim                Solitaire.Solver.Internal      /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/coarse-session/internal/Solitaire/Solver/Internal.hs:348:29-42         399        2500    0.0    0.0     0.0    0.0
+   entryCount         Solitaire.Solver.Internal      /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/coarse-session/internal/Solitaire/Solver/Internal.hs:(338,41)-(339,98) 400        2500    0.0    0.0     0.0    0.0
+ cachedPriority       Solitaire.Solver.Internal      /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/coarse-session/internal/Solitaire/Solver/Internal.hs:(292,55)-(295,81) 385           1    0.0    0.0     0.0    0.0
+  updateCache         Solitaire.Solver.Internal      /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/coarse-session/internal/Solitaire/Solver/Internal.hs:(310,3)-(314,80)  386           1    0.0    0.0     0.0    0.0
+ compileTransitions   Solitaire.Engine               /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/coarse-session/src/Solitaire/Engine.hs:(329,64)-(333,46)               393           1    0.0    0.0     0.0    0.0
+ searchKey            Solitaire.Solver.Internal      /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/coarse-session/internal/Solitaire/Solver/Internal.hs:83:45-103         387           1    0.0    0.0     0.0    0.0
+ settle               Solitaire.Engine               /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/coarse-session/src/Solitaire/Engine.hs:296:43-80                       384           1    0.0    0.0     0.0    0.0
+ trim                 Solitaire.Solver.Internal      /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/coarse-session/internal/Solitaire/Solver/Internal.hs:348:29-42         388           1    0.0    0.0     0.0    0.0
+  entryCount          Solitaire.Solver.Internal      /home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/coarse-session/internal/Solitaire/Solver/Internal.hs:(338,41)-(339,98) 389           1    0.0    0.0     0.0    0.0
+ CAF                  Text.Printf                    <entire-module>                                                                                                                                         373           0    0.0    0.0     0.0    0.0
+ CAF                  GHC.Internal.Conc.Signal       <entire-module>                                                                                                                                         352           0    0.0    0.0     0.0    0.0
+ CAF                  GHC.Internal.Float             <entire-module>                                                                                                                                         302           0    0.0    0.0     0.0    0.0
+ CAF                  GHC.Internal.IO.Encoding       <entire-module>                                                                                                                                         281           0    0.0    0.0     0.0    0.0
+ CAF                  GHC.Internal.IO.Encoding.Iconv <entire-module>                                                                                                                                         279           0    0.0    0.0     0.0    0.0
+ CAF                  GHC.Internal.IO.Handle.FD      <entire-module>                                                                                                                                         270           0    0.0    0.0     0.0    0.0
+ CAF                  Solitaire.Games.Spider         <entire-module>                                                                                                                                         205           0    0.0    0.0     0.0    0.0
+ CAF                  Solitaire.Solver.Internal      <entire-module>                                                                                                                                         202           0    0.0    0.0     0.0    0.0
+ CAF                  Solitaire.Solver.Strategies    <entire-module>                                                                                                                                         200           0    0.0    0.0     0.0    0.0
+ CAF                  Main                           <entire-module>                                                                                                                                         199           0    0.0    0.0     0.0    0.0

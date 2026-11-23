@@ -1,0 +1,19 @@
+{
+  "command": [
+    "ghc",
+    "--make",
+    "-O2",
+    "-rtsopts",
+    "-i",
+    "-i/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/session-plan/src",
+    "-i/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/session-plan/internal",
+    "-i/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/session-plan/test",
+    "/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/session-plan/app/Benchmark.hs",
+    "-outputdir",
+    "/home/kozika/Workspace/solitaire-hs/build/followup-study/session-plan/native/ordinary-obj",
+    "-o",
+    "/home/kozika/Workspace/solitaire-hs/build/followup-study/session-plan/native/ordinary-bench"
+  ],
+  "source_manifest_sha256": "ed984a7dd032ac7daa6579d1301e62384747e455406f9b2c872ed10f4d19fcf3",
+  "binary_sha256": "5ca49cb406b5d72b789863f6855a237f0c25429a53cceecfe0422b0cf038a73e"
+}

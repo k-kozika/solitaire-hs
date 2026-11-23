@@ -1,0 +1,22 @@
+   1,058,924,952 bytes allocated in the heap
+      20,704,760 bytes copied during GC
+       3,828,328 bytes maximum residency (9 sample(s))
+          54,680 bytes maximum slop
+              11 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0       248 colls,     0 par    0.017s   0.018s     0.0001s    0.0004s
+  Gen  1         9 colls,     0 par    0.011s   0.011s     0.0012s    0.0050s
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    0.248s  (  0.251s elapsed)
+  GC      time    0.028s  (  0.029s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    0.276s  (  0.281s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    4,278,121,783 bytes per MUT second
+
+  Productivity  89.6% of total user, 89.5% of total elapsed
+

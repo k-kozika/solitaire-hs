@@ -1,0 +1,7 @@
+{
+  "trials": 376,
+  "matched": 376,
+  "solved_and_replayed": 256,
+  "source_and_binary_checks": true,
+  "failures": []
+}

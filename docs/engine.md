@@ -40,6 +40,7 @@ legalActions     :: Definition -> Board -> [Action]
 legalTransitions :: Definition -> Board -> [(Action, Board)]
 compileTransitions :: Definition -> Board -> TransitionPlan
 plannedTransitions :: TransitionPlan -> Board -> [(Action, Board)]
+plannedAction   :: TransitionPlan -> Board -> Action -> Either String Board
 won              :: Definition -> Board -> Bool
 goalProgress     :: Definition -> Board -> Int
 pileCards        :: Board -> Pile -> [Entry]
@@ -75,7 +76,9 @@ Automatic rules run as an ordered pass, not a general fixed-point calculation. A
 
 Generated moves use the engine's sequence, placement, capacity, pile-update and automatic-rule functions. They avoid repeating the full external action validation for every candidate. `Draw` still uses that validation. Tests compare the complete ordered successor list with brute-force `applyAction` execution.
 
-Searches can call `compileTransitions definition initialBoard` once and reuse the abstract `TransitionPlan` with `plannedTransitions`. The plan fixes the definition and pile set; only reuse it with boards containing those same piles. Engine actions preserve that set. Pile numbers need not be consecutive or match `layout`. The ordinary `legalTransitions` entry point compiles for its supplied board, so callers do not need to manage a plan.
+Searches can call `compileTransitions definition initialBoard` once and reuse the abstract `TransitionPlan` with `plannedTransitions` or `plannedAction`. The plan fixes the definition and pile set; only reuse it with boards containing those same piles. Engine actions preserve that set. Pile numbers need not be consecutive or match `layout`. The ordinary `legalTransitions` entry point compiles for its supplied board, so callers do not need to manage a plan.
+
+Plans include the source and destination pile lists for automatic rules. Ordinary actions and planned actions execute the same automatic-rule implementation, preserving declared rule order, exposure, repeated collection and first-empty-sink selection. `plannedAction` also shares ordinary action validation, including its error results; partially applying it to a board shares vacancy counts across proposed actions.
 
 `legalActions` returns only the actions from these transitions. Use `legalTransitions` when the successor boards are needed, as in the solver, to avoid calculating each result again.
 

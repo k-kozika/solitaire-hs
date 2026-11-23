@@ -39,6 +39,14 @@ destination matching is static; visibility, run lengths, vacancy capacity and
 placement remain checks against the current board. Move order, automatic
 effects and the logical work budget are unchanged.
 
+The transition plan also compiles the pile lists used by automatic rules.
+`plannedTransitions` and `plannedAction` reuse those lists; ordinary `applyAction`
+builds them for its resulting board. All three execute the same automatic-rule
+implementation, preserving rule order, pile order, repeated collection, exposure
+and the first available collection sink. Greedy joins use `plannedAction` with
+the same transition plan as branching. Plans require a fixed definition and pile
+set, including when that set has sparse IDs or only part of the usual layout.
+
 Greedy closure is a search heuristic inferred from collection rules. For every
 declared collection sequence, it finds maximal exposed prefixes that can join a
 compatible pile in that source group. It prefers joins uncovering hidden cards,
@@ -92,20 +100,31 @@ duplicates retain the shortest arrival; a strictly shorter visited arrival can
 reopen a state. Actual action counts include greedy joins, and are updated
 incrementally. Scoring is delayed until after duplicate rejection.
 
-The default `RankedBeam` policy retains two alternative rank slices every fourth
+All policies retain two alternative rank slices every fourth
 layer, bounded by 32 checkpoints, 4,096 reserved nodes, 32 recoveries and two
 deviations on a recovered path. If the frontier empties or reaches the depth
 limit, search restores a checkpoint's prefix visited map before continuing.
 All attempts share the same work allowance. This is a bounded discrepancy
 heuristic, without the completeness guarantees of exhaustive beam-stack search.
 
-`searchBeamWith DiverseBeam` additionally offers each successor's board before
-greedy closure. Expanding it can choose a different join or another legal action.
-It retains the best half of each phase's width by score, then favors feature
-profiles not represented in that half before filling by score. The profiles use
-goal progress, hidden cards, vacancies and the two rule-derived adjacency counts;
-they are never used as state identity. Total width and recovery bounds stay the
-same. `searchBeamWith RankedBeam` selects the default policy explicitly.
+The default `QualityDiverseBeam` keeps greedy closure. It retains the best half
+of each phase's width by score, then favors feature profiles not represented in
+that half before filling by score. Goal progress, hidden cards, vacancies and
+the two rule-derived adjacency counts are computed once per accepted node and
+shared by scoring and diversity selection. Profiles never substitute for exact
+state identity. Total width and recovery bounds stay the same.
+
+`searchBeamWith RankedBeam` retains the original score-only ordering.
+`searchBeamWith DiverseBeam` retains the existing diversity policy that also
+offers each successor's board before greedy closure. Expanding such a board can
+choose a different join or another legal action. These alternatives are useful
+for some definitions but are not included in the default policy.
+
+The default changed after the [six-proposal experiment](../benchmarks/2026-11-23-followup-study/README.md).
+On 120 new game/deal pairs the combined policy solved 85 instead of 78, with
+11 new wins and four regressions. Ranked remains available; no game name selects
+a policy or changes its settings. The [application checks](../benchmarks/2026-11-23-followup-applied/README.md)
+compare full paths and counters against the frozen experiment.
 
 ```haskell
 defaultBeamLimits = BeamLimits
@@ -133,10 +152,16 @@ rule-driven beam policy explicitly, for **any** game:
 ```sh
 cabal run -O2 solitaire-solve -- --beam spider 542614340635066467 500000
 cabal run -O2 solitaire-solve -- --beam freecell 42 500000
+cabal run -O2 solitaire-solve -- --beam-ranked freecell 42 500000
 cabal run -O2 solitaire-solve -- --beam-diverse freecell 42 500000
 cabal run -O2 solitaire-beam-bench -- spider beam 542614340635066467 500000 64 500 +RTS -T -s -A4m -M512m -K64m
 cabal run -O2 solitaire-beam-bench -- spider beam-diverse 542614340635066467 500000 64 500 +RTS -T -s -A4m -M512m -K64m
 ```
+
+`--beam-quality` is an explicit alias for `--beam`. The benchmark executable
+likewise accepts `beam` / `beam-quality`, `beam-ranked`, and `beam-diverse`.
+Historical benchmark snapshots used `beam` for Ranked; use `beam-ranked` when
+comparing a current build against those recorded Ranked traces.
 
 The benchmark accepts a game ID only to select its `Definition`. It replays
 every winning path through the engine and emits JSON with the full action list.

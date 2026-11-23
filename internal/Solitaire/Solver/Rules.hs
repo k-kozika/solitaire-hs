@@ -1,8 +1,8 @@
 -- | Compile search features from rule data and the actual starting pile set.
 -- No game catalog, game name, column count or preset-specific sequence is used.
 module Solitaire.Solver.Rules
-  ( SearchRules, compileRules, ruleDefinition, rulePhase, ruleKey, ruleScore
-  , ruleJoins, ruleProfile, heuristicCost
+  ( SearchRules, compileRules, ruleDefinition, ruleTransitionPlan, rulePhase, ruleKey, ruleScore
+  , RuleProfile, scoreProfile, ruleJoins, ruleProfile, heuristicCost
   ) where
 
 import qualified Data.ByteString as Bytes
@@ -25,6 +25,7 @@ data SearchRules = SearchRules
   , drainedSymmetry :: [Group]
   , goalRoutes :: [(Pile, Pile, Placement)]
   , bufferPiles :: [Pile]
+  , ruleTransitionPlan :: TransitionPlan
   }
 
 compileRules :: Definition -> Board -> SearchRules
@@ -32,6 +33,7 @@ compileRules def root = SearchRules def working patterns
   [(pilesIn g root, order) | (g, order) <- patterns] preferred building
   (List.groupBy sameGroup keys) stock
   (I.interchangeable simplified) (I.interchangeable simplified {stockRule = NoStock}) routes buffers
+  (compileTransitions def root)
   where
     allPiles = Map.keys root
     sameGroup (Pile a _) (Pile b _) = a == b
@@ -139,8 +141,9 @@ ruleJoins rules board =
   , Entry Up parent : _ <- [pileCards board target]
   , follows order parent bottom
   , let action = Move count source target
-  , Right next <- [applyAction (ruleDefinition rules) board action]]
+  , Right next <- [applyPlanned action]]
   where
+    applyPlanned = plannedAction (ruleTransitionPlan rules) board
     covered (Entry Down _ : _) = True
     covered _ = False
 
@@ -156,12 +159,17 @@ boardFeatures rules board = (goalProgress (ruleDefinition rules) board,
   length [() | p <- workingPiles rules, null (pileCards board p)])
 
 ruleScore :: SearchRules -> Board -> Int
-ruleScore rules board = let (progress, hidden, vacant) = boardFeatures rules board in
-  1000 * progress - 80 * hidden + 250 * vacant +
-    80 * adjacencies board (preferredOrders rules) + 3 * adjacencies board (buildingOrders rules)
+ruleScore rules board = scoreProfile (ruleProfile rules board)
+
+type RuleProfile = (Int, Int, Int, Int, Int)
+
+-- Keep one weighting function for direct scoring and cached node profiles.
+scoreProfile :: RuleProfile -> Int
+scoreProfile (progress, hidden, vacant, adjacent, building) =
+  1000 * progress - 80 * hidden + 250 * vacant + 80 * adjacent + 3 * building
 
 -- A diversity descriptor, deliberately separate from exact state identity.
-ruleProfile :: SearchRules -> Board -> (Int, Int, Int, Int, Int)
+ruleProfile :: SearchRules -> Board -> RuleProfile
 ruleProfile rules board = let (progress, hidden, vacant) = boardFeatures rules board in
   (progress, hidden, vacant, adjacencies board (preferredOrders rules),
     adjacencies board (buildingOrders rules))

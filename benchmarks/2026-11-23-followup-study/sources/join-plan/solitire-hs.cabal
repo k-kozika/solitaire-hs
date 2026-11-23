@@ -1,0 +1,86 @@
+cabal-version:      3.0
+name:               solitaire-hs
+version:            0.1.0.0
+synopsis:           Solitaire engine, terminal games, and solver
+description:
+    A pure, rule-driven solitaire engine with Klondike, Spider, FreeCell,
+    Yukon, Golf, and Grandfather's Clock, plus a terminal interface and
+    a bounded solver.
+license:            BSD-3-Clause
+license-file:       LICENSE
+author:             k-kozika
+maintainer:         127573443+k-kozika@users.noreply.github.com
+category:           Game
+build-type:         Simple
+tested-with:        GHC ==9.10.3
+extra-doc-files:
+    README.md
+    CHANGELOG.md
+    docs/*.md
+extra-source-files:
+    scripts/*.sh
+    scripts/*.hs
+    scripts/*.py
+
+common shared
+    default-language: Haskell2010
+    ghc-options:      -Wall
+    build-depends:    base >=4.18 && <4.23
+
+library
+    import:           shared
+    hs-source-dirs:   src internal
+    exposed-modules:
+        Solitaire.Engine
+        Solitaire.Games
+        Solitaire.Games.FreeCell
+        Solitaire.Games.Golf
+        Solitaire.Games.GrandfathersClock
+        Solitaire.Games.Klondike
+        Solitaire.Games.Spider
+        Solitaire.Games.Yukon
+        Solitaire.Solver
+        Solitaire.Solver.Strategies
+        Solitaire.Solver.Beam
+        Solitaire.Wasm
+    other-modules:    Solitaire.Solver.Internal Solitaire.Solver.Rules
+    build-depends:
+        bytestring >=0.11 && <0.13,
+        containers >=0.6 && <0.9
+
+executable solitaire
+    import:           shared
+    hs-source-dirs:   app
+    main-is:          Main.hs
+    build-depends:    solitaire-hs
+
+executable solitaire-solve
+    import:           shared
+    hs-source-dirs:   app
+    main-is:          Solve.hs
+    build-depends:    solitaire-hs
+
+executable solitaire-bench
+    import:           shared
+    hs-source-dirs:   app
+    main-is:          Benchmark.hs
+    ghc-options:      -rtsopts
+    build-depends:    solitaire-hs
+
+executable solitaire-beam-bench
+    import:           shared
+    hs-source-dirs:   app
+    main-is:          BeamBenchmark.hs
+    ghc-options:      -rtsopts
+    build-depends:    solitaire-hs
+
+test-suite solitaire-hs-test
+    import:           shared
+    type:             exitcode-stdio-1.0
+    hs-source-dirs:   test internal
+    main-is:          Spec.hs
+    other-modules:    SolverSpec StrategySpec BeamSpec Solitaire.Solver.Internal Solitaire.Solver.Rules
+    build-depends:
+        bytestring >=0.11 && <0.13,
+        containers >=0.6 && <0.9,
+        solitaire-hs

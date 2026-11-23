@@ -1,0 +1,21 @@
+{
+  "command": [
+    "ghc",
+    "--make",
+    "-prof",
+    "-fprof-auto",
+    "-O2",
+    "-rtsopts",
+    "-i",
+    "-i/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/compact/src",
+    "-i/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/compact/internal",
+    "-i/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/compact/test",
+    "/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/compact/app/BeamBenchmark.hs",
+    "-outputdir",
+    "/home/kozika/Workspace/solitaire-hs/build/followup-study/compact/profile/beam-obj",
+    "-o",
+    "/home/kozika/Workspace/solitaire-hs/build/followup-study/compact/profile/beam-bench"
+  ],
+  "source_manifest_sha256": "ea3f8912376066700e4f04ef6d67833d2caf1f60acc632ce564a1a1977d5aacb",
+  "binary_sha256": "42fcb5db86045631b1bda425d883de0324f1c3ec6fe12ae6aa8c5ebd85a1700d"
+}

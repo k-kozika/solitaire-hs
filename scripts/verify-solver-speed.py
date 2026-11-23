@@ -86,6 +86,7 @@ def main() -> None:
         "reference_sha256": {name: digest(path) for name, path in references.items()},
         "trace_fields": TRACE_FIELDS,
         "work": 500000,
+        "algorithm": "beam-ranked",
         "width": 64,
         "depth": 500,
         "cpu": min(os.sched_getaffinity(0)),
@@ -102,7 +103,7 @@ def main() -> None:
             job = {
                 "binary": str(binary),
                 "game": old["game"],
-                "algorithm": "beam",
+                "algorithm": "beam-ranked",
                 "seed": old["seed"],
                 "index": old["index"],
                 "budget": 500000,

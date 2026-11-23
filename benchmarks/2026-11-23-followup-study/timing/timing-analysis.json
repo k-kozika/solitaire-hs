@@ -1,0 +1,402 @@
+[
+  {
+    "variant": "auto-plan",
+    "cases": 6,
+    "repeats": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "trace_mismatches": 0,
+    "geometric_speedup": 1.0493577415274402,
+    "bootstrap_95": [
+      1.0273785411686411,
+      1.0717581298742271
+    ],
+    "per_case": [
+      {
+        "game": "spider",
+        "seed": 12434154974955014641,
+        "median_speedup": 1.0804046182941487
+      },
+      {
+        "game": "klondike",
+        "seed": 10338987622228406492,
+        "median_speedup": 1.0621172161381995
+      },
+      {
+        "game": "klondike",
+        "seed": 12038813806620370133,
+        "median_speedup": 1.0420369060327117
+      },
+      {
+        "game": "spider",
+        "seed": 13415623520395460304,
+        "median_speedup": 1.0832675836697634
+      },
+      {
+        "game": "freecell",
+        "seed": 13541961473084079213,
+        "median_speedup": 1.0118412913759687
+      },
+      {
+        "game": "freecell",
+        "seed": 10426960852997114623,
+        "median_speedup": 1.018711709973114
+      }
+    ]
+  },
+  {
+    "variant": "baseline",
+    "cases": 6,
+    "repeats": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "trace_mismatches": 0,
+    "geometric_speedup": 1.0,
+    "bootstrap_95": [
+      1.0,
+      1.0
+    ],
+    "per_case": [
+      {
+        "game": "spider",
+        "seed": 12434154974955014641,
+        "median_speedup": 1.0
+      },
+      {
+        "game": "klondike",
+        "seed": 10338987622228406492,
+        "median_speedup": 1.0
+      },
+      {
+        "game": "klondike",
+        "seed": 12038813806620370133,
+        "median_speedup": 1.0
+      },
+      {
+        "game": "spider",
+        "seed": 13415623520395460304,
+        "median_speedup": 1.0
+      },
+      {
+        "game": "freecell",
+        "seed": 13541961473084079213,
+        "median_speedup": 1.0
+      },
+      {
+        "game": "freecell",
+        "seed": 10426960852997114623,
+        "median_speedup": 1.0
+      }
+    ]
+  },
+  {
+    "variant": "compact",
+    "cases": 6,
+    "repeats": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "trace_mismatches": 0,
+    "geometric_speedup": 0.992474088581398,
+    "bootstrap_95": [
+      0.9645807445340248,
+      1.0224106768073316
+    ],
+    "per_case": [
+      {
+        "game": "spider",
+        "seed": 12434154974955014641,
+        "median_speedup": 1.0365014702728015
+      },
+      {
+        "game": "klondike",
+        "seed": 10338987622228406492,
+        "median_speedup": 0.9668197353487905
+      },
+      {
+        "game": "klondike",
+        "seed": 12038813806620370133,
+        "median_speedup": 1.0454299436306351
+      },
+      {
+        "game": "spider",
+        "seed": 13415623520395460304,
+        "median_speedup": 0.9655486351131966
+      },
+      {
+        "game": "freecell",
+        "seed": 13541961473084079213,
+        "median_speedup": 0.9458171168217584
+      },
+      {
+        "game": "freecell",
+        "seed": 10426960852997114623,
+        "median_speedup": 0.99890313050846
+      }
+    ]
+  },
+  {
+    "variant": "feature-share",
+    "cases": 6,
+    "repeats": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "trace_mismatches": 0,
+    "geometric_speedup": 1.011021676176996,
+    "bootstrap_95": [
+      1.001116819853369,
+      1.0216677549891287
+    ],
+    "per_case": [
+      {
+        "game": "spider",
+        "seed": 12434154974955014641,
+        "median_speedup": 0.995866328119996
+      },
+      {
+        "game": "klondike",
+        "seed": 10338987622228406492,
+        "median_speedup": 1.0303164436505718
+      },
+      {
+        "game": "klondike",
+        "seed": 12038813806620370133,
+        "median_speedup": 1.009090817444013
+      },
+      {
+        "game": "spider",
+        "seed": 13415623520395460304,
+        "median_speedup": 1.001024932889476
+      },
+      {
+        "game": "freecell",
+        "seed": 13541961473084079213,
+        "median_speedup": 1.0034023850875735
+      },
+      {
+        "game": "freecell",
+        "seed": 10426960852997114623,
+        "median_speedup": 1.026930006530103
+      }
+    ]
+  },
+  {
+    "variant": "join-plan",
+    "cases": 6,
+    "repeats": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "trace_mismatches": 0,
+    "geometric_speedup": 0.999962166166432,
+    "bootstrap_95": [
+      0.9808093922356468,
+      1.020479050234182
+    ],
+    "per_case": [
+      {
+        "game": "spider",
+        "seed": 12434154974955014641,
+        "median_speedup": 0.9876279756622269
+      },
+      {
+        "game": "klondike",
+        "seed": 10338987622228406492,
+        "median_speedup": 1.0082284351571351
+      },
+      {
+        "game": "klondike",
+        "seed": 12038813806620370133,
+        "median_speedup": 1.0446836974957865
+      },
+      {
+        "game": "spider",
+        "seed": 13415623520395460304,
+        "median_speedup": 1.0103681569523442
+      },
+      {
+        "game": "freecell",
+        "seed": 13541961473084079213,
+        "median_speedup": 0.9600457001719687
+      },
+      {
+        "game": "freecell",
+        "seed": 10426960852997114623,
+        "median_speedup": 0.9908153180598581
+      }
+    ]
+  },
+  {
+    "variant": "key-bytes",
+    "cases": 6,
+    "repeats": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "trace_mismatches": 0,
+    "geometric_speedup": 0.9904611672929824,
+    "bootstrap_95": [
+      0.975855126603539,
+      1.0103438536310545
+    ],
+    "per_case": [
+      {
+        "game": "spider",
+        "seed": 12434154974955014641,
+        "median_speedup": 1.037425776158211
+      },
+      {
+        "game": "klondike",
+        "seed": 10338987622228406492,
+        "median_speedup": 0.9850953774482688
+      },
+      {
+        "game": "klondike",
+        "seed": 12038813806620370133,
+        "median_speedup": 0.9918068209034786
+      },
+      {
+        "game": "spider",
+        "seed": 13415623520395460304,
+        "median_speedup": 0.9697176102684087
+      },
+      {
+        "game": "freecell",
+        "seed": 13541961473084079213,
+        "median_speedup": 0.9705685463905978
+      },
+      {
+        "game": "freecell",
+        "seed": 10426960852997114623,
+        "median_speedup": 0.9896709353236605
+      }
+    ]
+  },
+  {
+    "variant": "mechanics",
+    "cases": 6,
+    "repeats": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "trace_mismatches": 0,
+    "geometric_speedup": 1.0473328525367314,
+    "bootstrap_95": [
+      0.9960948286258666,
+      1.1060132741536093
+    ],
+    "per_case": [
+      {
+        "game": "spider",
+        "seed": 12434154974955014641,
+        "median_speedup": 1.1304193512622076
+      },
+      {
+        "game": "klondike",
+        "seed": 10338987622228406492,
+        "median_speedup": 1.0236642565709855
+      },
+      {
+        "game": "klondike",
+        "seed": 12038813806620370133,
+        "median_speedup": 1.0371277477121434
+      },
+      {
+        "game": "spider",
+        "seed": 13415623520395460304,
+        "median_speedup": 1.154008960029796
+      },
+      {
+        "game": "freecell",
+        "seed": 13541961473084079213,
+        "median_speedup": 0.9734527268792047
+      },
+      {
+        "game": "freecell",
+        "seed": 10426960852997114623,
+        "median_speedup": 0.978937435096877
+      }
+    ]
+  },
+  {
+    "variant": "resume-control",
+    "cases": 6,
+    "repeats": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "trace_mismatches": 0,
+    "geometric_speedup": 1.0096390823645778,
+    "bootstrap_95": [
+      1.0038824896754273,
+      1.014635682320852
+    ],
+    "per_case": [
+      {
+        "game": "spider",
+        "seed": 12434154974955014641,
+        "median_speedup": 1.0079968334430167
+      },
+      {
+        "game": "klondike",
+        "seed": 10338987622228406492,
+        "median_speedup": 1.0100708472804272
+      },
+      {
+        "game": "klondike",
+        "seed": 12038813806620370133,
+        "median_speedup": 1.0160972131957682
+      },
+      {
+        "game": "spider",
+        "seed": 13415623520395460304,
+        "median_speedup": 1.0102145827587758
+      },
+      {
+        "game": "freecell",
+        "seed": 13541961473084079213,
+        "median_speedup": 0.9959203893745312
+      },
+      {
+        "game": "freecell",
+        "seed": 10426960852997114623,
+        "median_speedup": 1.0176827162922542
+      }
+    ]
+  }
+]

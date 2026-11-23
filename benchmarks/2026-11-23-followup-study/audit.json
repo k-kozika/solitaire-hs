@@ -1,0 +1,190 @@
+{
+  "suites": [
+    {
+      "suite": "auto-shared-timing",
+      "trials": 72,
+      "distinct_game_deals": 6,
+      "wins_replayed_by_benchmark": 48,
+      "timeouts": 0,
+      "heap_limits": 0,
+      "speed_trace_checks": 54
+    },
+    {
+      "suite": "combination-check",
+      "trials": 18,
+      "distinct_game_deals": 6,
+      "wins_replayed_by_benchmark": 13,
+      "timeouts": 0,
+      "heap_limits": 0,
+      "speed_trace_checks": 6
+    },
+    {
+      "suite": "diversity-timing",
+      "trials": 54,
+      "distinct_game_deals": 6,
+      "wins_replayed_by_benchmark": 45,
+      "timeouts": 0,
+      "heap_limits": 0,
+      "speed_trace_checks": 0
+    },
+    {
+      "suite": "equal-time",
+      "trials": 180,
+      "distinct_game_deals": 60,
+      "wins_replayed_by_benchmark": 110,
+      "timeouts": 24,
+      "heap_limits": 0,
+      "speed_trace_checks": 0
+    },
+    {
+      "suite": "holdout",
+      "trials": 360,
+      "distinct_game_deals": 120,
+      "wins_replayed_by_benchmark": 241,
+      "timeouts": 0,
+      "heap_limits": 0,
+      "speed_trace_checks": 120
+    },
+    {
+      "suite": "late-profiles",
+      "trials": 24,
+      "distinct_game_deals": 6,
+      "wins_replayed_by_benchmark": 18,
+      "timeouts": 0,
+      "heap_limits": 0,
+      "speed_trace_checks": 0
+    },
+    {
+      "suite": "main",
+      "trials": 520,
+      "distinct_game_deals": 65,
+      "wins_replayed_by_benchmark": 333,
+      "timeouts": 0,
+      "heap_limits": 0,
+      "speed_trace_checks": 260
+    },
+    {
+      "suite": "ordinary",
+      "trials": 120,
+      "distinct_game_deals": 60,
+      "wins_replayed_by_benchmark": 34,
+      "timeouts": 0,
+      "heap_limits": 0,
+      "speed_trace_checks": 60
+    },
+    {
+      "suite": "ordinary-coarse-profiles",
+      "trials": 8,
+      "distinct_game_deals": 4,
+      "wins_replayed_by_benchmark": 2,
+      "timeouts": 0,
+      "heap_limits": 0,
+      "speed_trace_checks": 0
+    },
+    {
+      "suite": "ordinary-holdout",
+      "trials": 120,
+      "distinct_game_deals": 60,
+      "wins_replayed_by_benchmark": 48,
+      "timeouts": 0,
+      "heap_limits": 0,
+      "speed_trace_checks": 60
+    },
+    {
+      "suite": "ordinary-late-profiles",
+      "trials": 8,
+      "distinct_game_deals": 4,
+      "wins_replayed_by_benchmark": 2,
+      "timeouts": 0,
+      "heap_limits": 0,
+      "speed_trace_checks": 0
+    },
+    {
+      "suite": "ordinary-profiles",
+      "trials": 8,
+      "distinct_game_deals": 4,
+      "wins_replayed_by_benchmark": 2,
+      "timeouts": 0,
+      "heap_limits": 0,
+      "speed_trace_checks": 4
+    },
+    {
+      "suite": "ordinary-timing",
+      "trials": 24,
+      "distinct_game_deals": 4,
+      "wins_replayed_by_benchmark": 6,
+      "timeouts": 0,
+      "heap_limits": 0,
+      "speed_trace_checks": 12
+    },
+    {
+      "suite": "profiles",
+      "trials": 36,
+      "distinct_game_deals": 6,
+      "wins_replayed_by_benchmark": 24,
+      "timeouts": 0,
+      "heap_limits": 0,
+      "speed_trace_checks": 12
+    },
+    {
+      "suite": "selected-profiles",
+      "trials": 6,
+      "distinct_game_deals": 3,
+      "wins_replayed_by_benchmark": 6,
+      "timeouts": 0,
+      "heap_limits": 0,
+      "speed_trace_checks": 0
+    },
+    {
+      "suite": "session-threaded-timing",
+      "trials": 36,
+      "distinct_game_deals": 4,
+      "wins_replayed_by_benchmark": 9,
+      "timeouts": 0,
+      "heap_limits": 0,
+      "speed_trace_checks": 24
+    },
+    {
+      "suite": "session-threaded-validation",
+      "trials": 120,
+      "distinct_game_deals": 60,
+      "wins_replayed_by_benchmark": 48,
+      "timeouts": 0,
+      "heap_limits": 0,
+      "speed_trace_checks": 60
+    },
+    {
+      "suite": "timing",
+      "trials": 144,
+      "distinct_game_deals": 6,
+      "wins_replayed_by_benchmark": 96,
+      "timeouts": 0,
+      "heap_limits": 0,
+      "speed_trace_checks": 126
+    }
+  ],
+  "trials": 1858,
+  "distinct_game_deals": 185,
+  "live_source_unchanged": true,
+  "failures": [],
+  "profile_trials": 90,
+  "profile_trace_mismatches": 0,
+  "profile_rounded_cpu_sum_range": [
+    95.1,
+    102.6
+  ],
+  "support_sha256": {
+    "benchmarks/2026-11-23-followup-study/PROFILE-METHOD.md": "84d634572343c6e9ebabfd1a30314d9003d3dfb38d66495dc11b2b53f98e2f19",
+    "benchmarks/2026-11-23-followup-study/PROTOCOL.md": "e1034b99114d909d6081bc214ea1f5eb8d4ec3060400335af189ca3f2d3394c6",
+    "benchmarks/2026-11-23-followup-study/checks/Portfolio.hs": "2192082d10562ab081813aaeeb64884205ce913c3219318a48b1e612f8658c1d",
+    "benchmarks/2026-11-23-followup-study/checks/Walk.hs": "60c7cf8f919dc8bea7bf01a0c8857aa42d3c476f73a9bd939a92466b805a916b",
+    "scripts/analyze-solver-followup.py": "5b1c8b727067511af10dc15fc7795147f2a1d357f1886366acfbb90fb40c3003",
+    "scripts/audit-solver-followup.py": "ff9f1f889959e5d2ef71863e553d58c976694f557d7000dbb9e2b0e4953de950",
+    "scripts/check-solver-followup.py": "e65170e5416655bdf60f111b4e203b14339de0f62faa3087ec298bae0f29566b",
+    "scripts/plot-solver-followup.py": "ffa2352ba03c5ca9effe70a94d89e842b9e8a442bbab9415af1b94ca44e2d5ef",
+    "scripts/prepare-solver-followup.py": "aab9acea485515fd916d7ce39c08a92990bb7273840fb89e0ace1d95dc37ab2a",
+    "scripts/run-solver-followup.py": "41a973bd256d40eb8af118ddfa44d6b461ae1534d673b003a3abbdd5b3e05a62",
+    "scripts/select-solver-followup.py": "2ff9349ef94b6961dde71fc94a1cfd9805cea7145014361ca4b40ecb31239d03",
+    "scripts/write-solver-followup-details.py": "bcca223cb59a92cebd55845aab49c88662b3cb8a9a0c8b96ab2409bfb0102a3d"
+  }
+}

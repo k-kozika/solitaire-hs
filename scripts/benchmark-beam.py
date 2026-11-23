@@ -23,6 +23,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary", required=True, type=Path)
     parser.add_argument("--game", required=True)
+    parser.add_argument("--algorithm", choices=("beam", "beam-quality", "beam-ranked", "beam-diverse"), default="beam")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--seeds", type=Path, default=ROOT / "benchmarks/2026-11-23/seeds.json")
     parser.add_argument("--work", type=int, default=500000)
@@ -48,6 +49,7 @@ def main() -> None:
     else:
         metadata = {
             "game": args.game,
+            "algorithm": args.algorithm,
             "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "seeds": seeds,
             "work_limit": args.work,
@@ -73,7 +75,7 @@ def main() -> None:
                 {
                     "binary": metadata["binary"],
                     "game": args.game,
-                    "algorithm": "beam",
+                    "algorithm": args.algorithm,
                     "seed": seed,
                     "index": index,
                     "budget": args.work,
@@ -102,6 +104,8 @@ def main() -> None:
                     raise SystemExit(f"Trial failed: {job['directory']}")
     if metadata["game"] != args.game:
         raise SystemExit("Existing results belong to another game")
+    if metadata.get("algorithm", "beam") != args.algorithm:
+        raise SystemExit("Existing results use a different beam policy")
     if len(rows) != len(seeds) or len({r["seed"] for r in rows}) != len(seeds):
         raise SystemExit("Incomplete or duplicated trials")
     fields = sorted({key for row in rows for key in row} - {"solution"})
@@ -129,7 +133,7 @@ def main() -> None:
         job = {
             "binary": str(binary),
             "game": args.game,
-            "algorithm": "beam",
+            "algorithm": args.algorithm,
             "seed": chosen["seed"],
             "index": chosen["index"],
             "budget": metadata["work_limit"],

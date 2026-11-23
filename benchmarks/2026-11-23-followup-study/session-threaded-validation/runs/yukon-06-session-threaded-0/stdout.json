@@ -1,0 +1,1 @@
+{"game":"yukon","algorithm":"current","seed":3024918718486973427,"status":"ExpansionLimit","actions":null,"search_seconds":0.263468728,"expansions":2500,"shortening_expansions":0,"generated_transitions":19404,"peak_frontier":546,"peak_visited":2851,"discarded_nodes":0,"allocated_bytes":969597728,"max_live_bytes":17126136,"gc_seconds":0.055769868,"solution":""}

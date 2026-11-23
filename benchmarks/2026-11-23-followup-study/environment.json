@@ -1,0 +1,11 @@
+{
+  "base_commit": "b0c75ff2f043c535d0a593b9b7bbf63097093917",
+  "source_note": "baseline/ freezes live Haskell source; shared benchmark moves RTS snapshot before independent path replay; baseline adds unused QualityDiverseBeam constructor only",
+  "profiling_note": "separate -prof -fprof-auto binaries; no profiled time is used as native speedup",
+  "python": "3.14.10 (main, Nov 22 2026, 13:58:16) [GCC 16.2.1 20261122]",
+  "packages": {
+    "base": "version: 4.20.2.0",
+    "bytestring": "version: 0.12.2.0",
+    "containers": "version: 0.7"
+  }
+}

@@ -1,0 +1,68 @@
+--- app/BeamBenchmark.hs
++++ app/BeamBenchmark.hs
+@@ -36,13 +36,13 @@
+           let result = searchBeamWith policy (BeamLimits work width depth) def initial
+           _ <- evaluate (length (show result))
+           end <- getMonotonicTimeNSec
++          performGC
++          after <- getRTSStats
+           case beamActions result of
+             Nothing -> pure ()
+             Just actions -> do
+               final <- either die pure (foldM (applyAction def) initial actions)
+               unless (won def final) (die "Beam path failed replay validation")
+-          performGC
+-          after <- getRTSStats
+           let status = case beamStop result of
+                 BeamSolved -> "Victory"
+                 BeamWorkLimit -> "ExpansionLimit"
+--- app/Benchmark.hs
++++ app/Benchmark.hs
+@@ -38,14 +38,14 @@
+           let report = searchWith algorithm (SearchConfig budget width capacity) def board
+           _ <- evaluate (length (show report))
+           end <- getMonotonicTimeNSec
++          performGC
++          after <- getRTSStats
+           -- Validation is outside search timing; errors fail the benchmark run.
+           case winningActions report of
+             Nothing -> pure ()
+             Just actions -> do
+               final <- either die pure (foldM (applyAction def) board actions)
+               unless (won def final) (die "Search returned a non-winning path")
+-          performGC
+-          after <- getRTSStats
+           let field name value = show name ++ ":" ++ value
+               number name value = field name (show value)
+           putStrLn ("{" ++ intercalate ","
+--- internal/Solitaire/Solver/Rules.hs
++++ internal/Solitaire/Solver/Rules.hs
+@@ -105,7 +105,7 @@
+     if n == 0 then 0 else 1 + (n - 1) `div` count
+ 
+ ruleKey :: SearchRules -> Board -> Bytes.ByteString
+-ruleKey rules board = Bytes.pack (natural phase ++ concatMap (0 :) normalized)
++ruleKey rules board = Bytes.concat (Bytes.pack (natural phase) : concatMap (\pile -> [Bytes.singleton 0, pile]) normalized)
+   where
+     phase = rulePhase rules board
+     symmetric = case fixedStock rules of
+@@ -114,7 +114,7 @@
+     -- Map.keys gives contiguous groups in pile order. Encode those segments
+     -- directly, sorting only proven symmetries; the key bytes stay unchanged.
+     normalized = concat
+-      [let values = [map encode (pileCards board p) | p <- piles]
++      [let values = [Bytes.pack (map encode (pileCards board p)) | p <- piles]
+        in if g `elem` symmetric then List.sort values else values
+       | piles@(Pile g _ : _) <- keyGroups rules]
+     suits = fromEnum (maxBound :: Suit) - fromEnum (minBound :: Suit) + 1
+--- src/Solitaire/Solver/Beam.hs
++++ src/Solitaire/Solver/Beam.hs
+@@ -22,7 +22,7 @@
+ defaultBeamLimits :: BeamLimits
+ defaultBeamLimits = BeamLimits 500000 64 500
+ 
+-data BeamPolicy = RankedBeam | DiverseBeam deriving (Eq, Show)
++data BeamPolicy = RankedBeam | DiverseBeam | QualityDiverseBeam deriving (Eq, Show)
+ 
+ data BeamStop = BeamSolved | BeamWorkLimit | BeamPruned
+   deriving (Eq, Show)

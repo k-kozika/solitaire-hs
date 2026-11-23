@@ -75,7 +75,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", required=True)
     parser.add_argument("--binary", type=Path)
-    parser.add_argument("--algorithm", choices=("beam", "beam-diverse"), default="beam")
+    parser.add_argument("--algorithm", choices=("beam", "beam-quality", "beam-ranked", "beam-diverse"), default="beam")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seeds", type=Path, default=ROOT / "benchmarks/2026-11-23/seeds.json")
     parser.add_argument("--summarize", action="store_true")

@@ -1,0 +1,302 @@
+[
+  {
+    "variant": "baseline",
+    "game": "all",
+    "trials": 60,
+    "solved": 17,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "statuses": {
+      "ExpansionLimit": 43,
+      "Victory": 17
+    },
+    "trace_mismatches": 0,
+    "common_solved": 17,
+    "common_speedup": 1.0,
+    "all_complete_speedup": 1.0,
+    "total_process_seconds": 30.243181011872366,
+    "allocated_gib": 88.47271979600191,
+    "gc_seconds": 4.927759654,
+    "max_rss_mib": 226.9453125,
+    "recoveries": 0,
+    "work": 120380
+  },
+  {
+    "variant": "baseline",
+    "game": "freecell",
+    "trials": 10,
+    "solved": 0,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "statuses": {
+      "ExpansionLimit": 10
+    },
+    "trace_mismatches": 0,
+    "common_solved": 0,
+    "common_speedup": null,
+    "all_complete_speedup": 1.0,
+    "total_process_seconds": 13.43142438994255,
+    "allocated_gib": 42.37907765805721,
+    "gc_seconds": 2.465411997,
+    "max_rss_mib": 226.9453125,
+    "recoveries": 0,
+    "work": 25000
+  },
+  {
+    "variant": "baseline",
+    "game": "golf",
+    "trials": 10,
+    "solved": 0,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "statuses": {
+      "ExpansionLimit": 10
+    },
+    "trace_mismatches": 0,
+    "common_solved": 0,
+    "common_speedup": null,
+    "all_complete_speedup": 1.0,
+    "total_process_seconds": 0.9589072219387162,
+    "allocated_gib": 3.1670151576399803,
+    "gc_seconds": 0.110828211,
+    "max_rss_mib": 20.4921875,
+    "recoveries": 0,
+    "work": 25000
+  },
+  {
+    "variant": "baseline",
+    "game": "grandfathers-clock",
+    "trials": 10,
+    "solved": 10,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "statuses": {
+      "Victory": 10
+    },
+    "trace_mismatches": 0,
+    "common_solved": 10,
+    "common_speedup": 1.0,
+    "all_complete_speedup": 1.0,
+    "total_process_seconds": 0.5895253190246876,
+    "allocated_gib": 2.4099050611257553,
+    "gc_seconds": 0.082285588,
+    "max_rss_mib": 20.58984375,
+    "recoveries": 0,
+    "work": 5897
+  },
+  {
+    "variant": "baseline",
+    "game": "klondike",
+    "trials": 10,
+    "solved": 3,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "statuses": {
+      "ExpansionLimit": 7,
+      "Victory": 3
+    },
+    "trace_mismatches": 0,
+    "common_solved": 3,
+    "common_speedup": 1.0,
+    "all_complete_speedup": 1.0,
+    "total_process_seconds": 2.7055555659753736,
+    "allocated_gib": 7.804704539477825,
+    "gc_seconds": 0.63072457,
+    "max_rss_mib": 46.05078125,
+    "recoveries": 0,
+    "work": 21668
+  },
+  {
+    "variant": "baseline",
+    "game": "spider",
+    "trials": 10,
+    "solved": 0,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "statuses": {
+      "ExpansionLimit": 10
+    },
+    "trace_mismatches": 0,
+    "common_solved": 0,
+    "common_speedup": null,
+    "all_complete_speedup": 1.0,
+    "total_process_seconds": 10.598289314017165,
+    "allocated_gib": 26.000794284045696,
+    "gc_seconds": 1.243325438,
+    "max_rss_mib": 118.03125,
+    "recoveries": 0,
+    "work": 25000
+  },
+  {
+    "variant": "baseline",
+    "game": "yukon",
+    "trials": 10,
+    "solved": 4,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "statuses": {
+      "ExpansionLimit": 6,
+      "Victory": 4
+    },
+    "trace_mismatches": 0,
+    "common_solved": 4,
+    "common_speedup": 1.0,
+    "all_complete_speedup": 1.0,
+    "total_process_seconds": 1.959479200973874,
+    "allocated_gib": 6.711223095655441,
+    "gc_seconds": 0.39518385,
+    "max_rss_mib": 48.9609375,
+    "recoveries": 0,
+    "work": 17815
+  },
+  {
+    "variant": "session-plan",
+    "game": "all",
+    "trials": 60,
+    "solved": 17,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "statuses": {
+      "ExpansionLimit": 43,
+      "Victory": 17
+    },
+    "trace_mismatches": 0,
+    "common_solved": 17,
+    "common_speedup": 1.0603987429303463,
+    "all_complete_speedup": 0.9985197336253604,
+    "total_process_seconds": 30.284900819970062,
+    "allocated_gib": 86.61025280505419,
+    "gc_seconds": 4.856855316,
+    "max_rss_mib": 217.96484375,
+    "recoveries": 0,
+    "work": 120380
+  },
+  {
+    "variant": "session-plan",
+    "game": "freecell",
+    "trials": 10,
+    "solved": 0,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "statuses": {
+      "ExpansionLimit": 10
+    },
+    "trace_mismatches": 0,
+    "common_solved": 0,
+    "common_speedup": null,
+    "all_complete_speedup": 0.9921320415181968,
+    "total_process_seconds": 13.541342080017785,
+    "allocated_gib": 41.75328157842159,
+    "gc_seconds": 2.459170463,
+    "max_rss_mib": 217.96484375,
+    "recoveries": 0,
+    "work": 25000
+  },
+  {
+    "variant": "session-plan",
+    "game": "golf",
+    "trials": 10,
+    "solved": 0,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "statuses": {
+      "ExpansionLimit": 10
+    },
+    "trace_mismatches": 0,
+    "common_solved": 0,
+    "common_speedup": null,
+    "all_complete_speedup": 1.0027033246394474,
+    "total_process_seconds": 0.9576714610157069,
+    "allocated_gib": 3.0946341454982758,
+    "gc_seconds": 0.111043744,
+    "max_rss_mib": 20.34375,
+    "recoveries": 0,
+    "work": 25000
+  },
+  {
+    "variant": "session-plan",
+    "game": "grandfathers-clock",
+    "trials": 10,
+    "solved": 10,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "statuses": {
+      "Victory": 10
+    },
+    "trace_mismatches": 0,
+    "common_solved": 10,
+    "common_speedup": 1.1117599917287548,
+    "all_complete_speedup": 1.1117599917287548,
+    "total_process_seconds": 0.5325145809620153,
+    "allocated_gib": 2.2630431056022644,
+    "gc_seconds": 0.084304164,
+    "max_rss_mib": 20.48828125,
+    "recoveries": 0,
+    "work": 5897
+  },
+  {
+    "variant": "session-plan",
+    "game": "klondike",
+    "trials": 10,
+    "solved": 3,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "statuses": {
+      "ExpansionLimit": 7,
+      "Victory": 3
+    },
+    "trace_mismatches": 0,
+    "common_solved": 3,
+    "common_speedup": 1.0574899098911654,
+    "all_complete_speedup": 1.1336720142417838,
+    "total_process_seconds": 2.3902293379651383,
+    "allocated_gib": 7.45920779556036,
+    "gc_seconds": 0.536787213,
+    "max_rss_mib": 46.828125,
+    "recoveries": 0,
+    "work": 21668
+  },
+  {
+    "variant": "session-plan",
+    "game": "spider",
+    "trials": 10,
+    "solved": 0,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "statuses": {
+      "ExpansionLimit": 10
+    },
+    "trace_mismatches": 0,
+    "common_solved": 0,
+    "common_speedup": null,
+    "all_complete_speedup": 0.9816040654709662,
+    "total_process_seconds": 10.7909869569703,
+    "allocated_gib": 25.522363916039467,
+    "gc_seconds": 1.245863133,
+    "max_rss_mib": 118.04296875,
+    "recoveries": 0,
+    "work": 25000
+  },
+  {
+    "variant": "session-plan",
+    "game": "yukon",
+    "trials": 10,
+    "solved": 4,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "statuses": {
+      "ExpansionLimit": 6,
+      "Victory": 4
+    },
+    "trace_mismatches": 0,
+    "common_solved": 4,
+    "common_speedup": 0.9663852191894323,
+    "all_complete_speedup": 0.9444179747001491,
+    "total_process_seconds": 2.0721564030391164,
+    "allocated_gib": 6.517722263932228,
+    "gc_seconds": 0.419686599,
+    "max_rss_mib": 51.0703125,
+    "recoveries": 0,
+    "work": 17815
+  }
+]

@@ -11,5 +11,7 @@
 - [Rule-driven beam search](solver-beam.md)
 - [Beam search improvement study](beam-improvements.md)
 - [Four-stage beam improvement measurements](../benchmarks/2026-11-23-four-stages/README.md)
+- [Six solver proposals: native timings, profiles, and new-seed validation](../benchmarks/2026-11-23-followup-study/README.md)
+- [Applied automatic-rule plans and quality diversity: trace and Wasm checks](../benchmarks/2026-11-23-followup-applied/README.md)
 - [Web and WebAssembly development](web-wasm.md)
 - [JavaScript and WebAssembly API](wasm-api.md)

@@ -1,0 +1,52 @@
+Wrote tarball sdist to
+/home/kozika/Workspace/solitaire-hs/vendor/ghc-wasm-bindgen/dist-newstyle/sdist/ghc-wasm-bindgen-0.3.0.0.tar.gz
+Resolving dependencies...
+Copying 'ghc-wasm-bindgen' to
+'/home/kozika/Workspace/solitaire-hs/build/tools/ghc-wasm-bindgen'
+Build profile: -w ghc-9.10.3 -O1
+In order, the following will be built (use -v for more details):
+ - solitaire-hs-0.1.0.0 (lib) (configuration changed)
+Configuring library for solitaire-hs-0.1.0.0...
+Preprocessing library for solitaire-hs-0.1.0.0...
+Building library for solitaire-hs-0.1.0.0...
+[ 1 of 14] Compiling Solitaire.Engine ( src/Solitaire/Engine.hs, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Engine.o, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Engine.dyn_o ) [Source file changed]
+[ 2 of 14] Compiling Solitaire.Games.FreeCell ( src/Solitaire/Games/FreeCell.hs, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Games/FreeCell.o, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Games/FreeCell.dyn_o ) [Solitaire.Engine changed]
+[ 3 of 14] Compiling Solitaire.Games.Golf ( src/Solitaire/Games/Golf.hs, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Games/Golf.o, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Games/Golf.dyn_o ) [Solitaire.Engine changed]
+[ 4 of 14] Compiling Solitaire.Games.GrandfathersClock ( src/Solitaire/Games/GrandfathersClock.hs, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Games/GrandfathersClock.o, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Games/GrandfathersClock.dyn_o ) [Solitaire.Engine changed]
+[ 5 of 14] Compiling Solitaire.Games.Klondike ( src/Solitaire/Games/Klondike.hs, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Games/Klondike.o, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Games/Klondike.dyn_o ) [Solitaire.Engine changed]
+[ 6 of 14] Compiling Solitaire.Games.Spider ( src/Solitaire/Games/Spider.hs, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Games/Spider.o, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Games/Spider.dyn_o ) [Solitaire.Engine changed]
+[ 7 of 14] Compiling Solitaire.Games.Yukon ( src/Solitaire/Games/Yukon.hs, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Games/Yukon.o, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Games/Yukon.dyn_o ) [Solitaire.Engine changed]
+[ 8 of 14] Compiling Solitaire.Games  ( src/Solitaire/Games.hs, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Games.o, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Games.dyn_o ) [Solitaire.Engine changed]
+[ 9 of 14] Compiling Solitaire.Solver.Internal ( internal/Solitaire/Solver/Internal.hs, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Solver/Internal.o, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Solver/Internal.dyn_o ) [Solitaire.Engine changed]
+[10 of 14] Compiling Solitaire.Solver.Rules ( internal/Solitaire/Solver/Rules.hs, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Solver/Rules.o, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Solver/Rules.dyn_o ) [Source file changed]
+[11 of 14] Compiling Solitaire.Solver.Beam ( src/Solitaire/Solver/Beam.hs, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Solver/Beam.o, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Solver/Beam.dyn_o ) [Source file changed]
+[12 of 14] Compiling Solitaire.Solver ( src/Solitaire/Solver.hs, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Solver.o, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Solver.dyn_o ) [Solitaire.Solver.Beam changed]
+[13 of 14] Compiling Solitaire.Solver.Strategies ( src/Solitaire/Solver/Strategies.hs, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Solver/Strategies.o, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Solver/Strategies.dyn_o ) [Solitaire.Engine changed]
+[14 of 14] Compiling Solitaire.Wasm   ( src/Solitaire/Wasm.hs, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Wasm.o, dist-newstyle/ghc-wasm-bindgen/native/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/build/Solitaire/Wasm.dyn_o ) [Solitaire.Engine changed]
+Resolving dependencies...
+Build profile: -w ghc-9.14.1.20260731 -O1
+In order, the following will be built (use -v for more details):
+ - solitaire-hs-0.1.0.0 (lib) (configuration changed)
+ - solitaire-wasm-bindings-0 (exe:solitaire) (configuration changed)
+Configuring library for solitaire-hs-0.1.0.0...
+Preprocessing library for solitaire-hs-0.1.0.0...
+Building library for solitaire-hs-0.1.0.0...
+[ 1 of 14] Compiling Solitaire.Engine ( src/Solitaire/Engine.hs, dist-newstyle/build/wasm32-wasi/ghc-9.14.1.20260731/solitaire-hs-0.1.0.0/build/Solitaire/Engine.o ) [Source file changed]
+[ 2 of 14] Compiling Solitaire.Games.FreeCell ( src/Solitaire/Games/FreeCell.hs, dist-newstyle/build/wasm32-wasi/ghc-9.14.1.20260731/solitaire-hs-0.1.0.0/build/Solitaire/Games/FreeCell.o ) [Solitaire.Engine changed]
+[ 3 of 14] Compiling Solitaire.Games.Golf ( src/Solitaire/Games/Golf.hs, dist-newstyle/build/wasm32-wasi/ghc-9.14.1.20260731/solitaire-hs-0.1.0.0/build/Solitaire/Games/Golf.o ) [Solitaire.Engine changed]
+[ 4 of 14] Compiling Solitaire.Games.GrandfathersClock ( src/Solitaire/Games/GrandfathersClock.hs, dist-newstyle/build/wasm32-wasi/ghc-9.14.1.20260731/solitaire-hs-0.1.0.0/build/Solitaire/Games/GrandfathersClock.o ) [Solitaire.Engine changed]
+[ 5 of 14] Compiling Solitaire.Games.Klondike ( src/Solitaire/Games/Klondike.hs, dist-newstyle/build/wasm32-wasi/ghc-9.14.1.20260731/solitaire-hs-0.1.0.0/build/Solitaire/Games/Klondike.o ) [Solitaire.Engine changed]
+[ 6 of 14] Compiling Solitaire.Games.Spider ( src/Solitaire/Games/Spider.hs, dist-newstyle/build/wasm32-wasi/ghc-9.14.1.20260731/solitaire-hs-0.1.0.0/build/Solitaire/Games/Spider.o ) [Solitaire.Engine changed]
+[ 7 of 14] Compiling Solitaire.Games.Yukon ( src/Solitaire/Games/Yukon.hs, dist-newstyle/build/wasm32-wasi/ghc-9.14.1.20260731/solitaire-hs-0.1.0.0/build/Solitaire/Games/Yukon.o ) [Solitaire.Engine changed]
+[ 9 of 14] Compiling Solitaire.Solver.Internal ( internal/Solitaire/Solver/Internal.hs, dist-newstyle/build/wasm32-wasi/ghc-9.14.1.20260731/solitaire-hs-0.1.0.0/build/Solitaire/Solver/Internal.o ) [Solitaire.Engine changed]
+[10 of 14] Compiling Solitaire.Solver.Rules ( internal/Solitaire/Solver/Rules.hs, dist-newstyle/build/wasm32-wasi/ghc-9.14.1.20260731/solitaire-hs-0.1.0.0/build/Solitaire/Solver/Rules.o ) [Source file changed]
+[11 of 14] Compiling Solitaire.Solver.Beam ( src/Solitaire/Solver/Beam.hs, dist-newstyle/build/wasm32-wasi/ghc-9.14.1.20260731/solitaire-hs-0.1.0.0/build/Solitaire/Solver/Beam.o ) [Source file changed]
+[12 of 14] Compiling Solitaire.Solver ( src/Solitaire/Solver.hs, dist-newstyle/build/wasm32-wasi/ghc-9.14.1.20260731/solitaire-hs-0.1.0.0/build/Solitaire/Solver.o ) [Solitaire.Solver.Beam changed]
+[13 of 14] Compiling Solitaire.Solver.Strategies ( src/Solitaire/Solver/Strategies.hs, dist-newstyle/build/wasm32-wasi/ghc-9.14.1.20260731/solitaire-hs-0.1.0.0/build/Solitaire/Solver/Strategies.o ) [Solitaire.Engine changed]
+[14 of 14] Compiling Solitaire.Wasm   ( src/Solitaire/Wasm.hs, dist-newstyle/build/wasm32-wasi/ghc-9.14.1.20260731/solitaire-hs-0.1.0.0/build/Solitaire/Wasm.o ) [Solitaire.Engine changed]
+Configuring executable 'solitaire' for solitaire-wasm-bindings-0...
+Preprocessing executable 'solitaire' for solitaire-wasm-bindings-0...
+Building executable 'solitaire' for solitaire-wasm-bindings-0...
+[2 of 2] Compiling Main             ( SolitaireWasmBindings.hs, /home/kozika/Workspace/solitaire-hs/dist-newstyle/build/wasm32-wasi/ghc-9.14.1.20260731/solitaire-wasm-bindings-0/x/solitaire/build/solitaire/solitaire-tmp/Main.o ) [Solitaire.Engine changed]
+[3 of 3] Linking /home/kozika/Workspace/solitaire-hs/dist-newstyle/build/wasm32-wasi/ghc-9.14.1.20260731/solitaire-wasm-bindings-0/x/solitaire/build/solitaire/solitaire.wasm [Objects changed]
+ghc-wasm-bindgen: built web/src/generated/solitaire

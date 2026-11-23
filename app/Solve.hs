@@ -14,7 +14,9 @@ main :: IO ()
 main = do
   arguments <- getArgs
   let (beam, positional) = case arguments of
-        "--beam" : rest -> (Just RankedBeam, rest)
+        "--beam" : rest -> (Just QualityDiverseBeam, rest)
+        "--beam-quality" : rest -> (Just QualityDiverseBeam, rest)
+        "--beam-ranked" : rest -> (Just RankedBeam, rest)
         "--beam-diverse" : rest -> (Just DiverseBeam, rest)
         _ -> (Nothing, arguments)
   case positional of
@@ -29,7 +31,7 @@ main = do
             Right board | Just policy <- beam -> reportBeam (searchBeamWith policy
               (defaultBeamLimits {beamWorkLimit = fromInteger budget}) def board)
             Right board -> report (solve (fromInteger budget) def board)
-    _ -> die ("Usage: solitaire-solve [--beam|--beam-diverse] (" ++ intercalate "|" (map fst games) ++ ") SEED BUDGET")
+    _ -> die ("Usage: solitaire-solve [--beam|--beam-quality|--beam-ranked|--beam-diverse] (" ++ intercalate "|" (map fst games) ++ ") SEED BUDGET")
 
 reportBeam :: BeamResult -> IO ()
 reportBeam result = case beamActions result of

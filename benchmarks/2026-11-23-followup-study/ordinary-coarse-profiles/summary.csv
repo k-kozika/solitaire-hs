@@ -1,0 +1,11 @@
+variant,game,trials,solved,new_wins,lost_wins,statuses,trace_mismatches,common_solved,common_speedup,all_complete_speedup,total_process_seconds,allocated_gib,gc_seconds,max_rss_mib,recoveries,work
+coarse-baseline,all,4,1,0,0,"{'ExpansionLimit': 3, 'Victory': 1}",0,0,,,64.61313304898795,27.65815007686615,56.855580698,324.30859375,0,8187
+coarse-baseline,freecell,1,0,0,0,{'ExpansionLimit': 1},0,0,,,55.43453509401297,16.64292948693037,51.062568448,324.30859375,0,2500
+coarse-baseline,klondike,1,1,0,0,{'Victory': 1},0,0,,,0.11627720698015764,0.34053728729486465,0.024556295,19.90625,0,687
+coarse-baseline,spider,1,0,0,0,{'ExpansionLimit': 1},0,0,,,8.133391577983275,8.556204684078693,5.350155162,139.37109375,0,2500
+coarse-baseline,yukon,1,0,0,0,{'ExpansionLimit': 1},0,0,,,0.9289291700115427,2.1184786185622215,0.418300793,66.62890625,0,2500
+coarse-session,all,4,1,0,0,"{'ExpansionLimit': 3, 'Victory': 1}",0,0,,,61.90584729498369,27.495551072061062,54.922445009,324.2890625,0,8187
+coarse-session,freecell,1,0,0,0,{'ExpansionLimit': 1},0,0,,,54.07530963499448,16.575239948928356,49.985931962,324.2890625,0,2500
+coarse-session,klondike,1,1,0,0,{'Victory': 1},0,0,,,0.10824546698131599,0.3311737924814224,0.027042198,20.03125,0,687
+coarse-session,spider,1,0,0,0,{'ExpansionLimit': 1},0,0,,,6.805111355992267,8.506714589893818,4.484614652,139.78125,0,2500
+coarse-session,yukon,1,0,0,0,{'ExpansionLimit': 1},0,0,,,0.9171808370156214,2.0824227407574654,0.424856197,67.10546875,0,2500

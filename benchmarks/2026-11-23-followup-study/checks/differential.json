@@ -1,0 +1,82 @@
+[
+  {
+    "variant": "baseline",
+    "states": 1839,
+    "bytes": 33577369,
+    "sha256": "d37a35c3be64efd61d83a42101fb5ad0270844d53002d1cd18a7e17560426fa8",
+    "command": [
+      "ghc",
+      "--make",
+      "-O2",
+      "-i",
+      "-i/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/baseline/src",
+      "-i/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/baseline/internal",
+      "/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/checks/Walk.hs",
+      "-outputdir",
+      "/home/kozika/Workspace/solitaire-hs/build/followup-study/baseline/walk",
+      "-o",
+      "/home/kozika/Workspace/solitaire-hs/build/followup-study/baseline/walk/walk"
+    ],
+    "binary_sha256": "9b620a52792946a6fa28ec46b1418921726c0bbaba4034ecc57c07ee11c6b6fb"
+  },
+  {
+    "variant": "mechanics",
+    "states": 1839,
+    "bytes": 33577369,
+    "sha256": "d37a35c3be64efd61d83a42101fb5ad0270844d53002d1cd18a7e17560426fa8",
+    "command": [
+      "ghc",
+      "--make",
+      "-O2",
+      "-i",
+      "-i/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/mechanics/src",
+      "-i/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/mechanics/internal",
+      "/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/checks/Walk.hs",
+      "-outputdir",
+      "/home/kozika/Workspace/solitaire-hs/build/followup-study/mechanics/walk",
+      "-o",
+      "/home/kozika/Workspace/solitaire-hs/build/followup-study/mechanics/walk/walk"
+    ],
+    "binary_sha256": "6d531292f64f50a8cd8c46ef2004f26375171509e1925d150c249a1c1e630fd9"
+  },
+  {
+    "variant": "key-bytes",
+    "states": 1839,
+    "bytes": 33577369,
+    "sha256": "d37a35c3be64efd61d83a42101fb5ad0270844d53002d1cd18a7e17560426fa8",
+    "command": [
+      "ghc",
+      "--make",
+      "-O2",
+      "-i",
+      "-i/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/key-bytes/src",
+      "-i/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/key-bytes/internal",
+      "/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/checks/Walk.hs",
+      "-outputdir",
+      "/home/kozika/Workspace/solitaire-hs/build/followup-study/key-bytes/walk",
+      "-o",
+      "/home/kozika/Workspace/solitaire-hs/build/followup-study/key-bytes/walk/walk"
+    ],
+    "binary_sha256": "71886a28e112107389c60f21988c48ae43a21796c0bbc71240697daaa39c3b87"
+  },
+  {
+    "variant": "compact",
+    "states": 1839,
+    "bytes": 33577369,
+    "sha256": "d37a35c3be64efd61d83a42101fb5ad0270844d53002d1cd18a7e17560426fa8",
+    "command": [
+      "ghc",
+      "--make",
+      "-O2",
+      "-i",
+      "-i/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/compact/src",
+      "-i/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/sources/compact/internal",
+      "/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/checks/Walk.hs",
+      "-outputdir",
+      "/home/kozika/Workspace/solitaire-hs/build/followup-study/compact/walk",
+      "-o",
+      "/home/kozika/Workspace/solitaire-hs/build/followup-study/compact/walk/walk"
+    ],
+    "binary_sha256": "653df1f924d5212f5c6e69d9562e9a17e762e019deb564ced99e788d5f7102d4"
+  }
+]

@@ -1,0 +1,1 @@
+{"game":"freecell","algorithm":"current","seed":7454631796869517076,"status":"ExpansionLimit","actions":null,"search_seconds":0.749949985,"expansions":2500,"shortening_expansions":0,"generated_transitions":49460,"peak_frontier":13580,"peak_visited":14564,"discarded_nodes":0,"allocated_bytes":2993664720,"max_live_bytes":28198368,"gc_seconds":0.122575785,"solution":""}

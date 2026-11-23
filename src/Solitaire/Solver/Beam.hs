@@ -22,7 +22,9 @@ data BeamLimits = BeamLimits
 defaultBeamLimits :: BeamLimits
 defaultBeamLimits = BeamLimits 500000 64 500
 
-data BeamPolicy = RankedBeam | DiverseBeam deriving (Eq, Show)
+-- | QualityDiverseBeam keeps greedy closure and diversifies feature profiles.
+-- RankedBeam retains score order; DiverseBeam also offers pre-closure boards.
+data BeamPolicy = RankedBeam | DiverseBeam | QualityDiverseBeam deriving (Eq, Show)
 
 data BeamStop = BeamSolved | BeamWorkLimit | BeamPruned
   deriving (Eq, Show)
@@ -38,7 +40,7 @@ data BeamResult = BeamResult
   , beamClosureAlternatives :: !Int
   } deriving (Eq, Show)
 
-data Node = Node !Int !Word64 !Bytes.ByteString !Int !Int !Board ![Action] !Int
+data Node = Node !Int !RuleProfile !Word64 !Bytes.ByteString !Int !Int !Board ![Action] !Int
 data Counts = Counts
   { cBranches :: !Int, cScans :: !Int, cMoves :: !Int, cGenerated :: !Int
   , cFrontier :: !Int, cVisited :: !Int, cProgress :: !Int
@@ -84,21 +86,23 @@ node rules board path steps = preparedNode rules (ruleKey rules board)
   (goalProgress (ruleDefinition rules) board) board path steps
 
 preparedNode :: SearchRules -> Bytes.ByteString -> Int -> Board -> [Action] -> Int -> Node
-preparedNode rules key collected board path steps = Node (ruleScore rules board) tie key
+preparedNode rules key collected board path steps = Node score features tie key
   (rulePhase rules board) collected board path steps
   where
+    features = ruleProfile rules board
+    score = scoreProfile features
     tie = Bytes.foldl' (\h x -> (h `xor` fromIntegral x) * 1099511628211) 2 key
 
 -- Work counts both full legalTransitions enumerations and greedy closure scans.
 -- It is stricter than counting only beam-node expansions. Depth counts beam
 -- layers, while returned action counts include every committed closure move.
 searchBeam :: BeamLimits -> Definition -> Board -> BeamResult
-searchBeam = searchBeamWith RankedBeam
+searchBeam = searchBeamWith QualityDiverseBeam
 
 searchBeamWith :: BeamPolicy -> BeamLimits -> Definition -> Board -> BeamResult
 searchBeamWith policy limits def initial =
   let (board, path, scans, moves, closed) = closeRuns rules budget initial []
-      root@(Node _ _ key _ collected _ _ _) = node rules board path moves
+      root@(Node _ _ _ key _ collected _ _ _) = node rules board path moves
       roots = root : [node rules initial [] 0 | policy == DiverseBeam, moves > 0,
         ruleKey rules initial /= key]
       counts = Counts 0 scans moves 0 (length roots) (length roots) collected 0 0 0 0 (length roots - 1)
@@ -107,7 +111,7 @@ searchBeamWith policy limits def initial =
      else layers 0 0 counts (addKeys Map.empty roots) roots []
   where
     rules = compileRules def initial
-    transitionPlan = compileTransitions def initial
+    transitionPlan = ruleTransitionPlan rules
     budget = max 0 (beamWorkLimit limits)
     width = max 1 (beamWidth limits)
     depthLimit = max 0 (beamDepthLimit limits)
@@ -119,12 +123,12 @@ searchBeamWith policy limits def initial =
       (cShorter counts)
       (cAlternatives counts)
 
-    addKeys = List.foldl' (\seen (Node _ _ key _ _ _ _ steps) -> Map.insertWith min key steps seen)
+    addKeys = List.foldl' (\seen (Node _ _ _ key _ _ _ _ steps) -> Map.insertWith min key steps seen)
     offer counts seen candidates board actions arrival =
       let key = ruleKey rules board
           old = Map.lookup key candidates
           dominated = maybe False (<= arrival) (Map.lookup key seen) ||
-            maybe False (\(Node _ _ _ _ _ _ _ g) -> g <= arrival) old
+            maybe False (\(Node _ _ _ _ _ _ _ _ g) -> g <= arrival) old
           improved = Map.member key seen || Map.member key candidates
       in if dominated then (candidates, counts, False) else
            (Map.insert key (preparedNode rules key (goalProgress def board) board actions arrival) candidates,
@@ -136,7 +140,7 @@ searchBeamWith policy limits def initial =
       | policy == RankedBeam = sorted
       | otherwise =
           let (quality, remaining) = splitAt (max 1 (width `div` 2)) sorted
-              profile (Node _ _ _ _ _ board _ _) = ruleProfile rules board
+              profile (Node _ shape _ _ _ _ _ _ _) = shape
               choose (known, novel, duplicates) candidate =
                 let shape = profile candidate in
                 if Set.member shape known then (known, novel, candidate : duplicates)
@@ -165,8 +169,8 @@ searchBeamWith policy limits def initial =
 
     expandLayer depth deviations counts seen [] candidates frames =
       let grouped = Map.fromListWith (++)
-            [(phase, [candidate]) | candidate@(Node _ _ _ phase _ _ _ _) <- Map.elems candidates]
-          priority (Node score tie key _ _ _ _ _) = (negate score, tie, key)
+            [(phase, [candidate]) | candidate@(Node _ _ _ _ phase _ _ _ _) <- Map.elems candidates]
+          priority (Node score _ tie key _ _ _ _ _) = (negate score, tie, key)
           sorted = map (diverseOrder . List.sortOn priority) (Map.elems grouped)
           slice n = concatMap (take width . drop (n * width)) sorted
           next = slice 0
@@ -180,7 +184,7 @@ searchBeamWith policy limits def initial =
             cVisited = max (cVisited counts) (Map.size seen'),
             cReserve = max (cReserve counts) (sum (map reserveCost saved))}
       in layers (depth + 1) deviations updated seen' next saved
-    expandLayer depth deviations counts seen (Node _ _ key _ _ board path steps : rest) candidates frames
+    expandLayer depth deviations counts seen (Node _ _ _ key _ _ board path steps : rest) candidates frames
       | spent counts >= budget = finish BeamWorkLimit Nothing counts
       | maybe False (< steps) (Map.lookup key seen) =
           expandLayer depth deviations counts seen rest candidates frames

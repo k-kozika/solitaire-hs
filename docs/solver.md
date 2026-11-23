@@ -25,6 +25,10 @@ Select the rule-driven beam policy for any definition with `--beam`:
 cabal run -O2 solitaire-solve -- --beam spider 542614340635066467 500000
 ```
 
+`--beam` uses quality diversity with shared automatic-rule plans and node
+features. `--beam-quality` names that policy explicitly; `--beam-ranked`
+selects score-only ranking, and `--beam-diverse` also offers pre-closure boards.
+
 For this policy, the budget includes greedy closure scans as well as full
 expansions. See [rule-driven beam search](solver-beam.md) for those limits and
 result semantics. The default command and resumable best-first interface below

@@ -1,0 +1,260 @@
+[
+  {
+    "variant": "diversity",
+    "game": "all",
+    "trials": 18,
+    "solved": 15,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "statuses": {
+      "Pruned": 3,
+      "Victory": 15
+    },
+    "trace_mismatches": 0,
+    "common_solved": 15,
+    "common_speedup": 1.0,
+    "all_complete_speedup": 1.0,
+    "total_process_seconds": 34.7263069509936,
+    "allocated_gib": 151.82771003991365,
+    "gc_seconds": 2.859650119,
+    "max_rss_mib": 59.07421875,
+    "recoveries": 96,
+    "work": 4747506
+  },
+  {
+    "variant": "diversity",
+    "game": "freecell",
+    "trials": 6,
+    "solved": 6,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "statuses": {
+      "Victory": 6
+    },
+    "trace_mismatches": 0,
+    "common_solved": 6,
+    "common_speedup": 1.0,
+    "all_complete_speedup": 1.0,
+    "total_process_seconds": 6.260689384012949,
+    "allocated_gib": 22.239431150257587,
+    "gc_seconds": 0.5977548619999999,
+    "max_rss_mib": 31.18359375,
+    "recoveries": 0,
+    "work": 1021446
+  },
+  {
+    "variant": "diversity",
+    "game": "klondike",
+    "trials": 6,
+    "solved": 3,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "statuses": {
+      "Pruned": 3,
+      "Victory": 3
+    },
+    "trace_mismatches": 0,
+    "common_solved": 3,
+    "common_speedup": 1.0,
+    "all_complete_speedup": 1.0,
+    "total_process_seconds": 6.7830030039767735,
+    "allocated_gib": 29.20631669461727,
+    "gc_seconds": 0.608538185,
+    "max_rss_mib": 37.90234375,
+    "recoveries": 96,
+    "work": 1346652
+  },
+  {
+    "variant": "diversity",
+    "game": "spider",
+    "trials": 6,
+    "solved": 6,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "statuses": {
+      "Victory": 6
+    },
+    "trace_mismatches": 0,
+    "common_solved": 6,
+    "common_speedup": 1.0,
+    "all_complete_speedup": 1.0,
+    "total_process_seconds": 21.68261456300388,
+    "allocated_gib": 100.3819621950388,
+    "gc_seconds": 1.653357072,
+    "max_rss_mib": 59.07421875,
+    "recoveries": 0,
+    "work": 2379408
+  },
+  {
+    "variant": "diversity-features",
+    "game": "all",
+    "trials": 18,
+    "solved": 15,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "statuses": {
+      "Pruned": 3,
+      "Victory": 15
+    },
+    "trace_mismatches": 0,
+    "common_solved": 15,
+    "common_speedup": 1.0595357198094228,
+    "all_complete_speedup": 1.0655362809213675,
+    "total_process_seconds": 32.58220437791897,
+    "allocated_gib": 149.9966771453619,
+    "gc_seconds": 2.925499072,
+    "max_rss_mib": 66.0,
+    "recoveries": 96,
+    "work": 4747506
+  },
+  {
+    "variant": "diversity-features",
+    "game": "freecell",
+    "trials": 6,
+    "solved": 6,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "statuses": {
+      "Victory": 6
+    },
+    "trace_mismatches": 0,
+    "common_solved": 6,
+    "common_speedup": 1.1154524207194347,
+    "all_complete_speedup": 1.1154524207194347,
+    "total_process_seconds": 5.617152611986967,
+    "allocated_gib": 21.556889958679676,
+    "gc_seconds": 0.623378989,
+    "max_rss_mib": 31.93359375,
+    "recoveries": 0,
+    "work": 1021446
+  },
+  {
+    "variant": "diversity-features",
+    "game": "klondike",
+    "trials": 6,
+    "solved": 3,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "statuses": {
+      "Pruned": 3,
+      "Victory": 3
+    },
+    "trace_mismatches": 0,
+    "common_solved": 3,
+    "common_speedup": 1.1019928446868188,
+    "all_complete_speedup": 1.0982453281149749,
+    "total_process_seconds": 6.177141781983664,
+    "allocated_gib": 28.896928019821644,
+    "gc_seconds": 0.603113895,
+    "max_rss_mib": 37.91015625,
+    "recoveries": 96,
+    "work": 1346652
+  },
+  {
+    "variant": "diversity-features",
+    "game": "spider",
+    "trials": 6,
+    "solved": 6,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "statuses": {
+      "Victory": 6
+    },
+    "trace_mismatches": 0,
+    "common_solved": 6,
+    "common_speedup": 1.0424178095402081,
+    "all_complete_speedup": 1.0424178095402081,
+    "total_process_seconds": 20.78790998394834,
+    "allocated_gib": 99.54285916686058,
+    "gc_seconds": 1.699006188,
+    "max_rss_mib": 66.0,
+    "recoveries": 0,
+    "work": 2379408
+  },
+  {
+    "variant": "diversity-compact",
+    "game": "all",
+    "trials": 18,
+    "solved": 15,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "statuses": {
+      "Pruned": 3,
+      "Victory": 15
+    },
+    "trace_mismatches": 0,
+    "common_solved": 15,
+    "common_speedup": 1.0502458170967544,
+    "all_complete_speedup": 1.0553134273085365,
+    "total_process_seconds": 32.9621831709228,
+    "allocated_gib": 143.0366178676486,
+    "gc_seconds": 2.970799666,
+    "max_rss_mib": 97.68359375,
+    "recoveries": 96,
+    "work": 4747506
+  },
+  {
+    "variant": "diversity-compact",
+    "game": "freecell",
+    "trials": 6,
+    "solved": 6,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "statuses": {
+      "Victory": 6
+    },
+    "trace_mismatches": 0,
+    "common_solved": 6,
+    "common_speedup": 1.1703040532046993,
+    "all_complete_speedup": 1.1703040532046993,
+    "total_process_seconds": 5.373304007953266,
+    "allocated_gib": 20.216924652457237,
+    "gc_seconds": 0.598872246,
+    "max_rss_mib": 50.3046875,
+    "recoveries": 0,
+    "work": 1021446
+  },
+  {
+    "variant": "diversity-compact",
+    "game": "klondike",
+    "trials": 6,
+    "solved": 3,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "statuses": {
+      "Pruned": 3,
+      "Victory": 3
+    },
+    "trace_mismatches": 0,
+    "common_solved": 3,
+    "common_speedup": 0.8975136187406286,
+    "all_complete_speedup": 1.0464949347950947,
+    "total_process_seconds": 6.506987831991864,
+    "allocated_gib": 26.94936230778694,
+    "gc_seconds": 0.62483584,
+    "max_rss_mib": 68.984375,
+    "recoveries": 96,
+    "work": 1346652
+  },
+  {
+    "variant": "diversity-compact",
+    "game": "spider",
+    "trials": 6,
+    "solved": 6,
+    "new_wins": 0,
+    "lost_wins": 0,
+    "statuses": {
+      "Victory": 6
+    },
+    "trace_mismatches": 0,
+    "common_solved": 6,
+    "common_speedup": 1.0289211851682405,
+    "all_complete_speedup": 1.0289211851682405,
+    "total_process_seconds": 21.08189133097767,
+    "allocated_gib": 95.87033090740442,
+    "gc_seconds": 1.74709158,
+    "max_rss_mib": 97.68359375,
+    "recoveries": 0,
+    "work": 2379408
+  }
+]

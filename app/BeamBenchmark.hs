@@ -20,7 +20,9 @@ main = do
   args <- getArgs
   case args of
     [game, algorithm, seedText, workText, widthText, depthText]
-      | Just policy <- lookup algorithm [("beam", RankedBeam), ("beam-diverse", DiverseBeam)]
+      | Just policy <- lookup algorithm
+          [("beam", QualityDiverseBeam), ("beam-quality", QualityDiverseBeam),
+           ("beam-ranked", RankedBeam), ("beam-diverse", DiverseBeam)]
       , Just def <- lookup game games
       , Just seed <- readMaybe seedText :: Maybe Integer
       , seed >= 0 && seed <= toInteger (maxBound :: Word64)
@@ -36,13 +38,13 @@ main = do
           let result = searchBeamWith policy (BeamLimits work width depth) def initial
           _ <- evaluate (length (show result))
           end <- getMonotonicTimeNSec
+          performGC
+          after <- getRTSStats
           case beamActions result of
             Nothing -> pure ()
             Just actions -> do
               final <- either die pure (foldM (applyAction def) initial actions)
               unless (won def final) (die "Beam path failed replay validation")
-          performGC
-          after <- getRTSStats
           let status = case beamStop result of
                 BeamSolved -> "Victory"
                 BeamWorkLimit -> "ExpansionLimit"
@@ -72,7 +74,7 @@ main = do
             ,number "max_live_bytes" (max_live_bytes after)
             ,seconds "gc_seconds" (gc_elapsed_ns after - gc_elapsed_ns before)
             ,field "solution" (show (maybe "" show (beamActions result)))] ++ "}")
-    _ -> die "Usage: solitaire-beam-bench GAME (beam|beam-diverse) SEED WORK_LIMIT BEAM_WIDTH DEPTH_LIMIT +RTS -T"
+    _ -> die "Usage: solitaire-beam-bench GAME (beam|beam-quality|beam-ranked|beam-diverse) SEED WORK_LIMIT BEAM_WIDTH DEPTH_LIMIT +RTS -T"
   where
     bounded text = do
       n <- readMaybe text :: Maybe Integer

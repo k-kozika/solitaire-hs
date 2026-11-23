@@ -1,0 +1,128 @@
+[
+  {
+    "variant": "selected-search",
+    "reference_variant": "diversity",
+    "game": "klondike",
+    "index": 11,
+    "mismatches": []
+  },
+  {
+    "variant": "baseline",
+    "reference_variant": "baseline",
+    "game": "klondike",
+    "index": 11,
+    "mismatches": []
+  },
+  {
+    "variant": "selected-speed",
+    "reference_variant": "baseline",
+    "game": "klondike",
+    "index": 11,
+    "mismatches": []
+  },
+  {
+    "variant": "selected-speed",
+    "reference_variant": "baseline",
+    "game": "klondike",
+    "index": 4,
+    "mismatches": []
+  },
+  {
+    "variant": "baseline",
+    "reference_variant": "baseline",
+    "game": "klondike",
+    "index": 4,
+    "mismatches": []
+  },
+  {
+    "variant": "selected-search",
+    "reference_variant": "diversity",
+    "game": "klondike",
+    "index": 4,
+    "mismatches": []
+  },
+  {
+    "variant": "baseline",
+    "reference_variant": "baseline",
+    "game": "freecell",
+    "index": 22,
+    "mismatches": []
+  },
+  {
+    "variant": "selected-search",
+    "reference_variant": "diversity",
+    "game": "freecell",
+    "index": 22,
+    "mismatches": []
+  },
+  {
+    "variant": "selected-speed",
+    "reference_variant": "baseline",
+    "game": "freecell",
+    "index": 22,
+    "mismatches": []
+  },
+  {
+    "variant": "selected-search",
+    "reference_variant": "diversity",
+    "game": "freecell",
+    "index": 27,
+    "mismatches": []
+  },
+  {
+    "variant": "baseline",
+    "reference_variant": "baseline",
+    "game": "freecell",
+    "index": 27,
+    "mismatches": []
+  },
+  {
+    "variant": "selected-speed",
+    "reference_variant": "baseline",
+    "game": "freecell",
+    "index": 27,
+    "mismatches": []
+  },
+  {
+    "variant": "selected-search",
+    "reference_variant": "diversity",
+    "game": "spider",
+    "index": 13,
+    "mismatches": []
+  },
+  {
+    "variant": "baseline",
+    "reference_variant": "baseline",
+    "game": "spider",
+    "index": 13,
+    "mismatches": []
+  },
+  {
+    "variant": "selected-speed",
+    "reference_variant": "baseline",
+    "game": "spider",
+    "index": 13,
+    "mismatches": []
+  },
+  {
+    "variant": "selected-search",
+    "reference_variant": "diversity",
+    "game": "spider",
+    "index": 12,
+    "mismatches": []
+  },
+  {
+    "variant": "selected-speed",
+    "reference_variant": "baseline",
+    "game": "spider",
+    "index": 12,
+    "mismatches": []
+  },
+  {
+    "variant": "baseline",
+    "reference_variant": "baseline",
+    "game": "spider",
+    "index": 12,
+    "mismatches": []
+  }
+]

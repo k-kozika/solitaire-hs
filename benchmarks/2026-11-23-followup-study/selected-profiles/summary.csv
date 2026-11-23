@@ -1,0 +1,9 @@
+variant,game,trials,solved,new_wins,lost_wins,statuses,trace_mismatches,common_solved,common_speedup,all_complete_speedup,total_process_seconds,allocated_gib,gc_seconds,max_rss_mib,recoveries,work
+auto-shared,all,3,3,0,0,{'Victory': 3},0,0,,,24.65543175098719,38.73514678329229,7.729127431,61.62890625,0,748987
+auto-shared,freecell,1,1,0,0,{'Victory': 1},0,0,,,3.1279914029873908,8.300657756626606,0.533162158,31.64453125,0,216702
+auto-shared,klondike,1,1,0,0,{'Victory': 1},0,0,,,1.2915554920036811,3.403801418840885,0.247531869,31.6328125,0,89086
+auto-shared,spider,1,1,0,0,{'Victory': 1},0,0,,,20.23588485599612,27.030687607824802,6.948433404,61.62890625,0,443199
+diversity-features,all,3,3,0,0,{'Victory': 3},0,0,,,28.40835358502227,45.417618088424206,9.719054594,66.875,0,717804
+diversity-features,freecell,1,1,0,0,{'Victory': 1},0,0,,,2.965364852017956,7.66375382989645,0.483739275,30.9140625,0,198856
+diversity-features,klondike,1,1,0,0,{'Victory': 1},0,0,,,1.1032351859903429,2.629232831299305,0.219892348,30.03125,0,63892
+diversity-features,spider,1,1,0,0,{'Victory': 1},0,0,,,24.33975354701397,35.12463142722845,9.015422971,66.875,0,455056

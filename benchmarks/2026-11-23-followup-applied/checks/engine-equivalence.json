@@ -1,0 +1,20 @@
+{
+  "states": 1839,
+  "bytes": 33577369,
+  "sha256": "d37a35c3be64efd61d83a42101fb5ad0270844d53002d1cd18a7e17560426fa8",
+  "reference": "d37a35c3be64efd61d83a42101fb5ad0270844d53002d1cd18a7e17560426fa8",
+  "command": [
+    "ghc",
+    "--make",
+    "-O2",
+    "-i",
+    "-isrc",
+    "-iinternal",
+    "/home/kozika/Workspace/solitaire-hs/benchmarks/2026-11-23-followup-study/checks/Walk.hs",
+    "-outputdir",
+    "/home/kozika/Workspace/solitaire-hs/build/followup-applied/walk",
+    "-o",
+    "/home/kozika/Workspace/solitaire-hs/build/followup-applied/walk/walk"
+  ],
+  "match": true
+}

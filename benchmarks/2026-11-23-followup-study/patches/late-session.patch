@@ -1,0 +1,78 @@
+--- app/BeamBenchmark.hs
++++ app/BeamBenchmark.hs
+@@ -36,13 +36,13 @@
+           let result = searchBeamWith policy (BeamLimits work width depth) def initial
+           _ <- evaluate (length (show result))
+           end <- getMonotonicTimeNSec
++          performGC
++          after <- getRTSStats
+           case beamActions result of
+             Nothing -> pure ()
+             Just actions -> do
+               final <- either die pure (foldM (applyAction def) initial actions)
+               unless (won def final) (die "Beam path failed replay validation")
+-          performGC
+-          after <- getRTSStats
+           let status = case beamStop result of
+                 BeamSolved -> "Victory"
+                 BeamWorkLimit -> "ExpansionLimit"
+--- app/Benchmark.hs
++++ app/Benchmark.hs
+@@ -38,14 +38,14 @@
+           let report = searchWith algorithm (SearchConfig budget width capacity) def board
+           _ <- evaluate (length (show report))
+           end <- getMonotonicTimeNSec
++          performGC
++          after <- getRTSStats
+           -- Validation is outside search timing; errors fail the benchmark run.
+           case winningActions report of
+             Nothing -> pure ()
+             Just actions -> do
+               final <- either die pure (foldM (applyAction def) board actions)
+               unless (won def final) (die "Search returned a non-winning path")
+-          performGC
+-          after <- getRTSStats
+           let field name value = show name ++ ":" ++ value
+               number name value = field name (show value)
+           putStrLn ("{" ++ intercalate ","
+--- internal/Solitaire/Solver/Internal.hs
++++ internal/Solitaire/Solver/Internal.hs
+@@ -26,7 +26,8 @@
+ type Score = (Ord.Down Int, Int, Ord.Down Int)
+ type Frontier = Map.Map (Score, Int, Integer) (Board, [Action])
+ data Search = Search
+-  { seen :: !(Map.Map SearchKey (Int, Board)), frontier :: !Frontier, ticket :: !Integer
++  { searchPlan :: TransitionPlan
++  , seen :: !(Map.Map SearchKey (Int, Board)), frontier :: !Frontier, ticket :: !Integer
+   , expanded :: !Int, searchAge :: !Integer, outcome :: Maybe SearchResult
+   , shortening :: Maybe Shortening, shorteningExpanded :: !Int
+   }
+@@ -107,7 +108,7 @@
+   Just _ -> trim s {selected = board}
+   Nothing ->
+     let (priority, prepared) = cachedPriority board s
+-        search = Search (Map.singleton (searchKey s board) (0, board))
++        search = Search (compileTransitions (definition s) board) (Map.singleton (searchKey s board) (0, board))
+           (Map.singleton (priority, 0, 0) (board, []))
+           1 0 (clock s) Nothing Nothing 0
+     in trim prepared {selected = board, clock = clock prepared + 1,
+@@ -296,7 +297,7 @@
+ cachedTransitions :: Board -> Solver -> ([(Action, Board)], Solver)
+ cachedTransitions board s = case Map.lookup board (cache s) >>= transitions of
+   Just edges -> (edges, s)
+-  Nothing -> let edges = legalTransitions (definition s) board
++  Nothing -> let edges = plannedTransitions (searchPlan (searches s Map.! selected s)) board
+              in (edges, updateCache board (\c -> c {transitions = Just edges})
+                   s {generated = generated s + 1})
+ 
+--- src/Solitaire/Solver/Beam.hs
++++ src/Solitaire/Solver/Beam.hs
+@@ -22,7 +22,7 @@
+ defaultBeamLimits :: BeamLimits
+ defaultBeamLimits = BeamLimits 500000 64 500
+ 
+-data BeamPolicy = RankedBeam | DiverseBeam deriving (Eq, Show)
++data BeamPolicy = RankedBeam | DiverseBeam | QualityDiverseBeam deriving (Eq, Show)
+ 
+ data BeamStop = BeamSolved | BeamWorkLimit | BeamPruned
+   deriving (Eq, Show)

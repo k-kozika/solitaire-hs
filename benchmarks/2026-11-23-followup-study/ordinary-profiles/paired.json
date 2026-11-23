@@ -1,0 +1,98 @@
+[
+  {
+    "variant": "baseline",
+    "game": "klondike",
+    "index": 4,
+    "seed": 10338987622228406492,
+    "repeat": 0,
+    "baseline_status": "Victory",
+    "status": "Victory",
+    "mismatches": [],
+    "baseline_seconds": 0.184433313,
+    "seconds": 0.184433313
+  },
+  {
+    "variant": "baseline",
+    "game": "yukon",
+    "index": 5,
+    "seed": 9948904155126699826,
+    "repeat": 0,
+    "baseline_status": "ExpansionLimit",
+    "status": "ExpansionLimit",
+    "mismatches": [],
+    "baseline_seconds": 1.475973918,
+    "seconds": 1.475973918
+  },
+  {
+    "variant": "baseline",
+    "game": "spider",
+    "index": 3,
+    "seed": 3198550308811703425,
+    "repeat": 0,
+    "baseline_status": "ExpansionLimit",
+    "status": "ExpansionLimit",
+    "mismatches": [],
+    "baseline_seconds": 11.693397781,
+    "seconds": 11.693397781
+  },
+  {
+    "variant": "baseline",
+    "game": "freecell",
+    "index": 2,
+    "seed": 9110180508749063986,
+    "repeat": 0,
+    "baseline_status": "ExpansionLimit",
+    "status": "ExpansionLimit",
+    "mismatches": [],
+    "baseline_seconds": 85.397166961,
+    "seconds": 85.397166961
+  },
+  {
+    "variant": "session-plan",
+    "game": "klondike",
+    "index": 4,
+    "seed": 10338987622228406492,
+    "repeat": 0,
+    "baseline_status": "Victory",
+    "status": "Victory",
+    "mismatches": [],
+    "baseline_seconds": 0.184433313,
+    "seconds": 0.149286247
+  },
+  {
+    "variant": "session-plan",
+    "game": "yukon",
+    "index": 5,
+    "seed": 9948904155126699826,
+    "repeat": 0,
+    "baseline_status": "ExpansionLimit",
+    "status": "ExpansionLimit",
+    "mismatches": [],
+    "baseline_seconds": 1.475973918,
+    "seconds": 1.521722793
+  },
+  {
+    "variant": "session-plan",
+    "game": "spider",
+    "index": 3,
+    "seed": 3198550308811703425,
+    "repeat": 0,
+    "baseline_status": "ExpansionLimit",
+    "status": "ExpansionLimit",
+    "mismatches": [],
+    "baseline_seconds": 11.693397781,
+    "seconds": 12.107099175
+  },
+  {
+    "variant": "session-plan",
+    "game": "freecell",
+    "index": 2,
+    "seed": 9110180508749063986,
+    "repeat": 0,
+    "baseline_status": "ExpansionLimit",
+    "status": "ExpansionLimit",
+    "mismatches": [],
+    "baseline_seconds": 85.397166961,
+    "seconds": 86.973365051
+  }
+]

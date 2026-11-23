@@ -1,0 +1,57 @@
+--- app/BeamBenchmark.hs
++++ app/BeamBenchmark.hs
+@@ -20,7 +20,7 @@
+   args <- getArgs
+   case args of
+     [game, algorithm, seedText, workText, widthText, depthText]
+-      | Just policy <- lookup algorithm [("beam", RankedBeam), ("beam-diverse", DiverseBeam)]
++      | Just policy <- lookup algorithm [("beam", QualityDiverseBeam), ("beam-diverse", DiverseBeam)]
+       , Just def <- lookup game games
+       , Just seed <- readMaybe seedText :: Maybe Integer
+       , seed >= 0 && seed <= toInteger (maxBound :: Word64)
+@@ -36,13 +36,13 @@
+           let result = searchBeamWith policy (BeamLimits work width depth) def initial
+           _ <- evaluate (length (show result))
+           end <- getMonotonicTimeNSec
++          performGC
++          after <- getRTSStats
+           case beamActions result of
+             Nothing -> pure ()
+             Just actions -> do
+               final <- either die pure (foldM (applyAction def) initial actions)
+               unless (won def final) (die "Beam path failed replay validation")
+-          performGC
+-          after <- getRTSStats
+           let status = case beamStop result of
+                 BeamSolved -> "Victory"
+                 BeamWorkLimit -> "ExpansionLimit"
+--- app/Benchmark.hs
++++ app/Benchmark.hs
+@@ -38,14 +38,14 @@
+           let report = searchWith algorithm (SearchConfig budget width capacity) def board
+           _ <- evaluate (length (show report))
+           end <- getMonotonicTimeNSec
++          performGC
++          after <- getRTSStats
+           -- Validation is outside search timing; errors fail the benchmark run.
+           case winningActions report of
+             Nothing -> pure ()
+             Just actions -> do
+               final <- either die pure (foldM (applyAction def) board actions)
+               unless (won def final) (die "Search returned a non-winning path")
+-          performGC
+-          after <- getRTSStats
+           let field name value = show name ++ ":" ++ value
+               number name value = field name (show value)
+           putStrLn ("{" ++ intercalate ","
+--- src/Solitaire/Solver/Beam.hs
++++ src/Solitaire/Solver/Beam.hs
+@@ -22,7 +22,7 @@
+ defaultBeamLimits :: BeamLimits
+ defaultBeamLimits = BeamLimits 500000 64 500
+ 
+-data BeamPolicy = RankedBeam | DiverseBeam deriving (Eq, Show)
++data BeamPolicy = RankedBeam | DiverseBeam | QualityDiverseBeam deriving (Eq, Show)
+ 
+ data BeamStop = BeamSolved | BeamWorkLimit | BeamPruned
+   deriving (Eq, Show)

@@ -1,0 +1,151 @@
+--- app/BeamBenchmark.hs
++++ app/BeamBenchmark.hs
+@@ -36,13 +36,13 @@
+           let result = searchBeamWith policy (BeamLimits work width depth) def initial
+           _ <- evaluate (length (show result))
+           end <- getMonotonicTimeNSec
++          performGC
++          after <- getRTSStats
+           case beamActions result of
+             Nothing -> pure ()
+             Just actions -> do
+               final <- either die pure (foldM (applyAction def) initial actions)
+               unless (won def final) (die "Beam path failed replay validation")
+-          performGC
+-          after <- getRTSStats
+           let status = case beamStop result of
+                 BeamSolved -> "Victory"
+                 BeamWorkLimit -> "ExpansionLimit"
+--- app/Benchmark.hs
++++ app/Benchmark.hs
+@@ -38,14 +38,14 @@
+           let report = searchWith algorithm (SearchConfig budget width capacity) def board
+           _ <- evaluate (length (show report))
+           end <- getMonotonicTimeNSec
++          performGC
++          after <- getRTSStats
+           -- Validation is outside search timing; errors fail the benchmark run.
+           case winningActions report of
+             Nothing -> pure ()
+             Just actions -> do
+               final <- either die pure (foldM (applyAction def) board actions)
+               unless (won def final) (die "Search returned a non-winning path")
+-          performGC
+-          after <- getRTSStats
+           let field name value = show name ++ ":" ++ value
+               number name value = field name (show value)
+           putStrLn ("{" ++ intercalate ","
+--- internal/Solitaire/Solver/Internal.hs
++++ internal/Solitaire/Solver/Internal.hs
+@@ -79,7 +79,7 @@
+       [[from, to] | CollectRun from to _ _ _ <- automatic def]
+ 
+ searchKey :: Solver -> Board -> SearchKey
+-searchKey s board = SearchKey (List.foldl' normalize board (symmetricGroups s))
++searchKey s board = {-# SCC "searchKey" #-} SearchKey (List.foldl' normalize board (symmetricGroups s))
+   where
+     normalize current group = List.foldl' (\acc (pile, entries) -> Map.insert pile entries acc)
+       current (zip (pilesIn group board) (List.sort [pileCards board p | p <- pilesIn group board]))
+@@ -130,7 +130,7 @@
+ -- the previous frontier and visited map intact so it can never falsely exhaust.
+ -- Shortening spends the same expansion budget, and can pause at every BFS node.
+ advance :: Int -> Solver -> (SearchProgress, Solver)
+-advance budget = go (max 0 budget)
++advance budget = {-# SCC "advance" #-} go (max 0 budget)
+   where
+     go remaining s =
+       let root = selected s
+@@ -288,13 +288,13 @@
+         Nothing -> findLoop (Map.insert key (j, board) visited) rest
+ 
+ cachedPriority :: Board -> Solver -> (Score, Solver)
+-cachedPriority board s = case Map.lookup board (cache s) >>= cachedScore of
++cachedPriority board s = {-# SCC "cachedPriority" #-} case Map.lookup board (cache s) >>= cachedScore of
+   Just value -> (value, s)
+   Nothing -> let value = score (definition s) board
+              in (value, updateCache board (\c -> c {cachedScore = Just value}) s)
+ 
+ cachedTransitions :: Board -> Solver -> ([(Action, Board)], Solver)
+-cachedTransitions board s = case Map.lookup board (cache s) >>= transitions of
++cachedTransitions board s = {-# SCC "cachedTransitions" #-} case Map.lookup board (cache s) >>= transitions of
+   Just edges -> (edges, s)
+   Nothing -> let edges = legalTransitions (definition s) board
+              in (edges, updateCache board (\c -> c {transitions = Just edges})
+@@ -305,6 +305,7 @@
+ 
+ updateCache :: Board -> (Cached -> Cached) -> Solver -> Solver
+ updateCache board update s =
++  {-# SCC "updateCache" #-}
+   let old = Map.lookup board (cache s)
+       value = update (maybe (Cached Nothing Nothing Nothing (clock s)) id old)
+   in s {cache = Map.insert board value (cache s), clock = clock s + 1,
+@@ -333,7 +334,7 @@
+           Left _ -> saved -- Only engine-produced paths enter this function.
+ 
+ entryCount :: Solver -> Int
+-entryCount s = cacheEntries s + Map.foldl' (\n x ->
++entryCount s = {-# SCC "entryCount" #-} cacheEntries s + Map.foldl' (\n x ->
+   n + Map.size (seen x) + Map.size (frontier x) + maybe 0 shortCost (shortening x)) 0 (searches s)
+ 
+ shortCost :: Shortening -> Int
+@@ -343,7 +344,10 @@
+ -- Evict whole inactive searches first, then cache keys in insertion order.
+ -- An active search is never partially deleted, even with a limit below its size.
+ trim :: Solver -> Solver
+-trim s
++trim s = {-# SCC "trim" #-} trimInternal s
++
++trimInternal :: Solver -> Solver
++trimInternal s
+   | tooMany || tooBig = case oldestInactive of
+       Just board -> trim s {searches = Map.delete board (searches s)}
+       Nothing | tooBig -> case Map.minViewWithKey (cacheOrder s) of
+--- src/Solitaire/Engine.hs
++++ src/Solitaire/Engine.hs
+@@ -293,7 +293,7 @@
+ 
+ -- Each collection fills an empty pile, so one pass per rule terminates.
+ settle :: [Automatic] -> Board -> Board
+-settle rules board = List.foldl' (flip perform) board rules
++settle rules board = {-# SCC "settle" #-} List.foldl' (flip perform) board rules
+   where
+     perform (RevealTop group) current =
+       List.foldl' (flip (Map.adjust reveal)) current (pilesIn group current)
+@@ -318,7 +318,7 @@
+ legalActions def board = map fst (legalTransitions def board)
+ 
+ legalTransitions :: Definition -> Board -> [(Action, Board)]
+-legalTransitions def board = plannedTransitions (compileTransitions def board) board
++legalTransitions def board = {-# SCC "legalTransitions" #-} plannedTransitions (compileTransitions def board) board
+ 
+ -- | Routes compiled from the actual pile set, including partial boards and
+ -- sparse pile IDs. Reuse a plan only with boards having that same pile set.
+@@ -326,7 +326,7 @@
+ data TransitionPlan = TransitionPlan Definition [(Pile, [(Pile, [(MoveLimit, Placement)])])]
+ 
+ compileTransitions :: Definition -> Board -> TransitionPlan
+-compileTransitions def root = TransitionPlan def
++compileTransitions def root = {-# SCC "compileTransitions" #-} TransitionPlan def
+   [(source, [(target, matching)
+     | target <- piles, source /= target
+     , let matching = matchingRoutes (transfers def) source target
+@@ -337,7 +337,7 @@
+ -- as 'legalTransitions'. Bounds prove visibility, sequence and capacity;
+ -- placement is checked against the same route that admits the move count.
+ plannedTransitions :: TransitionPlan -> Board -> [(Action, Board)]
+-plannedTransitions (TransitionPlan def routes) board = draw ++ moves
++plannedTransitions (TransitionPlan def routes) board = {-# SCC "plannedTransitions" #-} draw ++ moves
+   where
+     vacancies = countVacancies board
+     draw = [(Draw, next) | Right next <- [applyActionWithVacancies def vacancies board Draw]]
+--- src/Solitaire/Solver/Beam.hs
++++ src/Solitaire/Solver/Beam.hs
+@@ -22,7 +22,7 @@
+ defaultBeamLimits :: BeamLimits
+ defaultBeamLimits = BeamLimits 500000 64 500
+ 
+-data BeamPolicy = RankedBeam | DiverseBeam deriving (Eq, Show)
++data BeamPolicy = RankedBeam | DiverseBeam | QualityDiverseBeam deriving (Eq, Show)
+ 
+ data BeamStop = BeamSolved | BeamWorkLimit | BeamPruned
+   deriving (Eq, Show)

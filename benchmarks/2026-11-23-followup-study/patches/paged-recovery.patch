@@ -1,0 +1,71 @@
+--- app/BeamBenchmark.hs
++++ app/BeamBenchmark.hs
+@@ -36,13 +36,13 @@
+           let result = searchBeamWith policy (BeamLimits work width depth) def initial
+           _ <- evaluate (length (show result))
+           end <- getMonotonicTimeNSec
++          performGC
++          after <- getRTSStats
+           case beamActions result of
+             Nothing -> pure ()
+             Just actions -> do
+               final <- either die pure (foldM (applyAction def) initial actions)
+               unless (won def final) (die "Beam path failed replay validation")
+-          performGC
+-          after <- getRTSStats
+           let status = case beamStop result of
+                 BeamSolved -> "Victory"
+                 BeamWorkLimit -> "ExpansionLimit"
+--- app/Benchmark.hs
++++ app/Benchmark.hs
+@@ -38,14 +38,14 @@
+           let report = searchWith algorithm (SearchConfig budget width capacity) def board
+           _ <- evaluate (length (show report))
+           end <- getMonotonicTimeNSec
++          performGC
++          after <- getRTSStats
+           -- Validation is outside search timing; errors fail the benchmark run.
+           case winningActions report of
+             Nothing -> pure ()
+             Just actions -> do
+               final <- either die pure (foldM (applyAction def) board actions)
+               unless (won def final) (die "Search returned a non-winning path")
+-          performGC
+-          after <- getRTSStats
+           let field name value = show name ++ ":" ++ value
+               number name value = field name (show value)
+           putStrLn ("{" ++ intercalate ","
+--- src/Solitaire/Solver/Beam.hs
++++ src/Solitaire/Solver/Beam.hs
+@@ -22,7 +22,7 @@
+ defaultBeamLimits :: BeamLimits
+ defaultBeamLimits = BeamLimits 500000 64 500
+ 
+-data BeamPolicy = RankedBeam | DiverseBeam deriving (Eq, Show)
++data BeamPolicy = RankedBeam | DiverseBeam | QualityDiverseBeam deriving (Eq, Show)
+ 
+ data BeamStop = BeamSolved | BeamWorkLimit | BeamPruned
+   deriving (Eq, Show)
+@@ -64,7 +64,13 @@
+     keep slots room (frame : rest)
+       | slots <= 0 = []
+       | reserveCost frame <= room = frame : keep (slots - 1) (room - reserveCost frame) rest
++      | room > 0 = let shortened = trimFrame room frame in shortened : keep (slots - 1) 0 rest
+       | otherwise = keep slots room rest
++    trimFrame room (Recovery d e prefix slices _) =
++      let retained = fit room slices in Recovery d e prefix retained (sum (map length retained))
++    fit _ [] = []
++    fit room _ | room <= 0 = []
++    fit room (part : rest) = take room part : fit (room - length part) rest
+ 
+ -- Closure is a heuristic inferred from CollectRun sequences. It spends a
+ -- scan even when no join is available; the work allowance also bounds cycles
+@@ -171,7 +177,7 @@
+           slice n = concatMap (take width . drop (n * width)) sorted
+           next = slice 0
+           alternatives = if deviations < 2 && depth `mod` 4 == 0 && depth + 1 < depthLimit
+-            then filter (not . null) [slice 1, slice 2] else []
++            then takeWhile (not . null) [slice n | n <- [1 .. 4096 `div` width]] else []
+           saved = if null alternatives then frames else boundRecovery
+             (Recovery (depth + 1) (deviations + 1) seen alternatives
+               (sum (map length alternatives)) : frames)

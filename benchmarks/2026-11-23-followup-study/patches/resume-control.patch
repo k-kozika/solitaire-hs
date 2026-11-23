@@ -1,0 +1,204 @@
+--- app/BeamBenchmark.hs
++++ app/BeamBenchmark.hs
+@@ -36,13 +36,13 @@
+           let result = searchBeamWith policy (BeamLimits work width depth) def initial
+           _ <- evaluate (length (show result))
+           end <- getMonotonicTimeNSec
++          performGC
++          after <- getRTSStats
+           case beamActions result of
+             Nothing -> pure ()
+             Just actions -> do
+               final <- either die pure (foldM (applyAction def) initial actions)
+               unless (won def final) (die "Beam path failed replay validation")
+-          performGC
+-          after <- getRTSStats
+           let status = case beamStop result of
+                 BeamSolved -> "Victory"
+                 BeamWorkLimit -> "ExpansionLimit"
+--- app/Benchmark.hs
++++ app/Benchmark.hs
+@@ -38,14 +38,14 @@
+           let report = searchWith algorithm (SearchConfig budget width capacity) def board
+           _ <- evaluate (length (show report))
+           end <- getMonotonicTimeNSec
++          performGC
++          after <- getRTSStats
+           -- Validation is outside search timing; errors fail the benchmark run.
+           case winningActions report of
+             Nothing -> pure ()
+             Just actions -> do
+               final <- either die pure (foldM (applyAction def) board actions)
+               unless (won def final) (die "Search returned a non-winning path")
+-          performGC
+-          after <- getRTSStats
+           let field name value = show name ++ ":" ++ value
+               number name value = field name (show value)
+           putStrLn ("{" ++ intercalate ","
+--- src/Solitaire/Solver/Beam.hs
++++ src/Solitaire/Solver/Beam.hs
+@@ -3,7 +3,7 @@
+ -- from the definition; pruning sacrifices completeness and shortest paths.
+ module Solitaire.Solver.Beam
+   ( BeamLimits(..), defaultBeamLimits, BeamPolicy(..), BeamStop(..), BeamResult(..)
+-  , searchBeam, searchBeamWith
++  , searchBeam, searchBeamWith, searchBeamPortfolio
+   ) where
+ 
+ import Data.Bits (xor)
+@@ -22,7 +22,7 @@
+ defaultBeamLimits :: BeamLimits
+ defaultBeamLimits = BeamLimits 500000 64 500
+ 
+-data BeamPolicy = RankedBeam | DiverseBeam deriving (Eq, Show)
++data BeamPolicy = RankedBeam | DiverseBeam | QualityDiverseBeam deriving (Eq, Show)
+ 
+ data BeamStop = BeamSolved | BeamWorkLimit | BeamPruned
+   deriving (Eq, Show)
+@@ -44,6 +44,7 @@
+   , cFrontier :: !Int, cVisited :: !Int, cProgress :: !Int
+   , cRecoveries :: !Int, cRecovered :: !Int, cReserve :: !Int
+   , cShorter :: !Int
++  , cAllowance :: !Int
+   , cAlternatives :: !Int
+   }
+ 
+@@ -96,12 +97,21 @@
+ searchBeam = searchBeamWith RankedBeam
+ 
+ searchBeamWith :: BeamPolicy -> BeamLimits -> Definition -> Board -> BeamResult
+-searchBeamWith policy limits def initial =
++
++searchBeamWith policy limits def initial = drain (beamWorkLimit limits) (searchBeamSteps policy limits def initial)
++  where
++    drain _ (BeamDone result) = result
++    drain allowance (BeamYield _ next) = drain allowance (next allowance)
++
++data BeamRun = BeamDone BeamResult | BeamYield !Int (Int -> BeamRun)
++
++searchBeamSteps :: BeamPolicy -> BeamLimits -> Definition -> Board -> BeamRun
++searchBeamSteps policy limits def initial =
+   let (board, path, scans, moves, closed) = closeRuns rules budget initial []
+       root@(Node _ _ key _ collected _ _ _) = node rules board path moves
+       roots = root : [node rules initial [] 0 | policy == DiverseBeam, moves > 0,
+         ruleKey rules initial /= key]
+-      counts = Counts 0 scans moves 0 (length roots) (length roots) collected 0 0 0 0 (length roots - 1)
++      counts = Counts 0 scans moves 0 (length roots) (length roots) collected 0 0 0 0 budget (length roots - 1)
+   in if won def board then finish BeamSolved (Just (reverse path)) counts
+      else if not closed then finish BeamWorkLimit Nothing counts
+      else layers 0 0 counts (addKeys Map.empty roots) roots []
+@@ -112,12 +122,12 @@
+     width = max 1 (beamWidth limits)
+     depthLimit = max 0 (beamDepthLimit limits)
+     spent counts = cBranches counts + cScans counts
+-    finish why actions counts = BeamResult why actions
++    finish why actions counts = BeamDone (BeamResult why actions
+       (cBranches counts) (cScans counts) (cMoves counts) (cGenerated counts)
+       (cFrontier counts) (cVisited counts) (cProgress counts)
+       (cRecoveries counts) (cRecovered counts) (cReserve counts)
+       (cShorter counts)
+-      (cAlternatives counts)
++      (cAlternatives counts))
+ 
+     addKeys = List.foldl' (\seen (Node _ _ key _ _ _ _ steps) -> Map.insertWith min key steps seen)
+     offer counts seen candidates board actions arrival =
+@@ -159,7 +169,7 @@
+         in layers depth deviations updated seen next frames
+ 
+     layers !depth !deviations !counts !seen ready frames
+-      | spent counts >= budget = finish BeamWorkLimit Nothing counts
++      | spent counts >= cAllowance counts = finish BeamWorkLimit Nothing counts
+       | null ready || depth >= depthLimit = recover counts frames
+       | otherwise = expandLayer depth deviations counts seen ready Map.empty frames
+ 
+@@ -181,7 +191,7 @@
+             cReserve = max (cReserve counts) (sum (map reserveCost saved))}
+       in layers (depth + 1) deviations updated seen' next saved
+     expandLayer depth deviations counts seen (Node _ _ key _ _ board path steps : rest) candidates frames
+-      | spent counts >= budget = finish BeamWorkLimit Nothing counts
++      | spent counts >= cAllowance counts = finish BeamWorkLimit Nothing counts
+       | maybe False (< steps) (Map.lookup key seen) =
+           expandLayer depth deviations counts seen rest candidates frames
+       | otherwise =
+@@ -192,9 +202,12 @@
+ 
+     successors depth deviations counts seen rest candidates _ _ [] frames =
+       expandLayer depth deviations counts seen rest candidates frames
+-    successors depth deviations counts seen rest candidates path steps ((action, raw) : edges) frames =
++    successors depth deviations counts seen rest candidates path steps edges@(_ : _) frames =
++      BeamYield (spent counts) (\allowance -> processSuccessor depth deviations
++        (counts {cAllowance = allowance}) seen rest candidates path steps edges frames)
++    processSuccessor depth deviations counts seen rest candidates path steps ((action, raw) : edges) frames =
+       let (board, actions, addedScans, addedMoves, closed) =
+-            closeRuns rules (budget - spent counts) raw (action : path)
++            closeRuns rules (cAllowance counts - spent counts) raw (action : path)
+           collected = goalProgress def board
+           updated = counts {cScans = cScans counts + addedScans,
+             cMoves = cMoves counts + addedMoves, cProgress = max (cProgress counts) collected}
+@@ -207,3 +220,66 @@
+                     else (pending, counted, False)
+                   finalCounts = counted' {cAlternatives = cAlternatives counted' + fromEnum accepted}
+               in successors depth deviations finalCounts seen rest alternatives path steps edges frames
++
++    processSuccessor _ _ _ _ _ _ _ _ [] _ = error "empty successor continuation"
++
++
++searchBeamPortfolio :: BeamLimits -> Definition -> Board -> BeamResult
++searchBeamPortfolio limits def initial = schedule 0 0 4096 0 first second Nothing Nothing
++  where
++    total = max 0 (beamWorkLimit limits)
++    first = searchBeamSteps RankedBeam limits def initial
++    second = BeamYield 0 (\allowance -> searchBeamSteps QualityDiverseBeam
++      (limits {beamWorkLimit = allowance}) def initial)
++    work r = beamBranchExpansions r + beamClosureScans r
++    merge a b = b
++      { beamBranchExpansions = beamBranchExpansions a + beamBranchExpansions b
++      , beamClosureScans = beamClosureScans a + beamClosureScans b
++      , beamClosureMoves = beamClosureMoves a + beamClosureMoves b
++      , beamGenerated = beamGenerated a + beamGenerated b
++      , beamPeakFrontier = beamPeakFrontier a + beamPeakFrontier b
++      , beamPeakVisited = beamPeakVisited a + beamPeakVisited b
++      , beamBestProgress = max (beamBestProgress a) (beamBestProgress b)
++      , beamRecoveries = beamRecoveries a + beamRecoveries b
++      , beamRecoveredNodes = beamRecoveredNodes a + beamRecoveredNodes b
++      , beamPeakReserve = beamPeakReserve a + beamPeakReserve b
++      , beamShorterReplacements = beamShorterReplacements a + beamShorterReplacements b
++      , beamClosureAlternatives = beamClosureAlternatives a + beamClosureAlternatives b }
++    -- On each switch, materialize a zero-remaining-budget result from the
++    -- untouched continuation. This does no new work, and supplies its counters.
++    snapshot used run = case run of
++      BeamDone r -> r
++      BeamYield _ next -> finish used (next used)
++    finish used run = case run of
++      BeamDone r -> r
++      BeamYield _ next -> finish used (next used)
++    schedule usedA usedB threshold turn a b finalA finalB
++      | usedA + usedB >= total =
++          let ra = maybe (snapshot usedA a) id finalA
++              rb = maybe (snapshot usedB b) id finalB
++              joined = merge ra rb
++          in joined {beamStop = if beamStop ra == BeamSolved || beamStop rb == BeamSolved
++                then BeamSolved else BeamWorkLimit,
++              beamActions = if beamStop ra == BeamSolved then beamActions ra else beamActions rb}
++      | turn == 0 = case a of
++          BeamDone ra
++            | beamStop ra == BeamSolved -> merge (snapshot usedB b) ra
++            | otherwise -> case finalB of
++                Just rb -> merge ra rb
++                Nothing -> schedule (work ra) usedB (usedB + 4096) 1 a b (Just ra) finalB
++          BeamYield actual next
++            | actual >= threshold && finalB == Nothing ->
++                schedule actual usedB (usedB + 4096) 1 a b finalA finalB
++            | otherwise -> schedule actual usedB threshold 0
++                (next (actual + max 0 (total - actual - usedB))) b finalA finalB
++      | otherwise = case b of
++          BeamDone rb
++            | beamStop rb == BeamSolved -> merge (snapshot usedA a) rb
++            | otherwise -> case finalA of
++                Just ra -> merge ra rb
++                Nothing -> schedule usedA (work rb) (usedA + 4096) 0 a b finalA (Just rb)
++          BeamYield actual next
++            | actual >= threshold && finalA == Nothing ->
++                schedule usedA actual (usedA + 4096) 0 a b finalA finalB
++            | otherwise -> schedule usedA actual threshold 1 a
++                (next (actual + max 0 (total - usedA - actual))) finalA finalB
