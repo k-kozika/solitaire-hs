@@ -9,6 +9,7 @@ import Solitaire.Solver
 import qualified Solitaire.Wasm as Wasm
 import System.Exit (die)
 import qualified SolverSpec
+import qualified StrategySpec
 
 main :: IO ()
 main = do
@@ -27,6 +28,7 @@ main = do
   solveInitialDeal
   solverSessions
   SolverSpec.tests
+  StrategySpec.tests
   wasmSessions
   wasmApi
   putStrLn "All solitaire checks passed."
