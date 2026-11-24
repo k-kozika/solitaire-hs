@@ -1,6 +1,6 @@
 module BeamSpec (tests) where
 
-import Control.Monad (foldM, unless)
+import Control.Monad (foldM, forM_, unless)
 import qualified Solitaire.Solver.Rules as Rules
 import qualified Solitaire.Solver.Strategies as Strategies
 import qualified Data.Map.Strict as Map
@@ -50,9 +50,31 @@ tests = do
     beamBranchExpansions result + beamClosureScans result <= beamWorkLimit defaultBeamLimits
   check "Macro paths replace a longer arrival at the same state" $
     beamShorterReplacements result > 0
+  slicedSearches
 
 check :: String -> Bool -> IO ()
 check label ok = unless ok (die ("FAILED: " ++ label))
+
+slicedSearches :: IO ()
+slicedSearches = do
+  initial <- either die pure (newGame spider 542614340635066467)
+  forM_ [RankedBeam, QualityDiverseBeam, DiverseBeam] $ \policy -> do
+    let limits = BeamLimits 3000 8 30
+        expected = searchBeamWith policy limits spider initial
+        start = newBeamSearchWith policy limits spider initial
+        loop previous (budget : rest) search = case advanceBeamSearch budget search of
+          (BeamFinished result, _) -> pure result
+          (BeamSearching used, next) -> do
+            check "A beam slice never exceeds its additional work allowance" $
+              used >= previous && used - previous <= max 0 budget
+            loop used rest next
+        loop _ [] _ = die "Missing beam slice budgets"
+    check "Zero work preserves a fresh beam continuation" $
+      fst (advanceBeamSearch 0 start) == BeamSearching 0
+    actual <- loop 0 (cycle [0, 1, 3, 17, 32]) start
+    check "Sliced closure, layers and recovery reproduce the complete beam trace" (actual == expected)
+    check "Advancing a beam snapshot does not change the original reference" $
+      fst (advanceBeamSearch 0 start) == BeamSearching 0
 
 -- Key bytes also drive tie-breaking, so preserve the format as well as equality.
 keyEncoding :: IO ()

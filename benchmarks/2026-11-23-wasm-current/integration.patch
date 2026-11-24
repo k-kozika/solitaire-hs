@@ -1,0 +1,867 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 08b5727..9fa4b34 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,6 +2,10 @@
+ 
+ ## 0.1.0.0 -- Unreleased
+ 
++* Connect the Wasm API and browser worker to the current quality-diverse beam
++  kernel, with exact resumable slices, bounded Undo roots and verified suffix reuse.
++  Report pruned or budget-limited searches as undetermined.
++
+ * Share compiled automatic-rule plans between beam branching and closure, using
+   the same automatic-rule implementation as ordinary gameplay.
+ * Make quality diversity with cached node features the default beam policy;
+diff --git a/README.md b/README.md
+index 31c1169..9a623b8 100644
+--- a/README.md
++++ b/README.md
+@@ -36,6 +36,8 @@ work budget. It can be selected for any game with `solitaire-solve -- --beam`.
+ The default beam policy combines quality diversity with shared automatic-rule
+ plans and cached features. Use `--beam-ranked` for the original score ordering
+ or `--beam-diverse` to also explore pre-closure alternatives.
++The Wasm API and browser's analysis worker use this current default beam policy
++for all six games, with resumable work slices and retained Undo positions.
+ 
+ ## Docs
+ 
+diff --git a/docs/solver-beam.md b/docs/solver-beam.md
+index d0d10af..2181de7 100644
+--- a/docs/solver-beam.md
++++ b/docs/solver-beam.md
+@@ -14,6 +14,23 @@ result = searchBeam defaultBeamLimits definition board
+ `Solitaire.Solver.Beam` also exposes this interface directly. The previous
+ `Solitaire.Solver.Spider` and its dedicated executable have been replaced.
+ 
++The Wasm facade and browser worker use this same default policy and kernel.
++Native callers can also advance an immutable suspended beam search:
++
++```haskell
++search = newBeamSearch defaultBeamLimits definition board
++(progress, next) = advanceBeamSearch 32 search
++```
++
++Keep `next` for the next slice. `BeamSearching n` reports cumulative work;
++`BeamFinished result` contains the ordinary `BeamResult`. Each call spends at
++most its additional work allowance, including closure scans. Partial closures
++and layers remain suspended, so any slicing preserves the cold search's complete
++result and counters. The original search remains unchanged. Negative allowances
++behave as zero. A zero-work call can observe a result without additional search.
++The [Wasm session adapter](wasm-api.md#solver-references) adds bounded Undo roots
++and replay-verified winning suffixes, and maps heuristic stops to `LimitReached`.
++
+ ## Compiling rule data
+ 
+ The private `Solitaire.Solver.Rules` module compiles one search plan from the
+diff --git a/docs/solver.md b/docs/solver.md
+index efceb00..c6124c6 100644
+--- a/docs/solver.md
++++ b/docs/solver.md
+@@ -118,7 +118,7 @@ solveAndReplay = do
+ 
+ The returned list is in execution order and contains explicit player actions only. Automatic reveals and collections happen when each action is replayed through the engine.
+ 
+-In JavaScript, search is synchronous after module initialization. Use a Web Worker for interactive browser use; see the [Wasm API](wasm-api.md#solver-results).
++The APIs on this page describe the native best-first solver. The [Wasm facade](wasm-api.md#solver-results) and browser worker use the current [beam search](solver-beam.md) instead, with different work accounting and inconclusive stopping semantics.
+ 
+ ## Resumable sessions
+ 
+diff --git a/docs/wasm-api.md b/docs/wasm-api.md
+index 0e79ec1..367216d 100644
+--- a/docs/wasm-api.md
++++ b/docs/wasm-api.md
+@@ -135,7 +135,9 @@ type SearchResult =
+   | { $tag: 'LimitReached' }
+ ```
+ 
+-The `Solved.contents` array is already in execution order. Replay it with `applyAction` and the same game ID. `LimitReached` means the expansion budget was consumed, not that the game is unwinnable. See [solver semantics](solver.md) for budget accounting and search limitations.
++The Wasm facade uses the current [quality-diverse beam search](solver-beam.md), including shared automatic-rule plans and cached features, for every game. The `Solved.contents` array is already in execution order. Replay it with `applyAction` and the same game ID. `LimitReached` means the search stopped without establishing solvability: its work/depth limit or heuristic pruning may have removed a winning path. This beam facade never returns `Exhausted`; that constructor remains in the shared result type for native exhaustive searches.
++
++One work unit is a full branch enumeration or one greedy closure scan, including a scan that finds no join. `solve` uses its supplied work allowance, width 64 per stock phase and depth 500. It uses the same kernel as the resumable API below.
+ 
+ `solve` blocks the calling thread until it returns. For a browser UI, initialize the module and perform search in a Web Worker. The frontend's [analysis worker](../web/src/analysis.worker.ts) and [client](../web/src/analysis.ts) implement this: requests carry the deal ID, game ID, board, and board revision. The worker advances a retained solver in small slices; position changes stop the loop while preserving its state, and stale replies are ignored. New deals release the old handle. A five-second silence watchdog terminates an unresponsive worker. See [browser gameplay](web-wasm.md#playing-in-the-browser) for the UI behavior and default search limits.
+ 
+@@ -147,8 +149,8 @@ The generated `solitaire.d.ts` is the precise declaration of the built artifact.
+ 
+ ## Solver references
+ 
+-`createSolver` creates a session with the common default `SolverLimits` (8 starting
+-boards, 100,000 entries). `Solver` and `SolverStep` are opaque references owned by
++`createSolver` creates a session using `defaultBeamLimits` (500,000 total work
++units per starting board, width 64 per stock phase, depth 500). `Solver` and `SolverStep` are opaque references owned by
+ the JavaScript caller. Bindgen retains their Haskell values inside Wasm without
+ serializing the search state. There is no application registry or IO in this
+ facade. The session's definition stays fixed; `selectSolverBoard` takes no game ID.
+@@ -174,18 +176,27 @@ try {
+ }
+ ```
+ 
+-Progress is `{ $tag: 'Searching', contents: expanded }`,
+-`{ $tag: 'Finished', contents: [result, expanded] }`, or
+-`{ $tag: 'RetentionLimit', contents: expanded }`. A finished result contains only
+-`Solved` or `Exhausted`; `RetentionLimit` remains undetermined. Counts are cumulative
+-per selected starting board and include main search and solution shortening.
+-Shortening keeps returning `Searching` until it finishes; a retention stop during
+-shortening returns the valid incumbent as `Finished (Solved ...)`. The one-shot
+-`solve` instead returns its best candidate when its budget ends during shortening.
++Progress is `{ $tag: 'Searching', contents: work }` or
++`{ $tag: 'Finished', contents: [result, work] }`. A finished result contains
++`Solved` or `LimitReached`. The shared type also includes `RetentionLimit`, which
++this facade does not emit. Counts are cumulative per selected starting board.
++`advanceSolver` spends at most its supplied additional work allowance, clamped
++at zero. It retains partial closures and layers; splitting work does not restart
++search or change its order, counters, or final path. There is no separate path
++shortening phase. A zero-work call can observe an already-won or cached result.
+ `advanceSolver` completes the slice before returning
+ its `SolverStep`. It wraps the pure solver's `(SearchProgress, Solver)` pair because
+ bindgen supports opaque references only as direct function arguments and results.
+ 
++The session retains up to eight starting boards. It also bounds the sum of work
++consumed by retained pending searches to 500,000, evicting whole inactive searches
++oldest first. These are logical retention limits, not byte limits. Completed
++searches release their continuation. Returning to a retained board resumes it;
++an evicted board starts afresh. Up to 4,096 exact-board winning suffixes are shared
++after replay validation, with oldest proofs evicted first. These proofs let a
++position on a known winning path finish without further search. Pruned searches
++never create negative proofs. New deals should dispose the previous session.
++
+ Calls borrow their input references and return independently owned references;
+ they do not mutate the input state. `stepSolver` remains usable after its step is
+ disposed. Dispose replaced solver references, each temporary step, and the current
+diff --git a/docs/web-wasm.md b/docs/web-wasm.md
+index 257bfbc..b43e18c 100644
+--- a/docs/web-wasm.md
++++ b/docs/web-wasm.md
+@@ -12,7 +12,7 @@ The timer measures elapsed time from dealing until victory, including time in ot
+ 
+ **Undo** (Ctrl+Z / Cmd+Z) restores the position before the last move or stock action, including automatic reveals, collected runs, and stock recycling. Undo is repeatable back to the initial deal and reduces the move count; elapsed time is not rewound. Analysis resumes from the retained search for the restored position and its old hint is cleared. Undoing the last move of a won game resumes play and the timer. A new deal clears the undo history. Shortcuts leave text editing in the settings dialog alone.
+ 
+-The background solver runs in a separate Web Worker after each board change. Its states are **Analyzing**, **Winning path found**, **No winning path**, and **Unable to determine**. Only an exhaustive search establishes that there is no winning path. Search continues automatically in small slices: initially 32 expansions, then 1–128 expansions adjusted toward 10 ms per slice. Each slice yields to the worker event loop with `setTimeout`. Only the displayed board is searched. After finding a candidate, analysis stays active while the common solver shortens the path within the same expansion budget (at most 512 additional expansions). Hints become available after shortening finishes. Sessions retain up to 8 starting boards and 100,000 entries by default, using the common Haskell `SolverLimits`. A retention stop before a winning candidate is found displays “Retention limit reached; the result is undetermined.” Worker initialization has a 15-second deadline; during search, progress resets a five-second silence watchdog. Only an unresponsive or failed worker is terminated. Gameplay remains available after an analysis error.
++The background solver runs the current quality-diverse beam search in a separate Web Worker after each board change, using the same policy and limits for all six games. It displays **Analyzing**, **Winning path found**, or **Unable to determine**. Beam pruning cannot establish that no winning path exists. Search continues automatically in small slices: initially 32 work units, then 1–4,096 units adjusted toward 10 ms per slice. A unit is a branch enumeration or closure scan. Each slice yields to the worker event loop with `setTimeout`; partial layers and closures resume exactly. Only the displayed board is searched. Each root has a total allowance of 500,000 work units, width 64 per stock phase and depth 500. Hints become available as soon as a winning path is found. Sessions retain up to eight roots with a combined pending-work allowance of 500,000 and up to 4,096 verified winning suffixes; inactive roots are evicted whole. See [solver references](wasm-api.md#solver-references) for retention details. Worker initialization has a 15-second deadline; during search, progress resets a five-second silence watchdog. Only an unresponsive or failed worker is terminated. Gameplay remains available after an analysis error.
+ 
+ **Hint** highlights the first action of a discovered winning path without making the move. Analysis includes the identities of face-down cards. Changing the board stops its loop and invalidates its hint while retaining its search state. Ordinary moves and Undo reuse the worker and session; a new deal releases the previous handle. Deal identifiers and board revisions prevent old worker responses from updating the displayed position.
+ 
+@@ -149,7 +149,7 @@ bun run build
+ bun run test
+ ```
+ 
+-`build` regenerates Wasm, checks TypeScript, and bundles the application and module worker. `test` checks seed parsing, legal selections, session accounting, worker cancellation and stale-result handling, reference disposal, card motion, and board layout. It also exercises all games through the generated Wasm facade, replays the winning path for Klondike seed 7, and checks opaque solver references and exception handling, so run the build before testing.
++`build` regenerates Wasm, checks TypeScript, and bundles the application and module worker. `test` checks seed parsing, legal selections, session accounting, worker cancellation and stale-result handling, reference disposal, card motion, and board layout. It also exercises all games through the generated Wasm facade, replays winning paths, and checks opaque solver references and exception handling, so run the build before testing. The real Wasm worker runner is compared against frozen native beam traces on two held-out seeds per game, including exact action hashes and cumulative work counts.
+ 
+ ## Troubleshooting
+ 
+diff --git a/internal/Solitaire/Solver/Internal.hs b/internal/Solitaire/Solver/Internal.hs
+index 2088111..c4bfcec 100644
+--- a/internal/Solitaire/Solver/Internal.hs
++++ b/internal/Solitaire/Solver/Internal.hs
+@@ -11,7 +11,8 @@ data SearchResult = Solved [Action] | Exhausted | LimitReached
+   deriving (Eq, Show)
+ 
+ -- Counts are cumulative expansions of the selected starting board.
+--- Finished never contains LimitReached: running out of budget is inconclusive.
++-- Best-first advance never returns Finished LimitReached. The Wasm beam
++-- adapter uses it for bounded heuristic stops, which remain inconclusive.
+ data SearchProgress = Searching Int | Finished SearchResult Int | RetentionLimit Int
+   deriving (Eq, Show)
+ 
+diff --git a/solitire-hs.cabal b/solitire-hs.cabal
+index eec580d..257b03d 100644
+--- a/solitire-hs.cabal
++++ b/solitire-hs.cabal
+@@ -43,7 +43,7 @@ library
+         Solitaire.Solver.Strategies
+         Solitaire.Solver.Beam
+         Solitaire.Wasm
+-    other-modules:    Solitaire.Solver.Internal Solitaire.Solver.Rules
++    other-modules:    Solitaire.Solver.Internal Solitaire.Solver.Rules Solitaire.Solver.BeamSession
+     build-depends:
+         bytestring >=0.11 && <0.13,
+         containers >=0.6 && <0.9
+diff --git a/src/Solitaire/Solver.hs b/src/Solitaire/Solver.hs
+index b6f07fe..5a3d146 100644
+--- a/src/Solitaire/Solver.hs
++++ b/src/Solitaire/Solver.hs
+@@ -4,6 +4,7 @@ module Solitaire.Solver
+   , newSolver, selectBoard, advance, solve
+   , BeamLimits(..), defaultBeamLimits, BeamPolicy(..), BeamStop(..), BeamResult(..)
+   , searchBeam, searchBeamWith
++  , BeamSearch, BeamProgress(..), newBeamSearch, newBeamSearchWith, advanceBeamSearch
+   ) where
+ 
+ import Solitaire.Solver.Internal
+diff --git a/src/Solitaire/Solver/Beam.hs b/src/Solitaire/Solver/Beam.hs
+index f4d77d2..3677ba2 100644
+--- a/src/Solitaire/Solver/Beam.hs
++++ b/src/Solitaire/Solver/Beam.hs
+@@ -3,6 +3,7 @@
+ -- from the definition; pruning sacrifices completeness and shortest paths.
+ module Solitaire.Solver.Beam
+   ( BeamLimits(..), defaultBeamLimits, BeamPolicy(..), BeamStop(..), BeamResult(..)
++  , BeamSearch, BeamProgress(..), newBeamSearch, newBeamSearchWith, advanceBeamSearch
+   , searchBeam, searchBeamWith
+   ) where
+ 
+@@ -68,18 +69,58 @@ boundRecovery = keep 32 4096
+       | reserveCost frame <= room = frame : keep (slots - 1) (room - reserveCost frame) rest
+       | otherwise = keep slots room rest
+ 
+--- Closure is a heuristic inferred from CollectRun sequences. It spends a
+--- scan even when no join is available; the work allowance also bounds cycles
+--- in definitions whose automatic rules are not monotonic.
+-closeRuns :: SearchRules -> Int -> Board -> [Action] -> (Board, [Action], Int, Int, Bool)
++-- A work boundary suspends before a branch enumeration or closure scan.
++-- Continuations retain partial closures and layers, so slices never restart work.
++data Work a = Done a | Spend (Work a)
++
++instance Functor Work where
++  fmap f (Done value) = Done (f value)
++  fmap f (Spend next) = Spend (fmap f next)
++
++instance Applicative Work where
++  pure = Done
++  Done f <*> value = fmap f value
++  Spend next <*> value = Spend (next <*> value)
++
++instance Monad Work where
++  Done value >>= next = next value
++  Spend work >>= next = Spend (work >>= next)
++
++-- | An immutable suspended search. Use the returned state after each slice.
++data BeamSearch = BeamSearch !Int (Work BeamResult)
++
++data BeamProgress = BeamSearching !Int | BeamFinished !BeamResult
++  deriving (Eq, Show)
++
++newBeamSearch :: BeamLimits -> Definition -> Board -> BeamSearch
++newBeamSearch = newBeamSearchWith QualityDiverseBeam
++
++newBeamSearchWith :: BeamPolicy -> BeamLimits -> Definition -> Board -> BeamSearch
++newBeamSearchWith policy limits def board = BeamSearch 0 (searchWork policy limits def board)
++
++-- | Spend at most the supplied additional work units. Zero work can still
++-- observe an already-won root or a result reached by the previous slice.
++advanceBeamSearch :: Int -> BeamSearch -> (BeamProgress, BeamSearch)
++advanceBeamSearch allowance (BeamSearch used work) = go (max 0 allowance) used work
++  where
++    go remaining !spent task = case task of
++      Done result -> (BeamFinished result, BeamSearch spent task)
++      Spend next
++        | remaining == 0 -> (BeamSearching spent, BeamSearch spent task)
++        | otherwise -> go (remaining - 1) (spent + 1) next
++
++-- Closure is a heuristic, not an automatic game rule. Even a no-op scan spends
++-- work. A slice may stop between scans without losing its board or action path.
++closeRuns :: SearchRules -> Int -> Board -> [Action] -> Work (Board, [Action], Int, Int, Bool)
+ closeRuns rules allowance = go (max 0 allowance) 0 0
+   where
+     go remaining !scans !moves board path
+-      | won (ruleDefinition rules) board = (board, path, scans, moves, True)
+-      | remaining == 0 = (board, path, scans, moves, False)
+-      | otherwise = case List.sortOn (\(priority, _, _) -> negate priority) (ruleJoins rules board) of
+-          [] -> (board, path, scans + 1, moves, True)
+-          (_, action, next) : _ -> go (remaining - 1) (scans + 1) (moves + 1) next (action : path)
++      | won (ruleDefinition rules) board = pure (board, path, scans, moves, True)
++      | remaining == 0 = pure (board, path, scans, moves, False)
++      | otherwise = Spend $
++          case List.sortOn (\(priority, _, _) -> negate priority) (ruleJoins rules board) of
++            [] -> pure (board, path, scans + 1, moves, True)
++            (_, action, next) : _ -> go (remaining - 1) (scans + 1) (moves + 1) next (action : path)
+ 
+ node :: SearchRules -> Board -> [Action] -> Int -> Node
+ node rules board path steps = preparedNode rules (ruleKey rules board)
+@@ -100,15 +141,22 @@ searchBeam :: BeamLimits -> Definition -> Board -> BeamResult
+ searchBeam = searchBeamWith QualityDiverseBeam
+ 
+ searchBeamWith :: BeamPolicy -> BeamLimits -> Definition -> Board -> BeamResult
+-searchBeamWith policy limits def initial =
+-  let (board, path, scans, moves, closed) = closeRuns rules budget initial []
+-      root@(Node _ _ _ key _ collected _ _ _) = node rules board path moves
++searchBeamWith policy limits def initial = finish (newBeamSearchWith policy limits def initial)
++  where
++    finish search = case advanceBeamSearch maxBound search of
++      (BeamFinished result, _) -> result
++      (_, next) -> finish next
++
++searchWork :: BeamPolicy -> BeamLimits -> Definition -> Board -> Work BeamResult
++searchWork policy limits def initial = do
++  (board, path, scans, moves, closed) <- closeRuns rules budget initial []
++  let root@(Node _ _ _ key _ collected _ _ _) = node rules board path moves
+       roots = root : [node rules initial [] 0 | policy == DiverseBeam, moves > 0,
+         ruleKey rules initial /= key]
+       counts = Counts 0 scans moves 0 (length roots) (length roots) collected 0 0 0 0 (length roots - 1)
+-  in if won def board then finish BeamSolved (Just (reverse path)) counts
+-     else if not closed then finish BeamWorkLimit Nothing counts
+-     else layers 0 0 counts (addKeys Map.empty roots) roots []
++  if won def board then finish BeamSolved (Just (reverse path)) counts
++  else if not closed then finish BeamWorkLimit Nothing counts
++  else layers 0 0 counts (addKeys Map.empty roots) roots []
+   where
+     rules = compileRules def initial
+     transitionPlan = ruleTransitionPlan rules
+@@ -116,12 +164,12 @@ searchBeamWith policy limits def initial =
+     width = max 1 (beamWidth limits)
+     depthLimit = max 0 (beamDepthLimit limits)
+     spent counts = cBranches counts + cScans counts
+-    finish why actions counts = BeamResult why actions
++    finish why actions counts = pure (BeamResult why actions
+       (cBranches counts) (cScans counts) (cMoves counts) (cGenerated counts)
+       (cFrontier counts) (cVisited counts) (cProgress counts)
+       (cRecoveries counts) (cRecovered counts) (cReserve counts)
+       (cShorter counts)
+-      (cAlternatives counts)
++      (cAlternatives counts))
+ 
+     addKeys = List.foldl' (\seen (Node _ _ _ key _ _ _ _ steps) -> Map.insertWith min key steps seen)
+     offer counts seen candidates board actions arrival =
+@@ -188,7 +236,7 @@ searchBeamWith policy limits def initial =
+       | spent counts >= budget = finish BeamWorkLimit Nothing counts
+       | maybe False (< steps) (Map.lookup key seen) =
+           expandLayer depth deviations counts seen rest candidates frames
+-      | otherwise =
++      | otherwise = Spend $
+           let edges = plannedTransitions transitionPlan board
+               updated = counts {cBranches = cBranches counts + 1,
+                 cGenerated = cGenerated counts + length edges}
+@@ -196,13 +244,13 @@ searchBeamWith policy limits def initial =
+ 
+     successors depth deviations counts seen rest candidates _ _ [] frames =
+       expandLayer depth deviations counts seen rest candidates frames
+-    successors depth deviations counts seen rest candidates path steps ((action, raw) : edges) frames =
+-      let (board, actions, addedScans, addedMoves, closed) =
+-            closeRuns rules (budget - spent counts) raw (action : path)
+-          collected = goalProgress def board
++    successors depth deviations counts seen rest candidates path steps ((action, raw) : edges) frames = do
++      (board, actions, addedScans, addedMoves, closed) <-
++        closeRuns rules (budget - spent counts) raw (action : path)
++      let collected = goalProgress def board
+           updated = counts {cScans = cScans counts + addedScans,
+             cMoves = cMoves counts + addedMoves, cProgress = max (cProgress counts) collected}
+-      in if won def board then finish BeamSolved (Just (reverse actions)) updated
++      if won def board then finish BeamSolved (Just (reverse actions)) updated
+          else if not closed then finish BeamWorkLimit Nothing updated
+          else let (pending, counted, _) = offer updated seen candidates board actions (steps + 1 + addedMoves)
+                   (alternatives, counted', accepted) =
+diff --git a/src/Solitaire/Wasm.hs b/src/Solitaire/Wasm.hs
+index 08f8b7b..593356e 100644
+--- a/src/Solitaire/Wasm.hs
++++ b/src/Solitaire/Wasm.hs
+@@ -14,8 +14,9 @@ import Solitaire.Engine
+   )
+ import qualified Solitaire.Engine as Engine
+ import qualified Solitaire.Games as Games
+-import Solitaire.Solver (SearchResult(..), SearchProgress(..), Solver)
+-import qualified Solitaire.Solver as Solver
++import Solitaire.Solver (SearchResult(..), SearchProgress(..))
++import Solitaire.Solver.BeamSession (Solver)
++import qualified Solitaire.Solver.BeamSession as Solver
+ 
+ -- | Stable game IDs and their display names; rules stay on the Haskell side.
+ games :: [(String, String)]
+@@ -64,7 +65,7 @@ data SolverStep = SolverStep !SearchProgress !Solver
+ createSolver :: String -> Board -> Solver
+ createSolver name board = case definition name of
+   Left err -> error err
+-  Right def -> Solver.newSolver Solver.defaultSolverLimits def board
++  Right def -> Solver.newSolver def board
+ 
+ selectSolverBoard :: Board -> Solver -> Solver
+ selectSolverBoard = Solver.selectBoard
+diff --git a/test/BeamSpec.hs b/test/BeamSpec.hs
+index fdcb58f..777adda 100644
+--- a/test/BeamSpec.hs
++++ b/test/BeamSpec.hs
+@@ -1,6 +1,6 @@
+ module BeamSpec (tests) where
+ 
+-import Control.Monad (foldM, unless)
++import Control.Monad (foldM, forM_, unless)
+ import qualified Solitaire.Solver.Rules as Rules
+ import qualified Solitaire.Solver.Strategies as Strategies
+ import qualified Data.Map.Strict as Map
+@@ -50,10 +50,32 @@ tests = do
+     beamBranchExpansions result + beamClosureScans result <= beamWorkLimit defaultBeamLimits
+   check "Macro paths replace a longer arrival at the same state" $
+     beamShorterReplacements result > 0
++  slicedSearches
+ 
+ check :: String -> Bool -> IO ()
+ check label ok = unless ok (die ("FAILED: " ++ label))
+ 
++slicedSearches :: IO ()
++slicedSearches = do
++  initial <- either die pure (newGame spider 542614340635066467)
++  forM_ [RankedBeam, QualityDiverseBeam, DiverseBeam] $ \policy -> do
++    let limits = BeamLimits 3000 8 30
++        expected = searchBeamWith policy limits spider initial
++        start = newBeamSearchWith policy limits spider initial
++        loop previous (budget : rest) search = case advanceBeamSearch budget search of
++          (BeamFinished result, _) -> pure result
++          (BeamSearching used, next) -> do
++            check "A beam slice never exceeds its additional work allowance" $
++              used >= previous && used - previous <= max 0 budget
++            loop used rest next
++        loop _ [] _ = die "Missing beam slice budgets"
++    check "Zero work preserves a fresh beam continuation" $
++      fst (advanceBeamSearch 0 start) == BeamSearching 0
++    actual <- loop 0 (cycle [0, 1, 3, 17, 32]) start
++    check "Sliced closure, layers and recovery reproduce the complete beam trace" (actual == expected)
++    check "Advancing a beam snapshot does not change the original reference" $
++      fst (advanceBeamSearch 0 start) == BeamSearching 0
++
+ -- Key bytes also drive tie-breaking, so preserve the format as well as equality.
+ keyEncoding :: IO ()
+ keyEncoding = do
+diff --git a/web/package.json b/web/package.json
+index 217e2de..ac277ea 100644
+--- a/web/package.json
++++ b/web/package.json
+@@ -7,7 +7,7 @@
+     "wasm": "bash ../scripts/build-wasm.sh",
+     "dev": "bun run wasm && vite",
+     "build": "bun run wasm && tsc -b && vite build",
+-    "test": "bun test ./test/game.test.ts ./test/analysis.test.ts ./test/card-motion.test.ts ./test/board-layout.test.ts ./test/wasm.test.ts",
++    "test": "bun test ./test/game.test.ts ./test/analysis.test.ts ./test/card-motion.test.ts ./test/board-layout.test.ts ./test/wasm.test.ts ./test/beam-worker.test.ts",
+     "preview": "vite preview"
+   },
+   "dependencies": {
+diff --git a/web/src/analysis-runner.ts b/web/src/analysis-runner.ts
+index 1a2d36d..c3be331 100644
+--- a/web/src/analysis-runner.ts
++++ b/web/src/analysis-runner.ts
+@@ -72,7 +72,7 @@ export class AnalysisRunner {
+       const elapsed = Math.max(0.1, this.now() - start);
+       this.post({ type: "progress", dealId: request.dealId, revision: request.revision, progress });
+       if (progress.$tag !== "Searching") { this.active = null; return; }
+-      this.budget = Math.max(1, Math.min(128, Math.round(this.budget * 10 / elapsed)));
++      this.budget = Math.max(1, Math.min(4096, Math.round(this.budget * 10 / elapsed)));
+       this.timer = this.schedule(() => this.tick());
+     } catch (error) { this.error(request, error); }
+   }
+diff --git a/web/src/game.ts b/web/src/game.ts
+index f10e015..e9b878d 100644
+--- a/web/src/game.ts
++++ b/web/src/game.ts
+@@ -228,6 +228,6 @@ export function classifyResult(result: SearchResult): Analysis {
+     case "Exhausted":
+       return { status: "impossible" };
+     case "LimitReached":
+-      return { status: "unknown", reason: "Search budget reached." };
++      return { status: "unknown", reason: "Search stopped; solvability remains undetermined." };
+   }
+ }
+diff --git a/web/test/analysis.test.ts b/web/test/analysis.test.ts
+index 20bb2ca..78d5986 100644
+--- a/web/test/analysis.test.ts
++++ b/web/test/analysis.test.ts
+@@ -155,7 +155,7 @@ test("worker loop adapts slices, resumes selections, releases deals and stops on
+   expect(budgets.at(-1)).toBe(1);
+   duration = 0.01;
+   tick(); tick(); tick();
+-  expect(budgets.at(-1)).toBe(128);
++  expect(budgets.at(-1)).toBe(4096);
+   runner.receive({ type: "cancel", dealId: 0 });
+   expect(tasks.size).toBe(0);
+   expect(live.size).toBe(1);
+diff --git a/web/test/wasm.test.ts b/web/test/wasm.test.ts
+index a83f86d..b64d95f 100644
+--- a/web/test/wasm.test.ts
++++ b/web/test/wasm.test.ts
+@@ -85,9 +85,9 @@ test("all enumerated initial legal actions can be applied and undone", () => {
+   }
+ });
+ 
+-test("Klondike seed 7 has a legal winning hint path within the default budget", () => {
++test("the current beam solver produces a legal winning hint path", () => {
+   let session = createSession(engine, "klondike", "Klondike", 7n, 1);
+-  const result = unwrap(api.solve(3500, session.gameId, session.board));
++  const result = unwrap(api.solve(500000, session.gameId, session.board));
+ 
+   expect(result.$tag).toBe("Solved");
+   expect(result.contents.length).toBeGreaterThan(0);
+@@ -166,9 +166,9 @@ test("Wasm solver references preserve states, resume, reuse solution suffixes an
+     expect(progress.$tag).toBe("Searching");
+     first = select(initial, first);
+     expect(probe(first, 0)).toEqual({ $tag: "Searching", contents: 32 });
+-    [progress, first] = advance(first, 128);
+-    for (let i = 0; progress.$tag === "Searching" && i < 100; i++)
+-      [progress, first] = advance(first, 128);
++    [progress, first] = advance(first, 4096);
++    for (let i = 0; progress.$tag === "Searching" && i < 200; i++)
++      [progress, first] = advance(first, 4096);
+     expect(progress.$tag).toBe("Finished");
+     if (progress.$tag !== "Finished" || progress.contents[0].$tag !== "Solved")
+       throw new Error("Expected a cached solution");
+@@ -190,14 +190,14 @@ test("Wasm solver references preserve states, resume, reuse solution suffixes an
+   }
+ });
+ 
+-test("Wasm sessions finish shortening before reporting and share its expansion budget", () => {
++test("Wasm sessions preserve beam work across slices and never turn pruning into exhaustion", () => {
+   const card = (rank: api.Rank, suit: api.Suit) => api.Entry(api.Up, api.Card({ rank, suit }));
+   const board: Board = new Map([
+     [api.Pile(api.Tableau, 1), [card(api.Five, api.Hearts), card(api.Six, api.Clubs)]],
+     [api.Pile(api.Waste, 1), [card(api.Four, api.Spades)]],
+     [api.Pile(api.Stock, 1), []],
+   ]);
+-  const incumbent = unwrap(api.solve(2, "golf", board));
++  const incumbent = unwrap(api.solve(100, "golf", board));
+   expect(incumbent.$tag).toBe("Solved");
+   let solver = api.createSolver("golf", board);
+   const advance = (budget: number) => {
+@@ -211,14 +211,30 @@ test("Wasm sessions finish shortening before reporting and share its expansion b
+     } finally { step.dispose(); }
+   };
+   try {
+-    expect(advance(2)).toEqual(api.Searching(2));
+-    expect(advance(0)).toEqual(api.Searching(2));
+-    const finished = advance(1);
+-    expect(finished).toEqual(api.Finished(incumbent, 3));
++    expect(advance(1)).toEqual(api.Searching(1));
++    expect(advance(0)).toEqual(api.Searching(1));
++    const finished = advance(100);
++    expect(finished.$tag).toBe("Finished");
++    if (finished.$tag !== "Finished") throw new Error("Expected a completed beam search");
++    expect(finished.contents[0]).toEqual(incumbent);
+     expect(advance(0)).toEqual(finished);
+     if (incumbent.$tag !== "Solved") throw new Error("Missing incumbent");
+     let end = board;
+     for (const action of incumbent.contents) end = engine.applyAction("golf", end, action);
+     expect(engine.won("golf", end)).toBe(true);
+   } finally { solver.dispose(); }
++
++  const blocked: Board = new Map([
++    [api.Pile(api.Tableau, 1), [card(api.King, api.Hearts)]],
++    [api.Pile(api.Waste, 1), [card(api.Four, api.Spades)]],
++    [api.Pile(api.Stock, 1), []],
++  ]);
++  expect(unwrap(api.solve(100, "golf", blocked))).toEqual(api.LimitReached);
++  const stopped = api.createSolver("golf", blocked);
++  const step = api.advanceSolver(100, stopped);
++  try {
++    const progress = api.stepProgress(step);
++    expect(progress.$tag).toBe("Finished");
++    if (progress.$tag === "Finished") expect(progress.contents[0]).toEqual(api.LimitReached);
++  } finally { step.dispose(); stopped.dispose(); }
+ });
+--- /dev/null
++++ b/internal/Solitaire/Solver/BeamSession.hs
+@@ -0,0 +1,115 @@
++{-# LANGUAGE BangPatterns #-}
++-- | Bounded, immutable beam sessions for the Wasm worker. Roots have independent
++-- searches; only replay-verified winning suffixes are shared between roots.
++module Solitaire.Solver.BeamSession (Solver, newSolver, selectBoard, advance, solve) where
++
++import qualified Data.List as List
++import qualified Data.Map.Strict as Map
++import Solitaire.Engine
++import Solitaire.Solver.Beam
++import Solitaire.Solver.Internal (SearchProgress(..), SearchResult(..))
++
++data Search = Pending !Integer !Int BeamSearch | Complete !Integer !Int SearchResult
++data Proof = Proof !Int !Integer [Action]
++data Solver = Solver
++  { definition :: Definition, selected :: Board
++  , searches :: !(Map.Map Board Search)
++  , proofs :: !(Map.Map Board Proof), proofOrder :: !(Map.Map Integer Board)
++  , clock :: !Integer
++  }
++
++newSolver :: Definition -> Board -> Solver
++newSolver def board = selectBoard board (Solver def board Map.empty Map.empty Map.empty 0)
++
++age :: Search -> Integer
++age (Pending stamp _ _) = stamp
++age (Complete stamp _ _) = stamp
++
++work :: Search -> Int
++work (Pending _ used _) = used
++work (Complete _ used _) = used
++
++touch :: Integer -> Search -> Search
++touch stamp (Pending _ used search) = Pending stamp used search
++touch stamp (Complete _ used result) = Complete stamp used result
++
++selectBoard :: Board -> Solver -> Solver
++selectBoard board s = trim s {selected = board, clock = clock s + 1,
++  searches = Map.insert board entry (searches s)}
++  where
++    entry = case Map.lookup board (searches s) of
++      Just existing -> touch (clock s) existing
++      Nothing -> case Map.lookup board (proofs s) of
++        Just (Proof _ _ actions) -> Complete (clock s) 0 (Solved actions)
++        Nothing -> Pending (clock s) 0 (newBeamSearch defaultBeamLimits (definition s) board)
++
++-- A slice counts the same work as searchBeam, including no-op closure scans.
++-- Pruning or reaching the total beam allowance is terminal but inconclusive.
++advance :: Int -> Solver -> (SearchProgress, Solver)
++advance allowance s =
++  let active = searches s Map.! selected s
++      done result used current =
++        (Finished result used, trim current {clock = clock current + 1,
++          searches = Map.insert (selected s) (Complete (clock current) used result) (searches current)})
++  in case Map.lookup (selected s) (proofs s) of
++    Just (Proof _ _ actions) -> done (Solved actions) (work active) s
++    Nothing -> case active of
++      Complete _ used result -> done result used s
++      Pending _ _ search -> case advanceBeamSearch allowance search of
++        (BeamSearching used, next) ->
++          (Searching used, trim s {clock = clock s + 1,
++            searches = Map.insert (selected s) (Pending (clock s) used next) (searches s)})
++        (BeamFinished result, _) ->
++          let used = beamBranchExpansions result + beamClosureScans result
++          in case beamActions result of
++            Just actions -> done (Solved actions) used (saveSolution actions s)
++            Nothing -> done LimitReached used s
++
++solve :: Int -> Definition -> Board -> SearchResult
++solve allowance def board = case beamActions result of
++  Just actions -> Solved actions
++  Nothing -> LimitReached
++  where result = searchBeam (defaultBeamLimits {beamWorkLimit = max 0 allowance}) def board
++
++-- Keep eight roots, evicting whole inactive searches oldest first. A second
++-- bound limits cumulative work of retained pending roots to one full search.
++-- Completed roots release their continuation and all frontier/visited state.
++trim :: Solver -> Solver
++trim s
++  | Map.size (searches s) <= 8 && pendingWork <= beamWorkLimit defaultBeamLimits = s
++  | otherwise = case List.sortOn (age . snd)
++      (Map.toList (Map.delete (selected s) (searches s))) of
++        [] -> s
++        (board, _) : _ -> trim s {searches = Map.delete board (searches s)}
++  where
++    pendingWork = Map.foldl' (\total entry -> total + case entry of
++      Pending _ used _ -> used
++      Complete _ _ _ -> 0) (0 :: Int) (searches s)
++
++saveSolution :: [Action] -> Solver -> Solver
++saveSolution actions initial = go (selected initial) (length actions) actions initial
++  where
++    go board !remaining suffix !s =
++      let saved = saveProof board remaining suffix s in case suffix of
++        [] | won (definition s) board -> saved
++           | otherwise -> error "Beam solver returned a non-winning path"
++        action : rest -> case applyAction (definition s) board action of
++          Right next -> go next (remaining - 1) rest saved
++          Left _ -> error "Beam solver returned an invalid action"
++
++saveProof :: Board -> Int -> [Action] -> Solver -> Solver
++saveProof board remaining actions s = case Map.lookup board (proofs s) of
++  Just (Proof best _ _) | best <= remaining -> s
++  old -> trimProofs s {clock = clock s + 1,
++    proofs = Map.insert board (Proof remaining (clock s) actions) (proofs s),
++    proofOrder = Map.insert (clock s) board (case old of
++      Just (Proof _ stamp _) -> Map.delete stamp (proofOrder s)
++      Nothing -> proofOrder s)}
++
++trimProofs :: Solver -> Solver
++trimProofs s
++  | Map.size (proofs s) <= 4096 = s
++  | otherwise = case Map.minViewWithKey (proofOrder s) of
++      Nothing -> s
++      Just ((_, board), rest) -> trimProofs s
++        {proofs = Map.delete board (proofs s), proofOrder = rest}
+--- /dev/null
++++ b/web/test/beam-worker.test.ts
+@@ -0,0 +1,90 @@
++import { expect, test } from "bun:test";
++import { createHash } from "node:crypto";
++import { AnalysisRunner } from "../src/analysis-runner";
++import type { SearchMessage } from "../src/analysis";
++import * as api from "../src/generated/solitaire/solitaire.js";
++import reference from "./fixtures/beam-reference.json";
++
++function unwrap<T>(result: { Left: string } | { Right: T }): T {
++  if ("Left" in result) throw new Error(result.Left);
++  return result.Right;
++}
++
++function showAction(action: api.Action): string {
++  if (action.$tag === "Draw") return "Draw";
++  const [count, source, target] = action.contents;
++  const pile = (value: api.Pile) => `(Pile ${value.contents[0]} ${value.contents[1]})`;
++  return `Move ${count} ${pile(source)} ${pile(target)}`;
++}
++
++// Frozen before the Wasm integration: two held-out seeds per game, all using
++// the same policy/limits. Exercise the actual worker runner with the real Wasm
++// API and only replace its timer, keeping this deterministic in Bun.
++for (const sample of reference.cases) {
++  test(`Wasm worker matches native beam: ${sample.game} ${sample.seed}`, () => {
++    let pending: (() => void) | undefined;
++    let latest: SearchMessage | undefined;
++    let ticks = 0;
++    const runner = new AnalysisRunner(api, message => { latest = message; },
++      callback => { pending = callback; return 1 as ReturnType<typeof setTimeout>; },
++      () => { pending = undefined; }, () => 0);
++    let board = unwrap(api.newGame(sample.game, BigInt(sample.seed)));
++    try {
++      runner.receive({ type: "select", dealId: 1, revision: 0, gameId: sample.game, board });
++      while (pending) {
++        const next = pending;
++        pending = undefined;
++        next();
++        if (++ticks > 16000) throw new Error("Worker failed to finish within its work limit");
++      }
++      if (latest?.type !== "progress") throw new Error(JSON.stringify(latest));
++      expect(latest.progress.$tag).toBe("Finished");
++      if (latest.progress.$tag !== "Finished") throw new Error("Missing terminal result");
++      const [result, work] = latest.progress.contents;
++      expect(work).toBe(sample.work);
++      expect(result.$tag).toBe(sample.status);
++      if (result.$tag === "Solved") {
++        expect(result.contents).toHaveLength(sample.actions);
++        const shown = `[${result.contents.map(showAction).join(",")}]`;
++        expect(createHash("sha256").update(shown).digest("hex")).toBe(sample.solution_sha256!);
++        for (const action of result.contents) board = unwrap(api.applyAction(sample.game, board, action));
++        expect(unwrap(api.won(sample.game, board))).toBe(true);
++      }
++    } finally {
++      runner.receive({ type: "reset" });
++    }
++  }, 120000);
++}
++
++test("Wasm Undo roots resume while retained and restart after whole-root eviction", () => {
++  const boards = Array.from({ length: 9 }, (_, i) => unwrap(api.newGame("klondike", BigInt(100 + i))));
++  let solver = api.createSolver("klondike", boards[0]);
++  const probe = (value: api.Solver) => {
++    const step = api.advanceSolver(0, value);
++    try { return api.stepProgress(step); }
++    finally { step.dispose(); }
++  };
++  try {
++    const step = api.advanceSolver(32, solver);
++    try {
++      expect(api.stepProgress(step)).toEqual(api.Searching(32));
++      const next = api.stepSolver(step);
++      solver.dispose();
++      solver = next;
++    } finally { step.dispose(); }
++    for (const board of boards.slice(1, 8)) {
++      const next = api.selectSolverBoard(board, solver);
++      solver.dispose();
++      solver = next;
++    }
++    const retained = api.selectSolverBoard(boards[0], solver);
++    try { expect(probe(retained)).toEqual(api.Searching(32)); }
++    finally { retained.dispose(); }
++    const ninth = api.selectSolverBoard(boards[8], solver);
++    solver.dispose();
++    solver = ninth;
++    const evicted = api.selectSolverBoard(boards[0], solver);
++    try { expect(probe(evicted)).toEqual(api.Searching(0)); }
++    finally { evicted.dispose(); }
++  } finally { solver.dispose(); }
++});
+--- /dev/null
++++ b/web/test/fixtures/beam-reference.json
+@@ -0,0 +1,107 @@
++{
++  "reference": "benchmarks/2026-11-23-followup-study/holdout/results.jsonl",
++  "reference_sha256": "703c5d6117ed0b1156ebc786b7c80bc580e5322ecc3e263540a72087a28685b6",
++  "limits": {
++    "work": 500000,
++    "width_per_phase": 64,
++    "depth": 500
++  },
++  "cases": [
++    {
++      "game": "freecell",
++      "seed": "12842600870873977522",
++      "status": "Solved",
++      "work": 131590,
++      "actions": 81,
++      "solution_sha256": "9e9e054ec4426272d5960274f44764b92d00919781430e36fce082d1112a0717"
++    },
++    {
++      "game": "freecell",
++      "seed": "16010592178161510138",
++      "status": "Solved",
++      "work": 228194,
++      "actions": 118,
++      "solution_sha256": "8c615888a0c8f8b4f76978ecd652e92894028e52347f91fbc35ff28afd97c952"
++    },
++    {
++      "game": "golf",
++      "seed": "12842600870873977522",
++      "status": "LimitReached",
++      "work": 106886,
++      "actions": null,
++      "solution_sha256": null
++    },
++    {
++      "game": "golf",
++      "seed": "16010592178161510138",
++      "status": "LimitReached",
++      "work": 200699,
++      "actions": null,
++      "solution_sha256": null
++    },
++    {
++      "game": "grandfathers-clock",
++      "seed": "12842600870873977522",
++      "status": "Solved",
++      "work": 38114,
++      "actions": 46,
++      "solution_sha256": "7ef3f7a9e2312a73ec8c0645fd1dbb92de243abc8ff41b697a6ba31727a2aa3c"
++    },
++    {
++      "game": "grandfathers-clock",
++      "seed": "16010592178161510138",
++      "status": "Solved",
++      "work": 39154,
++      "actions": 48,
++      "solution_sha256": "8bcc5a0a16eb38d6dc1b1eab07cdd819171fb4c17c041ca5657083137916e2a0"
++    },
++    {
++      "game": "klondike",
++      "seed": "12842600870873977522",
++      "status": "Solved",
++      "work": 70954,
++      "actions": 133,
++      "solution_sha256": "3f33da7b2f3e9954b1fe67c862773aaba0c3e613e96a7ec7275c235d97f72f63"
++    },
++    {
++      "game": "klondike",
++      "seed": "16010592178161510138",
++      "status": "LimitReached",
++      "work": 500000,
++      "actions": null,
++      "solution_sha256": null
++    },
++    {
++      "game": "spider",
++      "seed": "12842600870873977522",
++      "status": "LimitReached",
++      "work": 500000,
++      "actions": null,
++      "solution_sha256": null
++    },
++    {
++      "game": "spider",
++      "seed": "16010592178161510138",
++      "status": "Solved",
++      "work": 481308,
++      "actions": 145,
++      "solution_sha256": "272cfb8af737d09429f528e41c86b2a5b073796f0fc579be4e35ca8707cb4cd0"
++    },
++    {
++      "game": "yukon",
++      "seed": "12842600870873977522",
++      "status": "LimitReached",
++      "work": 160712,
++      "actions": null,
++      "solution_sha256": null
++    },
++    {
++      "game": "yukon",
++      "seed": "16010592178161510138",
++      "status": "Solved",
++      "work": 62774,
++      "actions": 85,
++      "solution_sha256": "60fb0038874fd4f02ae508854f0d5d44f2d76eb37fac7e645ba767d6e5f7baee"
++    }
++  ]
++}

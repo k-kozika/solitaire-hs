@@ -155,7 +155,7 @@ test("worker loop adapts slices, resumes selections, releases deals and stops on
   expect(budgets.at(-1)).toBe(1);
   duration = 0.01;
   tick(); tick(); tick();
-  expect(budgets.at(-1)).toBe(128);
+  expect(budgets.at(-1)).toBe(4096);
   runner.receive({ type: "cancel", dealId: 0 });
   expect(tasks.size).toBe(0);
   expect(live.size).toBe(1);

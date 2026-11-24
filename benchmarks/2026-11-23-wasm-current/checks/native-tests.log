@@ -1,0 +1,15 @@
+Build profile: -w ghc-9.10.3 -O2
+In order, the following will be built (use -v for more details):
+ - solitaire-hs-0.1.0.0 (test:solitaire-hs-test) (file internal/Solitaire/Solver/Internal.hs changed)
+Preprocessing test suite 'solitaire-hs-test' for solitaire-hs-0.1.0.0...
+Building test suite 'solitaire-hs-test' for solitaire-hs-0.1.0.0...
+[3 of 6] Compiling BeamSpec         ( test/BeamSpec.hs, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/t/solitaire-hs-test/opt/build/solitaire-hs-test/solitaire-hs-test-tmp/BeamSpec.o ) [Source file changed]
+[6 of 6] Compiling Main             ( test/Spec.hs, dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/t/solitaire-hs-test/opt/build/solitaire-hs-test/solitaire-hs-test-tmp/Main.o ) [Solitaire.Solver changed]
+[7 of 7] Linking dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/t/solitaire-hs-test/opt/build/solitaire-hs-test/solitaire-hs-test [Objects changed]
+Running 1 test suites...
+Test suite solitaire-hs-test: RUNNING...
+All solitaire checks passed.
+Test suite solitaire-hs-test: PASS
+Test suite logged to:
+/home/kozika/Workspace/solitaire-hs/./dist-newstyle/build/x86_64-linux/ghc-9.10.3/solitaire-hs-0.1.0.0/t/solitaire-hs-test/opt/test/solitaire-hs-0.1.0.0-solitaire-hs-test.log
+1 of 1 test suites (1 of 1 test cases) passed.

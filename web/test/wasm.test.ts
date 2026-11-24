@@ -85,9 +85,9 @@ test("all enumerated initial legal actions can be applied and undone", () => {
   }
 });
 
-test("Klondike seed 7 has a legal winning hint path within the default budget", () => {
+test("the current beam solver produces a legal winning hint path", () => {
   let session = createSession(engine, "klondike", "Klondike", 7n, 1);
-  const result = unwrap(api.solve(3500, session.gameId, session.board));
+  const result = unwrap(api.solve(500000, session.gameId, session.board));
 
   expect(result.$tag).toBe("Solved");
   expect(result.contents.length).toBeGreaterThan(0);
@@ -166,9 +166,9 @@ test("Wasm solver references preserve states, resume, reuse solution suffixes an
     expect(progress.$tag).toBe("Searching");
     first = select(initial, first);
     expect(probe(first, 0)).toEqual({ $tag: "Searching", contents: 32 });
-    [progress, first] = advance(first, 128);
-    for (let i = 0; progress.$tag === "Searching" && i < 100; i++)
-      [progress, first] = advance(first, 128);
+    [progress, first] = advance(first, 4096);
+    for (let i = 0; progress.$tag === "Searching" && i < 200; i++)
+      [progress, first] = advance(first, 4096);
     expect(progress.$tag).toBe("Finished");
     if (progress.$tag !== "Finished" || progress.contents[0].$tag !== "Solved")
       throw new Error("Expected a cached solution");
@@ -190,14 +190,14 @@ test("Wasm solver references preserve states, resume, reuse solution suffixes an
   }
 });
 
-test("Wasm sessions finish shortening before reporting and share its expansion budget", () => {
+test("Wasm sessions preserve beam work across slices and never turn pruning into exhaustion", () => {
   const card = (rank: api.Rank, suit: api.Suit) => api.Entry(api.Up, api.Card({ rank, suit }));
   const board: Board = new Map([
     [api.Pile(api.Tableau, 1), [card(api.Five, api.Hearts), card(api.Six, api.Clubs)]],
     [api.Pile(api.Waste, 1), [card(api.Four, api.Spades)]],
     [api.Pile(api.Stock, 1), []],
   ]);
-  const incumbent = unwrap(api.solve(2, "golf", board));
+  const incumbent = unwrap(api.solve(100, "golf", board));
   expect(incumbent.$tag).toBe("Solved");
   let solver = api.createSolver("golf", board);
   const advance = (budget: number) => {
@@ -211,14 +211,30 @@ test("Wasm sessions finish shortening before reporting and share its expansion b
     } finally { step.dispose(); }
   };
   try {
-    expect(advance(2)).toEqual(api.Searching(2));
-    expect(advance(0)).toEqual(api.Searching(2));
-    const finished = advance(1);
-    expect(finished).toEqual(api.Finished(incumbent, 3));
+    expect(advance(1)).toEqual(api.Searching(1));
+    expect(advance(0)).toEqual(api.Searching(1));
+    const finished = advance(100);
+    expect(finished.$tag).toBe("Finished");
+    if (finished.$tag !== "Finished") throw new Error("Expected a completed beam search");
+    expect(finished.contents[0]).toEqual(incumbent);
     expect(advance(0)).toEqual(finished);
     if (incumbent.$tag !== "Solved") throw new Error("Missing incumbent");
     let end = board;
     for (const action of incumbent.contents) end = engine.applyAction("golf", end, action);
     expect(engine.won("golf", end)).toBe(true);
   } finally { solver.dispose(); }
+
+  const blocked: Board = new Map([
+    [api.Pile(api.Tableau, 1), [card(api.King, api.Hearts)]],
+    [api.Pile(api.Waste, 1), [card(api.Four, api.Spades)]],
+    [api.Pile(api.Stock, 1), []],
+  ]);
+  expect(unwrap(api.solve(100, "golf", blocked))).toEqual(api.LimitReached);
+  const stopped = api.createSolver("golf", blocked);
+  const step = api.advanceSolver(100, stopped);
+  try {
+    const progress = api.stepProgress(step);
+    expect(progress.$tag).toBe("Finished");
+    if (progress.$tag === "Finished") expect(progress.contents[0]).toEqual(api.LimitReached);
+  } finally { step.dispose(); stopped.dispose(); }
 });

@@ -36,6 +36,8 @@ work budget. It can be selected for any game with `solitaire-solve -- --beam`.
 The default beam policy combines quality diversity with shared automatic-rule
 plans and cached features. Use `--beam-ranked` for the original score ordering
 or `--beam-diverse` to also explore pre-closure alternatives.
+The Wasm API and browser's analysis worker use this current default beam policy
+for all six games, with resumable work slices and retained Undo positions.
 
 ## Docs
 

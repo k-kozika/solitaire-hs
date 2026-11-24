@@ -22,6 +22,8 @@
 
 通常の再開可能best-firstソルバーとそのWasmセッションのインターフェースは維持している。
 Quality方針はHaskellのビーム探索と`--beam`で使用する。
+その後の[Wasm接続](../2026-11-23-wasm-current/README.md)で、Wasm APIとWeb Workerも
+同じQuality方針に切り替えた。本節と以下の記録は、その接続前の本体適用時点のもの。
 
 ## 検証
 

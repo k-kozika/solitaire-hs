@@ -4,6 +4,7 @@ module Solitaire.Solver
   , newSolver, selectBoard, advance, solve
   , BeamLimits(..), defaultBeamLimits, BeamPolicy(..), BeamStop(..), BeamResult(..)
   , searchBeam, searchBeamWith
+  , BeamSearch, BeamProgress(..), newBeamSearch, newBeamSearchWith, advanceBeamSearch
   ) where
 
 import Solitaire.Solver.Internal

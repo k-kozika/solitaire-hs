@@ -3,6 +3,7 @@
 -- from the definition; pruning sacrifices completeness and shortest paths.
 module Solitaire.Solver.Beam
   ( BeamLimits(..), defaultBeamLimits, BeamPolicy(..), BeamStop(..), BeamResult(..)
+  , BeamSearch, BeamProgress(..), newBeamSearch, newBeamSearchWith, advanceBeamSearch
   , searchBeam, searchBeamWith
   ) where
 
@@ -68,18 +69,58 @@ boundRecovery = keep 32 4096
       | reserveCost frame <= room = frame : keep (slots - 1) (room - reserveCost frame) rest
       | otherwise = keep slots room rest
 
--- Closure is a heuristic inferred from CollectRun sequences. It spends a
--- scan even when no join is available; the work allowance also bounds cycles
--- in definitions whose automatic rules are not monotonic.
-closeRuns :: SearchRules -> Int -> Board -> [Action] -> (Board, [Action], Int, Int, Bool)
+-- A work boundary suspends before a branch enumeration or closure scan.
+-- Continuations retain partial closures and layers, so slices never restart work.
+data Work a = Done a | Spend (Work a)
+
+instance Functor Work where
+  fmap f (Done value) = Done (f value)
+  fmap f (Spend next) = Spend (fmap f next)
+
+instance Applicative Work where
+  pure = Done
+  Done f <*> value = fmap f value
+  Spend next <*> value = Spend (next <*> value)
+
+instance Monad Work where
+  Done value >>= next = next value
+  Spend work >>= next = Spend (work >>= next)
+
+-- | An immutable suspended search. Use the returned state after each slice.
+data BeamSearch = BeamSearch !Int (Work BeamResult)
+
+data BeamProgress = BeamSearching !Int | BeamFinished !BeamResult
+  deriving (Eq, Show)
+
+newBeamSearch :: BeamLimits -> Definition -> Board -> BeamSearch
+newBeamSearch = newBeamSearchWith QualityDiverseBeam
+
+newBeamSearchWith :: BeamPolicy -> BeamLimits -> Definition -> Board -> BeamSearch
+newBeamSearchWith policy limits def board = BeamSearch 0 (searchWork policy limits def board)
+
+-- | Spend at most the supplied additional work units. Zero work can still
+-- observe an already-won root or a result reached by the previous slice.
+advanceBeamSearch :: Int -> BeamSearch -> (BeamProgress, BeamSearch)
+advanceBeamSearch allowance (BeamSearch used work) = go (max 0 allowance) used work
+  where
+    go remaining !spent task = case task of
+      Done result -> (BeamFinished result, BeamSearch spent task)
+      Spend next
+        | remaining == 0 -> (BeamSearching spent, BeamSearch spent task)
+        | otherwise -> go (remaining - 1) (spent + 1) next
+
+-- Closure is a heuristic, not an automatic game rule. Even a no-op scan spends
+-- work. A slice may stop between scans without losing its board or action path.
+closeRuns :: SearchRules -> Int -> Board -> [Action] -> Work (Board, [Action], Int, Int, Bool)
 closeRuns rules allowance = go (max 0 allowance) 0 0
   where
     go remaining !scans !moves board path
-      | won (ruleDefinition rules) board = (board, path, scans, moves, True)
-      | remaining == 0 = (board, path, scans, moves, False)
-      | otherwise = case List.sortOn (\(priority, _, _) -> negate priority) (ruleJoins rules board) of
-          [] -> (board, path, scans + 1, moves, True)
-          (_, action, next) : _ -> go (remaining - 1) (scans + 1) (moves + 1) next (action : path)
+      | won (ruleDefinition rules) board = pure (board, path, scans, moves, True)
+      | remaining == 0 = pure (board, path, scans, moves, False)
+      | otherwise = Spend $
+          case List.sortOn (\(priority, _, _) -> negate priority) (ruleJoins rules board) of
+            [] -> pure (board, path, scans + 1, moves, True)
+            (_, action, next) : _ -> go (remaining - 1) (scans + 1) (moves + 1) next (action : path)
 
 node :: SearchRules -> Board -> [Action] -> Int -> Node
 node rules board path steps = preparedNode rules (ruleKey rules board)
@@ -100,15 +141,22 @@ searchBeam :: BeamLimits -> Definition -> Board -> BeamResult
 searchBeam = searchBeamWith QualityDiverseBeam
 
 searchBeamWith :: BeamPolicy -> BeamLimits -> Definition -> Board -> BeamResult
-searchBeamWith policy limits def initial =
-  let (board, path, scans, moves, closed) = closeRuns rules budget initial []
-      root@(Node _ _ _ key _ collected _ _ _) = node rules board path moves
+searchBeamWith policy limits def initial = finish (newBeamSearchWith policy limits def initial)
+  where
+    finish search = case advanceBeamSearch maxBound search of
+      (BeamFinished result, _) -> result
+      (_, next) -> finish next
+
+searchWork :: BeamPolicy -> BeamLimits -> Definition -> Board -> Work BeamResult
+searchWork policy limits def initial = do
+  (board, path, scans, moves, closed) <- closeRuns rules budget initial []
+  let root@(Node _ _ _ key _ collected _ _ _) = node rules board path moves
       roots = root : [node rules initial [] 0 | policy == DiverseBeam, moves > 0,
         ruleKey rules initial /= key]
       counts = Counts 0 scans moves 0 (length roots) (length roots) collected 0 0 0 0 (length roots - 1)
-  in if won def board then finish BeamSolved (Just (reverse path)) counts
-     else if not closed then finish BeamWorkLimit Nothing counts
-     else layers 0 0 counts (addKeys Map.empty roots) roots []
+  if won def board then finish BeamSolved (Just (reverse path)) counts
+  else if not closed then finish BeamWorkLimit Nothing counts
+  else layers 0 0 counts (addKeys Map.empty roots) roots []
   where
     rules = compileRules def initial
     transitionPlan = ruleTransitionPlan rules
@@ -116,12 +164,12 @@ searchBeamWith policy limits def initial =
     width = max 1 (beamWidth limits)
     depthLimit = max 0 (beamDepthLimit limits)
     spent counts = cBranches counts + cScans counts
-    finish why actions counts = BeamResult why actions
+    finish why actions counts = pure (BeamResult why actions
       (cBranches counts) (cScans counts) (cMoves counts) (cGenerated counts)
       (cFrontier counts) (cVisited counts) (cProgress counts)
       (cRecoveries counts) (cRecovered counts) (cReserve counts)
       (cShorter counts)
-      (cAlternatives counts)
+      (cAlternatives counts))
 
     addKeys = List.foldl' (\seen (Node _ _ _ key _ _ _ _ steps) -> Map.insertWith min key steps seen)
     offer counts seen candidates board actions arrival =
@@ -188,7 +236,7 @@ searchBeamWith policy limits def initial =
       | spent counts >= budget = finish BeamWorkLimit Nothing counts
       | maybe False (< steps) (Map.lookup key seen) =
           expandLayer depth deviations counts seen rest candidates frames
-      | otherwise =
+      | otherwise = Spend $
           let edges = plannedTransitions transitionPlan board
               updated = counts {cBranches = cBranches counts + 1,
                 cGenerated = cGenerated counts + length edges}
@@ -196,13 +244,13 @@ searchBeamWith policy limits def initial =
 
     successors depth deviations counts seen rest candidates _ _ [] frames =
       expandLayer depth deviations counts seen rest candidates frames
-    successors depth deviations counts seen rest candidates path steps ((action, raw) : edges) frames =
-      let (board, actions, addedScans, addedMoves, closed) =
-            closeRuns rules (budget - spent counts) raw (action : path)
-          collected = goalProgress def board
+    successors depth deviations counts seen rest candidates path steps ((action, raw) : edges) frames = do
+      (board, actions, addedScans, addedMoves, closed) <-
+        closeRuns rules (budget - spent counts) raw (action : path)
+      let collected = goalProgress def board
           updated = counts {cScans = cScans counts + addedScans,
             cMoves = cMoves counts + addedMoves, cProgress = max (cProgress counts) collected}
-      in if won def board then finish BeamSolved (Just (reverse actions)) updated
+      if won def board then finish BeamSolved (Just (reverse actions)) updated
          else if not closed then finish BeamWorkLimit Nothing updated
          else let (pending, counted, _) = offer updated seen candidates board actions (steps + 1 + addedMoves)
                   (alternatives, counted', accepted) =

@@ -72,7 +72,7 @@ export class AnalysisRunner {
       const elapsed = Math.max(0.1, this.now() - start);
       this.post({ type: "progress", dealId: request.dealId, revision: request.revision, progress });
       if (progress.$tag !== "Searching") { this.active = null; return; }
-      this.budget = Math.max(1, Math.min(128, Math.round(this.budget * 10 / elapsed)));
+      this.budget = Math.max(1, Math.min(4096, Math.round(this.budget * 10 / elapsed)));
       this.timer = this.schedule(() => this.tick());
     } catch (error) { this.error(request, error); }
   }

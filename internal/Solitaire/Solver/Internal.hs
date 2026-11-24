@@ -11,7 +11,8 @@ data SearchResult = Solved [Action] | Exhausted | LimitReached
   deriving (Eq, Show)
 
 -- Counts are cumulative expansions of the selected starting board.
--- Finished never contains LimitReached: running out of budget is inconclusive.
+-- Best-first advance never returns Finished LimitReached. The Wasm beam
+-- adapter uses it for bounded heuristic stops, which remain inconclusive.
 data SearchProgress = Searching Int | Finished SearchResult Int | RetentionLimit Int
   deriving (Eq, Show)
 

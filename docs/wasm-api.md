@@ -135,7 +135,9 @@ type SearchResult =
   | { $tag: 'LimitReached' }
 ```
 
-The `Solved.contents` array is already in execution order. Replay it with `applyAction` and the same game ID. `LimitReached` means the expansion budget was consumed, not that the game is unwinnable. See [solver semantics](solver.md) for budget accounting and search limitations.
+The Wasm facade uses the current [quality-diverse beam search](solver-beam.md), including shared automatic-rule plans and cached features, for every game. The `Solved.contents` array is already in execution order. Replay it with `applyAction` and the same game ID. `LimitReached` means the search stopped without establishing solvability: its work/depth limit or heuristic pruning may have removed a winning path. This beam facade never returns `Exhausted`; that constructor remains in the shared result type for native exhaustive searches.
+
+One work unit is a full branch enumeration or one greedy closure scan, including a scan that finds no join. `solve` uses its supplied work allowance, width 64 per stock phase and depth 500. It uses the same kernel as the resumable API below.
 
 `solve` blocks the calling thread until it returns. For a browser UI, initialize the module and perform search in a Web Worker. The frontend's [analysis worker](../web/src/analysis.worker.ts) and [client](../web/src/analysis.ts) implement this: requests carry the deal ID, game ID, board, and board revision. The worker advances a retained solver in small slices; position changes stop the loop while preserving its state, and stale replies are ignored. New deals release the old handle. A five-second silence watchdog terminates an unresponsive worker. See [browser gameplay](web-wasm.md#playing-in-the-browser) for the UI behavior and default search limits.
 
@@ -147,8 +149,8 @@ The generated `solitaire.d.ts` is the precise declaration of the built artifact.
 
 ## Solver references
 
-`createSolver` creates a session with the common default `SolverLimits` (8 starting
-boards, 100,000 entries). `Solver` and `SolverStep` are opaque references owned by
+`createSolver` creates a session using `defaultBeamLimits` (500,000 total work
+units per starting board, width 64 per stock phase, depth 500). `Solver` and `SolverStep` are opaque references owned by
 the JavaScript caller. Bindgen retains their Haskell values inside Wasm without
 serializing the search state. There is no application registry or IO in this
 facade. The session's definition stays fixed; `selectSolverBoard` takes no game ID.
@@ -174,17 +176,26 @@ try {
 }
 ```
 
-Progress is `{ $tag: 'Searching', contents: expanded }`,
-`{ $tag: 'Finished', contents: [result, expanded] }`, or
-`{ $tag: 'RetentionLimit', contents: expanded }`. A finished result contains only
-`Solved` or `Exhausted`; `RetentionLimit` remains undetermined. Counts are cumulative
-per selected starting board and include main search and solution shortening.
-Shortening keeps returning `Searching` until it finishes; a retention stop during
-shortening returns the valid incumbent as `Finished (Solved ...)`. The one-shot
-`solve` instead returns its best candidate when its budget ends during shortening.
+Progress is `{ $tag: 'Searching', contents: work }` or
+`{ $tag: 'Finished', contents: [result, work] }`. A finished result contains
+`Solved` or `LimitReached`. The shared type also includes `RetentionLimit`, which
+this facade does not emit. Counts are cumulative per selected starting board.
+`advanceSolver` spends at most its supplied additional work allowance, clamped
+at zero. It retains partial closures and layers; splitting work does not restart
+search or change its order, counters, or final path. There is no separate path
+shortening phase. A zero-work call can observe an already-won or cached result.
 `advanceSolver` completes the slice before returning
 its `SolverStep`. It wraps the pure solver's `(SearchProgress, Solver)` pair because
 bindgen supports opaque references only as direct function arguments and results.
+
+The session retains up to eight starting boards. It also bounds the sum of work
+consumed by retained pending searches to 500,000, evicting whole inactive searches
+oldest first. These are logical retention limits, not byte limits. Completed
+searches release their continuation. Returning to a retained board resumes it;
+an evicted board starts afresh. Up to 4,096 exact-board winning suffixes are shared
+after replay validation, with oldest proofs evicted first. These proofs let a
+position on a known winning path finish without further search. Pruned searches
+never create negative proofs. New deals should dispose the previous session.
 
 Calls borrow their input references and return independently owned references;
 they do not mutate the input state. `stepSolver` remains usable after its step is

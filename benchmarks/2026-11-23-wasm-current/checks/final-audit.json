@@ -1,0 +1,92 @@
+{
+  "base_commit": "7ea653631e989025df690bef9bcabe52742ecca0",
+  "native_trace": {
+    "trials": 376,
+    "matched": 376,
+    "solved_and_replayed": 256,
+    "policies": {
+      "beam": {
+        "trials": 185,
+        "solved": 134
+      },
+      "beam-ranked": {
+        "trials": 185,
+        "solved": 119
+      },
+      "beam-diverse": {
+        "trials": 6,
+        "solved": 3
+      }
+    },
+    "finished_utc": "2026-11-23T10:18:57Z"
+  },
+  "wasm_worker": {
+    "trials": 12,
+    "matches": 12,
+    "winning_paths_hashed_and_replayed": 7,
+    "reference_sha256": "703c5d6117ed0b1156ebc786b7c80bc580e5322ecc3e263540a72087a28685b6"
+  },
+  "tests": {
+    "native": "pass",
+    "web_full": 59,
+    "web_retention_additional": 1,
+    "failures": 0,
+    "typescript": "pass",
+    "vite": "pass"
+  },
+  "final_sources": {
+    "internal/Solitaire/Solver/BeamSession.hs": "4fa2d27de612f075c94764fb3550b4debf2f2de1d1da1b81eb4c942b09f0d576",
+    "internal/Solitaire/Solver/Internal.hs": "903bde12ad50166f313ad4cd66a8e47cb50412da68b92663a2c16d8fcd65037a",
+    "internal/Solitaire/Solver/Rules.hs": "42d1deedcff9798d0310889fd499727343871945f4c5050b507b14d090a43d08",
+    "solitire-hs.cabal": "7589bc4fe77bf62868f92f5f6bd579ef3612868e2e794e9b9da7cfd16753d8d0",
+    "src/Solitaire/Engine.hs": "1f038ee7d6fae019c1a77cc2d2a9677f13af1c32e5aa7afa764e2af16e799fb0",
+    "src/Solitaire/Games/FreeCell.hs": "c79fa1eb9e2f015789d94ddcdb76064f7132b458cb37f4963507cc11fb93613f",
+    "src/Solitaire/Games/Golf.hs": "711d21af6bbb25424688683ddb00ffc17a6d60ace166fe1ccdbdf2b91843f02c",
+    "src/Solitaire/Games/GrandfathersClock.hs": "f179a5b78318b67e3d05a144462d080d523e81dc25a924c3a37e5e556b29ae3c",
+    "src/Solitaire/Games/Klondike.hs": "d74e7b9a3c5e86aecb5c49a393ebe3e096769b78590046439e8b30f0ee9b6570",
+    "src/Solitaire/Games/Spider.hs": "53d6c9d07a9c921eadf9a0f29fd795ec82f68dfe367b337cbecd94cb0c081fe7",
+    "src/Solitaire/Games/Yukon.hs": "6e6f25a5b7d1af3199e4af96ff383babdf9e97525310493129f4012d7aab45f6",
+    "src/Solitaire/Games.hs": "3480f5b856374a6e5356d3ec31ee41500ab4bdd137dba3fcd78f88fd7868abdd",
+    "src/Solitaire/Solver/Beam.hs": "24ffc895363abae0c475871a792fdde235c049b51d3366d949929e93d6c7aab3",
+    "src/Solitaire/Solver/Strategies.hs": "fc32b7251e64cf82596e3cfecef34e924d2d5f19331efdb1166c901d04e30939",
+    "src/Solitaire/Solver.hs": "1eb07e3f90888e6dd245f42118546cf558dbe4e06866a552ee1d9fe1727ff670",
+    "src/Solitaire/Wasm.hs": "cce4bf199ee65c7328b601748425b2f7b934de1b13642aaa2575431d4be17336",
+    "test/BeamSpec.hs": "7466d6b48b544735da085c87965708b60644d7db69cfd5073ad4092dad395d82",
+    "test/SolverSpec.hs": "e471b05e4475f555fb02715f4c0437d50e436f3c5d09b84354300d00c9e456d2",
+    "test/Spec.hs": "699d64746e887545c9d64c7254a1c77bd728c4e5cad8d900856b64228f3fff06",
+    "test/StrategySpec.hs": "4a3f1ae67a7326159ad6376ba4d80c2380c896e027b96b43be04e61412091983",
+    "web/package.json": "05bcc0356b1d2aa04d630d767169ac119469dab12b03ae1d7e1eff83f44dc584",
+    "web/src/analysis-runner.ts": "31ee8a3f52c1e5a57601c809ac3f019d707d81ef426b484be919443808ee83dd",
+    "web/src/analysis.ts": "706d1496fcac6b4d5813bb15fd16f814d4c0d62cb134bbcf1bb8268c201f146c",
+    "web/src/analysis.worker.ts": "4206cf7bb5d136152946b4648a1943fa0d1449d954dd1a4496ccf365c633ead8",
+    "web/src/board-layout.ts": "f9f7232be0ccd3e1bc311a0395e8ac022ec30ec648b697e9b4de254c10b5833e",
+    "web/src/card-motion.ts": "722835d9a232e216895c469e9cf82c1ffb1872b8bf9928779368000ffb364b09",
+    "web/src/dnd.ts": "5bbd50a200e71d76d9f97ecaf37b37db2ae3feee825dedea0066403080042a6d",
+    "web/src/engine.ts": "cd6f7abebaeb794f491a5c6053d1dcb494807cf6c3704796bea4772ae16977ac",
+    "web/src/game.ts": "a771eee0598a5024b8ea53807b3731be45e18005560f85bb83453cc69c32ccdb",
+    "web/test/analysis.test.ts": "7e5e1bd53aa55a3859fc9881085958a20318e683402cf2ea3c5ede625dcf31d2",
+    "web/test/beam-worker.test.ts": "2cb9f6f9923ddbb72065d8fa6a5e3fa2fb9d67bd54f53d7f7016ff048dc35ff4",
+    "web/test/board-layout.test.ts": "f31cf4768e06ee0d650605991f19238475195fd0579df7f10ef6f156c32193e0",
+    "web/test/card-motion.test.ts": "849f37daeca4c483b21a85d0621d5b33e8821c189544541e2f9f72779599046a",
+    "web/test/fixtures/beam-reference.json": "3f1de55dfa87d17160d09a64617f2dad6732083cd94957cdc8897d43720763c4",
+    "web/test/game.test.ts": "3b7b81973f2a4283d0cee00df5791973b6d5263994e267bd014b9d1bf4e33ca0",
+    "web/test/wasm.test.ts": "c35e0f2011fe4b05fadaa524082abe34532f77f2e84b655585929693f40c6c79"
+  },
+  "artifacts": {
+    "web/src/generated/solitaire/solitaire.wasm": "59335566ee9a805253984603c34a7dac3ce5bec5c34164c9df95b005be8a93e6",
+    "web/src/generated/solitaire/solitaire.js": "1c13940712ea94949d59b950679850f0489054ebb9673f257fbabb26942051ae",
+    "web/src/generated/solitaire/solitaire.d.ts": "a24606bcedc8419e7043faf12284df3bf81003152054123a172076fa42373e5a",
+    "web/dist/assets/solitaire-BfT4g4BE.wasm": "59335566ee9a805253984603c34a7dac3ce5bec5c34164c9df95b005be8a93e6",
+    "benchmarks/2026-11-23-wasm-current/checks/native-tests.log": "73db868adbce546f47e62231811fc89dac0d07bd1782a833095252bb89b1d5c7",
+    "benchmarks/2026-11-23-wasm-current/checks/retention-tests.log": "4820b17eda6734330f29ee91bacae31aefc93e0a7f2ab6389ac67f1fcb77ee40",
+    "benchmarks/2026-11-23-wasm-current/checks/typescript.log": "53fa1a8140376fb3c941f794a902ecdcdb41be3d2b94eb06acb03f3a22d0b370",
+    "benchmarks/2026-11-23-wasm-current/checks/wasm-build.log": "fd17ff4d3020a9c4aaf21066c38d405c6128112299c00e502191a1abcc7d5bcc",
+    "benchmarks/2026-11-23-wasm-current/checks/web-build.log": "5afab8fb4d30a480f478d01334c80db66c2363db4c1060cb07f844f09a992eaa",
+    "benchmarks/2026-11-23-wasm-current/checks/web-tests.log": "16856577f997c40d242a27bdf69191b00667ff8a68aa0de28eac5ff4070b73d3",
+    "benchmarks/2026-11-23-wasm-current/results.jsonl": "b081faa2e0dc199a7cd3698c4e1b8738864dd87c44a0ea5db90b89e3b3f13e6e",
+    "benchmarks/2026-11-23-wasm-current/summary.json": "0e492209945a59ee4e5ed1d525b5e0d9386b9172666b45d676a479a1fb5cc44c",
+    "benchmarks/2026-11-23-wasm-current/integration.patch": "a939f816619bae941461324f76dcdca1764f7c84cfbba6a35745bff91a9921c3"
+  },
+  "native_sources_match_frozen_metadata": true,
+  "bundled_wasm_matches_generated_wasm": true
+}

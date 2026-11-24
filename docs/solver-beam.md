@@ -14,6 +14,23 @@ result = searchBeam defaultBeamLimits definition board
 `Solitaire.Solver.Beam` also exposes this interface directly. The previous
 `Solitaire.Solver.Spider` and its dedicated executable have been replaced.
 
+The Wasm facade and browser worker use this same default policy and kernel.
+Native callers can also advance an immutable suspended beam search:
+
+```haskell
+search = newBeamSearch defaultBeamLimits definition board
+(progress, next) = advanceBeamSearch 32 search
+```
+
+Keep `next` for the next slice. `BeamSearching n` reports cumulative work;
+`BeamFinished result` contains the ordinary `BeamResult`. Each call spends at
+most its additional work allowance, including closure scans. Partial closures
+and layers remain suspended, so any slicing preserves the cold search's complete
+result and counters. The original search remains unchanged. Negative allowances
+behave as zero. A zero-work call can observe a result without additional search.
+The [Wasm session adapter](wasm-api.md#solver-references) adds bounded Undo roots
+and replay-verified winning suffixes, and maps heuristic stops to `LimitReached`.
+
 ## Compiling rule data
 
 The private `Solitaire.Solver.Rules` module compiles one search plan from the

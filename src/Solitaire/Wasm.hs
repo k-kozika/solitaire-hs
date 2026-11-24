@@ -14,8 +14,9 @@ import Solitaire.Engine
   )
 import qualified Solitaire.Engine as Engine
 import qualified Solitaire.Games as Games
-import Solitaire.Solver (SearchResult(..), SearchProgress(..), Solver)
-import qualified Solitaire.Solver as Solver
+import Solitaire.Solver (SearchResult(..), SearchProgress(..))
+import Solitaire.Solver.BeamSession (Solver)
+import qualified Solitaire.Solver.BeamSession as Solver
 
 -- | Stable game IDs and their display names; rules stay on the Haskell side.
 games :: [(String, String)]
@@ -64,7 +65,7 @@ data SolverStep = SolverStep !SearchProgress !Solver
 createSolver :: String -> Board -> Solver
 createSolver name board = case definition name of
   Left err -> error err
-  Right def -> Solver.newSolver Solver.defaultSolverLimits def board
+  Right def -> Solver.newSolver def board
 
 selectSolverBoard :: Board -> Solver -> Solver
 selectSolverBoard = Solver.selectBoard

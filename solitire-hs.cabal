@@ -43,7 +43,7 @@ library
         Solitaire.Solver.Strategies
         Solitaire.Solver.Beam
         Solitaire.Wasm
-    other-modules:    Solitaire.Solver.Internal Solitaire.Solver.Rules
+    other-modules:    Solitaire.Solver.Internal Solitaire.Solver.Rules Solitaire.Solver.BeamSession
     build-depends:
         bytestring >=0.11 && <0.13,
         containers >=0.6 && <0.9

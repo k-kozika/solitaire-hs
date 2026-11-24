@@ -228,6 +228,6 @@ export function classifyResult(result: SearchResult): Analysis {
     case "Exhausted":
       return { status: "impossible" };
     case "LimitReached":
-      return { status: "unknown", reason: "Search budget reached." };
+      return { status: "unknown", reason: "Search stopped; solvability remains undetermined." };
   }
 }

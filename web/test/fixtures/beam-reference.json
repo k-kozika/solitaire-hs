@@ -1,0 +1,107 @@
+{
+  "reference": "benchmarks/2026-11-23-followup-study/holdout/results.jsonl",
+  "reference_sha256": "703c5d6117ed0b1156ebc786b7c80bc580e5322ecc3e263540a72087a28685b6",
+  "limits": {
+    "work": 500000,
+    "width_per_phase": 64,
+    "depth": 500
+  },
+  "cases": [
+    {
+      "game": "freecell",
+      "seed": "12842600870873977522",
+      "status": "Solved",
+      "work": 131590,
+      "actions": 81,
+      "solution_sha256": "9e9e054ec4426272d5960274f44764b92d00919781430e36fce082d1112a0717"
+    },
+    {
+      "game": "freecell",
+      "seed": "16010592178161510138",
+      "status": "Solved",
+      "work": 228194,
+      "actions": 118,
+      "solution_sha256": "8c615888a0c8f8b4f76978ecd652e92894028e52347f91fbc35ff28afd97c952"
+    },
+    {
+      "game": "golf",
+      "seed": "12842600870873977522",
+      "status": "LimitReached",
+      "work": 106886,
+      "actions": null,
+      "solution_sha256": null
+    },
+    {
+      "game": "golf",
+      "seed": "16010592178161510138",
+      "status": "LimitReached",
+      "work": 200699,
+      "actions": null,
+      "solution_sha256": null
+    },
+    {
+      "game": "grandfathers-clock",
+      "seed": "12842600870873977522",
+      "status": "Solved",
+      "work": 38114,
+      "actions": 46,
+      "solution_sha256": "7ef3f7a9e2312a73ec8c0645fd1dbb92de243abc8ff41b697a6ba31727a2aa3c"
+    },
+    {
+      "game": "grandfathers-clock",
+      "seed": "16010592178161510138",
+      "status": "Solved",
+      "work": 39154,
+      "actions": 48,
+      "solution_sha256": "8bcc5a0a16eb38d6dc1b1eab07cdd819171fb4c17c041ca5657083137916e2a0"
+    },
+    {
+      "game": "klondike",
+      "seed": "12842600870873977522",
+      "status": "Solved",
+      "work": 70954,
+      "actions": 133,
+      "solution_sha256": "3f33da7b2f3e9954b1fe67c862773aaba0c3e613e96a7ec7275c235d97f72f63"
+    },
+    {
+      "game": "klondike",
+      "seed": "16010592178161510138",
+      "status": "LimitReached",
+      "work": 500000,
+      "actions": null,
+      "solution_sha256": null
+    },
+    {
+      "game": "spider",
+      "seed": "12842600870873977522",
+      "status": "LimitReached",
+      "work": 500000,
+      "actions": null,
+      "solution_sha256": null
+    },
+    {
+      "game": "spider",
+      "seed": "16010592178161510138",
+      "status": "Solved",
+      "work": 481308,
+      "actions": 145,
+      "solution_sha256": "272cfb8af737d09429f528e41c86b2a5b073796f0fc579be4e35ca8707cb4cd0"
+    },
+    {
+      "game": "yukon",
+      "seed": "12842600870873977522",
+      "status": "LimitReached",
+      "work": 160712,
+      "actions": null,
+      "solution_sha256": null
+    },
+    {
+      "game": "yukon",
+      "seed": "16010592178161510138",
+      "status": "Solved",
+      "work": 62774,
+      "actions": 85,
+      "solution_sha256": "60fb0038874fd4f02ae508854f0d5d44f2d76eb37fac7e645ba767d6e5f7baee"
+    }
+  ]
+}

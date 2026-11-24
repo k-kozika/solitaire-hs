@@ -118,7 +118,7 @@ solveAndReplay = do
 
 The returned list is in execution order and contains explicit player actions only. Automatic reveals and collections happen when each action is replayed through the engine.
 
-In JavaScript, search is synchronous after module initialization. Use a Web Worker for interactive browser use; see the [Wasm API](wasm-api.md#solver-results).
+The APIs on this page describe the native best-first solver. The [Wasm facade](wasm-api.md#solver-results) and browser worker use the current [beam search](solver-beam.md) instead, with different work accounting and inconclusive stopping semantics.
 
 ## Resumable sessions
 
